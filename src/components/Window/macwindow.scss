@@ -1,0 +1,75 @@
+.window {
+    background: rgb(10, 10, 10);
+    border-radius: 5px;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    transition: border-radius 0.3s ease; // Smooth transition for corners
+
+    // Use & for the maximized state
+    &.maximized {
+        border-radius: 0;
+        border: none;
+        z-index: 1000;
+    }
+
+    .nav {
+        display: flex;
+        cursor: default; // Change to default, usually only the title/drag area is a pointer
+        padding-inline: 8px;
+        align-items: center;
+        padding-block: 5px;
+        position: relative;
+        gap: 12px;
+        font-family: system-ui, -apple-system, sans-serif;
+        border-bottom: 1px solid rgba(202, 201, 201, 0.2);
+
+        .dots {
+            display: flex;
+            gap: 8px;
+
+            // Shared logic for all dots
+            .dot {
+                height: 12px;
+                width: 12px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+
+                i {
+                    font-size: 10px;
+                    opacity: 0; // Hidden by default
+                    transition: opacity 0.2s ease;
+                    color: rgba(0, 0, 0, 0.5);
+                }
+
+                // Show icon when hovering over the dot circle
+                &:hover i {
+                    opacity: 1;
+                }
+            }
+
+            // Colors
+            .red { background: #ff5f56; }
+            .yellow { background: #ffbd2e; }
+            .green { background: #27c93f; }
+        }
+
+        .macusername h3 {
+            font-size: 12px;
+            font-weight: 400;
+            color: rgb(214, 212, 212);
+        }
+    }
+
+    .mainpage {
+        height: calc(100% - 30px); // Subtract the nav height for better fit
+        width: 100%;
+        padding: 10px;
+        overflow-y: auto; // Let content scroll if it's too big
+    }
+
+    
+}

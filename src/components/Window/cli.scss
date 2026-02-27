@@ -1,0 +1,35 @@
+.cli-window{
+    height: 100%;
+    overflow:auto;
+    width: 100%;
+    padding-bottom:2rem;
+    background-color: rgb(36, 35, 35);
+
+
+div[name="react-console-emulator"] {
+    height: 100%;
+    width: 100%;
+    background-color: transparent !important;
+}
+
+.username {
+    color: rgb(49, 194, 5);
+}
+
+.dateterminal{
+    color: aqua;
+}
+
+.projectsTermi{
+    color: rgba(23, 7, 250, 0.952);
+    white-space: pre-line;
+}
+
+.github{
+    color: rgba(107, 106, 106, 0.377);
+    // background-color: black;
+}
+.aboutTerminal{
+    color: rgb(157, 221, 7);
+}
+}

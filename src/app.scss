@@ -1,0 +1,28 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,body,#root {
+    height: 100%;
+    width: 100%;
+}
+
+main{
+    height: 100%;
+    width: 100%;
+    background-image: url("https://imgs.search.brave.com/q0GK0irW3OUgGMC1z4MSWhAdj0WsdkC6AFga2Uw7f1M/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pMi53/cC5jb20vYjJjLWNv/bnRlbnRodWIuY29t/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDIz/LzA4L1NjcmVlbnNo/b3QtMjAyMy0wOC0z/MC1hdC0yLjE4LjE3/JUUyJTgwJUFGUE0u/cG5nP3NzbD0x");
+      background-position: center;
+    background-size: cover;
+    overflow:hidden;
+    position: relative;
+    
+}
+
+body {
+    background-color: black;
+    // height: 50px;
+    // width: 50px;
+  
+}

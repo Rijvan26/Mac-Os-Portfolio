@@ -1,0 +1,96 @@
+$mac-bg: rgba(255, 255, 255, 0.6);
+$mac-border: rgba(255, 255, 255, 0.3);
+$apple-blue: #007aff;
+
+
+  .calender-header {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-self: center;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+    .changebtns{
+      display: flex;
+      gap: 5px;
+    }
+  }
+
+.window-container {
+  width: 100%;
+  background: $mac-bg;
+  overflow: scroll;
+  padding-bottom: 10px;
+  backdrop-filter: blur(25px) saturate(180%);
+  border: 0.5px solid $mac-border;
+  border-radius: 12px;
+  box-shadow: 0 30px 60px rgba(78, 23, 23, 0.2);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text";
+
+  .title-bar {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    
+    .traffic-lights {
+      display: flex;
+      gap: 8px;
+      span {
+        width: 12px; height: 12px; border-radius: 50%;
+        &.red { background: #ff5f57; }
+        &.yellow { background: #febc2e; }
+        &.green { background: #28c840; }
+      }
+    }
+
+    .title {
+      flex-grow: 1;
+      text-align: center;
+      font-weight: 600;
+      font-size: 13px;
+      color: #333;
+      margin-right: 40px; // Centers text relative to lights
+    }
+  }
+
+
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 15px;
+    gap: 5px;
+
+    .weekday {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.4);
+      margin-bottom: 8px;
+    }
+
+    .day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      border-radius: 6px;
+      cursor: default;
+      transition: background 0.2s;
+
+      &:hover:not(.empty) {
+        background: rgba(0, 0, 0, 0.05);
+      }
+
+      &.today {
+        background: $apple-blue;
+        color: white;
+        font-weight: 600;
+      }
+    }
+  }
+}

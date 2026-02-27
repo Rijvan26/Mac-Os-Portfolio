@@ -1,0 +1,124 @@
+[
+  {
+    "id": 1,
+    "title": "E-Commerce Store",
+    "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",  
+
+    "description": "Full-featured online shopping platform with payments and admin dashboard.",
+    "repoLink": "https://github.com/username/ecommerce-store",
+    "liveLink": "https://ecommerce-demo.vercel.app",
+    "tech": ["React", "Node.js", "MongoDB", "Stripe"],
+    "features": ["Authentication", "Shopping Cart", "Payment Gateway", "Admin Panel"],
+    "category": "Full Stack",
+    "status": "Completed"
+  },
+  {
+    "id": 2,
+    "title": "Real-Time Chat App",
+    "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",  
+    "description": "Instant messaging application with rooms and live typing indicators.",
+    "repoLink": "https://github.com/username/chat-app",
+    "liveLink": "https://chatapp-demo.netlify.app",
+    "tech": ["React", "Socket.io", "Express"],
+    "features": ["Live Chat", "Chat Rooms", "Typing Status"],
+    "category": "Realtime App",
+    "status": "Completed"
+  },
+  {
+    "id": 3,
+    "title": "Movie Streaming UI",
+    "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",  
+    "description": "Movie browsing platform using external API with trailers and search.",
+    "repoLink": "https://github.com/username/movie-app",
+    "liveLink": "https://movie-ui-demo.vercel.app",
+    "tech": ["React", "TMDB API"],
+    "features": ["Movie Search", "Categories", "Trailer Preview"],
+    "category": "API Based",
+    "status": "Completed"
+  },
+  {
+    "id": 4,
+    "title": "Admin Dashboard",
+    "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",  
+    "description": "Modern analytics dashboard with charts and performance stats.",
+    "repoLink": "https://github.com/username/admin-dashboard",
+    "liveLink": "https://dashboard-demo.netlify.app",
+    "tech": ["React", "Chart.js"],
+    "features": ["Data Visualization", "Dark Mode", "Reports"],
+    "category": "Dashboard",
+    "status": "Completed"
+  },
+  {
+    "id": 5,
+    "title": "AI Image Generator",
+    "description": "Generate AI images from text prompts and download creations.",
+    "image": "https://source.unsplash.com/600x400/?ai,art",
+    "repoLink": "https://github.com/username/ai-image-gen",
+    "liveLink": "https://ai-image-demo.vercel.app",
+    "tech": ["React", "OpenAI API"],
+    "features": ["Text to Image", "Download", "History"],
+    "category": "AI App",
+    "status": "Completed"
+  },
+  {
+    "id": 6,
+    "title": "Blog Platform",
+    "description": "Content publishing platform with authentication and comments.",
+    "image": "https://source.unsplash.com/600x400/?blog,website",
+    "repoLink": "https://github.com/username/blog-platform",
+    "liveLink": "https://blog-demo.netlify.app",
+    "tech": ["Next.js", "Firebase"],
+    "features": ["User Auth", "Create Posts", "Comments"],
+    "category": "Content App",
+    "status": "Completed"
+  },
+  {
+    "id": 7,
+    "title": "Music Player",
+    "description": "Web-based audio player with playlists and progress tracking.",
+    "image": "https://source.unsplash.com/600x400/?music,player",
+    "repoLink": "https://github.com/username/music-player",
+    "liveLink": "https://music-demo.vercel.app",
+    "tech": ["React", "Web Audio API"],
+    "features": ["Playlist", "Play/Pause", "Progress Bar"],
+    "category": "Media App",
+    "status": "Completed"
+  },
+  {
+    "id": 8,
+    "title": "Weather App",
+    "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",  
+
+    "description": "Weather forecast application with city search and icons.",
+    "repoLink": "https://github.com/username/weather-app",
+    "liveLink": "https://weather-demo.netlify.app",
+    "tech": ["React", "OpenWeather API"],
+    "features": ["Forecast", "Search City", "Weather Icons"],
+    "category": "API App",
+    "status": "Completed"
+  },
+  {
+    "id": 9,
+    "title": "Task Manager",
+    "description": "Productivity app with task tracking and drag-and-drop boards.",
+    "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",  
+    "repoLink": "https://github.com/username/task-manager",
+    "liveLink": "https://task-demo.vercel.app",
+    "tech": ["React", "Redux"],
+    "features": ["Kanban Board", "Filters", "Deadlines"],
+    "category": "Productivity",
+    "status": "Completed"
+  },
+  {
+    "id": 10,
+    "title": "Food Delivery UI",
+    "description": "Food ordering platform with menu browsing and cart system.",
+    "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "repoLink": "https://github.com/username/food-delivery",
+    "liveLink": "https://food-demo.netlify.app",
+    "tech": ["React", "Node.js"],
+    "features": ["Menu Listing", "Cart", "Order Tracking"],
+    "category": "Full Stack",
+    "status": "Completed"
+  }
+]
