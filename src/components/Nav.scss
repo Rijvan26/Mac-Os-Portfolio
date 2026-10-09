@@ -1,33 +1,297 @@
 nav {
     display: flex;
-    background: rgba(128, 128, 128, 0.397);
-    padding-inline: 10px;
-    padding-block: 5px;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: var(--nav-bg);
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    border-bottom: 1px solid var(--nav-border);
+    padding-inline: 14px;
+    padding-block: 4px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     align-items: center;
     justify-content: space-between;
-    color: white;
-    text-shadow:  black;
+    color: var(--nav-text);
+    position: relative;
+    z-index: 10001;
+    user-select: none;
+    text-shadow: var(--navbar-text-shadow);
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 
     .left, .right {
         display: flex;
-        gap: 15px;
-        font-size: 15px;
+        gap: 14px;
+        font-size: 13px;
         align-items: center;
-        font-weight: 400;
-        text-transform: capitalize;
+        letter-spacing: -0.01em;
 
-        .navitem h3 {
-            font-weight: 500;
+        .navitem {
+            display: flex;
+            align-items: center;
+            cursor: default;
+
+            &.app-name {
+                font-weight: 510;
+                color: var(--nav-text);
+                padding: 2px 7px;
+                border-radius: 4px;
+                cursor: pointer;
+                transition: background 0.15s ease;
+
+                &:hover {
+                    background: var(--nav-menu-hover);
+                }
+            }
+
+            &.nav-link-btn {
+                background: transparent;
+                border: none;
+                font-family: inherit;
+                font-size: 13px;
+                font-weight: 450;
+                color: var(--nav-text-dim);
+                padding: 2px 8px;
+                border-radius: 4px;
+                cursor: pointer;
+                transition: color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+                outline: none;
+
+                &:hover {
+                    color: var(--nav-text);
+                    background: var(--nav-menu-hover);
+                }
+
+                &:active {
+                    transform: scale(0.97);
+                }
+
+                &.active {
+                    color: var(--nav-text);
+                    font-weight: 510;
+                    background: var(--nav-menu-hover);
+                }
+            }
+
+            &.menu-item {
+                font-weight: 400;
+                color: var(--nav-text-dim);
+                transition: color 0.15s ease;
+
+                &:hover {
+                    color: var(--nav-text);
+                }
+            }
+
+            h3 {
+                font-weight: 500;
+                font-size: 13px;
+                cursor: default;
+                margin: 0;
+            }
         }
-         .appleicon img {
-            height: 25px;
+
+        .navitem-clickable {
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 6px;
+            border-radius: 4px;
+            transition: background 0.15s ease;
+
+            &:hover, &.active {
+                background: var(--nav-menu-hover);
+            }
+        }
+
+        .appleicon img {
+            height: 16px;
+            width: 16px;
+            filter: var(--navbar-icon-filter);
+            opacity: var(--navbar-icon-opacity);
+            transition: filter 0.2s ease, opacity 0.2s ease;
         }
     }
-   
-    .right .wifi-icon img {
-        height: 25px;
+
+    .right {
+        .spotlight-trigger {
+            font-size: 14px;
+            color: var(--nav-text-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.15s ease;
+
+            &:hover {
+                color: var(--nav-text);
+            }
+        }
+
+        .control-center-trigger {
+            font-size: 14.5px;
+            color: var(--nav-text-dim);
+            transition: color 0.15s ease;
+
+            &:hover {
+                color: var(--nav-text);
+            }
+        }
+
+        .wifi-icon img {
+            height: 16px;
+            width: 16px;
+            filter: var(--navbar-icon-filter);
+            opacity: var(--navbar-icon-opacity);
+            transition: filter 0.2s ease, opacity 0.2s ease;
+        }
+
+        .date-time {
+            font-size: 13px;
+            font-weight: 420;
+            color: var(--nav-text);
+            letter-spacing: -0.01em;
+        }
     }
 
-    
+    // Modern macOS Menu Dropdowns
+    .nav-dropdown {
+        position: absolute;
+        top: calc(100% + 6px);
+        background: var(--nav-menu-bg);
+        border: 1px solid var(--nav-menu-border);
+        backdrop-filter: blur(25px) saturate(190%);
+        -webkit-backdrop-filter: blur(25px) saturate(190%);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        border-radius: 8px;
+        padding: 5px;
+        color: var(--nav-text);
+        min-width: 190px;
+        z-index: 10002;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        cursor: default;
+
+        &.apple-dropdown {
+            left: 0;
+        }
+
+        &.control-center-dropdown {
+            right: 0;
+            min-width: 220px;
+            padding: 8px;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: background 0.12s ease, color 0.12s ease;
+
+            i {
+                font-size: 14px;
+                color: var(--accent);
+            }
+
+            &:hover:not(.disabled) {
+                background: var(--accent);
+                color: #ffffff;
+
+                i {
+                    color: #ffffff;
+                }
+            }
+
+            &.disabled {
+                opacity: 0.5;
+                cursor: default;
+            }
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--nav-menu-border);
+            margin: 4px 2px;
+        }
+
+        .control-section-header {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--nav-text-dim);
+            padding: 2px 6px 6px 6px;
+        }
+
+        // Quick theme switcher buttons
+        .theme-toggle-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.08);
+            padding: 3px;
+            border-radius: 6px;
+
+            .theme-btn {
+                background: transparent;
+                border: none;
+                color: var(--nav-text);
+                padding: 6px 4px;
+                border-radius: 4px;
+                font-size: 11.5px;
+                font-weight: 500;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+                cursor: pointer;
+                transition: background 0.15s ease, color 0.15s ease;
+
+                i {
+                    font-size: 14px;
+                }
+
+                &:hover {
+                    background: var(--nav-menu-hover);
+                }
+
+                &.selected {
+                    background: var(--accent);
+                    color: #ffffff;
+
+                    i {
+                        color: #ffffff;
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 600px) {
+        padding-inline: 8px;
+
+        .left {
+            gap: 8px;
+
+            .navitem:not(:first-of-type) {
+                display: none;
+            }
+        }
+
+        .right {
+            gap: 10px;
+
+            .wifi-icon {
+                display: none;
+            }
+
+            .date-time {
+                font-size: 11.5px;
+            }
+        }
+    }
 }

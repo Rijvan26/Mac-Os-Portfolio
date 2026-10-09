@@ -1,35 +1,172 @@
-import React from 'react'
+import React, { useState, useMemo, useCallback } from 'react'
 import Macwindow from './Macwindow'
-import githubData from '../../assets/github.json'
-import "./github.scss"  
+import { PROJECTS, FEATURED_PROJECTS } from './Projects/projectData'
+import ProjectSidebar from './Projects/ProjectSidebar'
+import ProjectToolbar from './Projects/ProjectToolbar'
+import ProjectCard from './Projects/ProjectCard'
+import ProjectDetail from './Projects/ProjectDetail'
+import './github.scss'
 
-const GitCard = ({ data = {id:1,image:"",title:"",description:"",repolink:"",livelink:"",tech:[],features:[],category:"",status:""}}) => {
-        return <div className="card">
-            <img src={data.image} alt="" />
-            <h1>{data.title}</h1>
-            <p>{data.description}</p>
-             <div className="tags">
-              {
-                data.tech.map(tech => <span key={tech} className="tag">{tech}</span>)
-              }
-                </div> 
-                <div className="urls">
-          <a href={data.repolink}>Repository</a>
-          <a href={data.livelink}>Live Demo</a>
-                </div>
-        </div>
-}
+const Github = ({
+  windowName = 'github',
+  setWindowState,
+  toggleMaximize,
+  isMaximized,
+  isMinimized,
+  isFocused,
+  zIndex,
+  bringToFront,
+  ...rest
+}) => {
+  const [currentFilter, setCurrentFilter] = useState('all')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [selectedProject, setSelectedProject] = useState(null)
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
 
-const Github = ({ windowName, setWindowState, toggleMaximize, isMaximized }) => {
+  // Filter projects based on sidebar category selection and search query
+  const filteredProjects = useMemo(() => {
+    // 1. Sidebar filter
+    let baseList = PROJECTS
+    if (currentFilter === 'featured') {
+      baseList = FEATURED_PROJECTS
+    } else if (currentFilter !== 'all') {
+      baseList = PROJECTS.filter((p) => p.category === currentFilter)
+    }
 
+    // 2. Search query filter
+    const query = searchQuery.trim().toLowerCase()
+    if (!query) return baseList
+
+    return baseList.filter((p) => {
+      const matchName = p.name.toLowerCase().includes(query)
+      const matchDesc = p.description.toLowerCase().includes(query)
+      const matchTech = p.technologies.some((tech) =>
+        tech.toLowerCase().includes(query)
+      )
+      const matchFeatures = p.features.some((feat) =>
+        feat.toLowerCase().includes(query)
+      )
+      const matchCategory = p.category.toLowerCase().includes(query)
+
+      return matchName || matchDesc || matchTech || matchFeatures || matchCategory
+    })
+  }, [currentFilter, searchQuery])
+
+  // Handlers
+  const handleSelectFilter = useCallback((filterKey) => {
+    setCurrentFilter(filterKey)
+    setSelectedProject(null)
+    setMobileSidebarOpen(false)
+  }, [])
+
+  const handleSelectProject = useCallback((project) => {
+    setSelectedProject(project)
+  }, [])
+
+  const handleBackToGrid = useCallback(() => {
+    setSelectedProject(null)
+  }, [])
+
+  const handleClearSearch = useCallback(() => {
+    setSearchQuery('')
+  }, [])
+
+  const handleResetFilters = useCallback(() => {
+    setCurrentFilter('all')
+    setSearchQuery('')
+    setSelectedProject(null)
+  }, [])
+
+  const handleToggleMobileSidebar = useCallback(() => {
+    setMobileSidebarOpen((prev) => !prev)
+  }, [])
 
   return (
-    <Macwindow windowName={windowName} setWindowState={setWindowState} toggleMaximize={toggleMaximize} isMaximized={isMaximized}>
-        <div className="cards">
-        {githubData.map(project => {
-            return <GitCard data={project} />
-        })}
+    <Macwindow
+      windowName={windowName}
+      setWindowState={setWindowState}
+      toggleMaximize={toggleMaximize}
+      isMaximized={isMaximized}
+      isMinimized={isMinimized}
+      isFocused={isFocused}
+      zIndex={zIndex}
+      bringToFront={bringToFront}
+      width="54rem"
+      height="34rem"
+      title="Projects"
+      {...rest}
+    >
+      <div className="finder-window-body">
+        {/* Finder Toolbar */}
+        <ProjectToolbar
+          currentFilter={currentFilter}
+          selectedProject={selectedProject}
+          onBack={handleBackToGrid}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onClearSearch={handleClearSearch}
+          itemCount={filteredProjects.length}
+          onToggleMobileSidebar={handleToggleMobileSidebar}
+        />
+
+        {/* Finder Layout: Left Sidebar + Main Content */}
+        <div className="finder-main-area">
+          <ProjectSidebar
+            currentFilter={currentFilter}
+            onSelectFilter={handleSelectFilter}
+            isOpenMobile={mobileSidebarOpen}
+            onCloseMobile={() => setMobileSidebarOpen(false)}
+          />
+
+          {/* Backdrop for mobile drawer */}
+          {mobileSidebarOpen && (
+            <div
+              className="finder-mobile-backdrop"
+              onClick={() => setMobileSidebarOpen(false)}
+              aria-hidden="true"
+            />
+          )}
+
+          {/* Main Content Pane */}
+          <section className="finder-content" aria-label="Projects view">
+            {selectedProject ? (
+              <ProjectDetail
+                project={selectedProject}
+                onBack={handleBackToGrid}
+              />
+            ) : filteredProjects.length > 0 ? (
+              <div className="finder-cards-grid">
+                {filteredProjects.map((project) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    onSelectProject={handleSelectProject}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="finder-empty-state">
+                <div className="empty-icon-wrap">
+                  <i className="ri-search-eye-line" />
+                </div>
+                <h3 className="empty-title">No projects found</h3>
+                <p className="empty-desc">
+                  {searchQuery
+                    ? `No projects matched "${searchQuery}". Try searching for another name or technology.`
+                    : `No projects found in this category.`}
+                </p>
+                <button
+                  type="button"
+                  className="empty-reset-btn"
+                  onClick={handleResetFilters}
+                >
+                  Show All Projects
+                </button>
+              </div>
+            )}
+          </section>
         </div>
+      </div>
     </Macwindow>
   )
 }

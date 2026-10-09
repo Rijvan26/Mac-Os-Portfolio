@@ -1,35 +1,357 @@
-.cli-window{
-    height: 100%;
-    overflow:auto;
-    width: 100%;
-    padding-bottom:2rem;
-    background-color: rgb(36, 35, 35);
-
-
-div[name="react-console-emulator"] {
+.cli-window {
     height: 100%;
     width: 100%;
-    background-color: transparent !important;
-}
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: var(--terminal-bg);
+    color: var(--terminal-text);
+    font-family: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    transition: background-color 0.22s ease, color 0.22s ease;
+    user-select: text;
 
-.username {
-    color: rgb(49, 194, 5);
-}
+    div[name="react-console-emulator"] {
+        height: 100%;
+        width: 100%;
+        background-color: transparent !important;
+        box-sizing: border-box;
+    }
 
-.dateterminal{
-    color: aqua;
-}
+    div[name="react-console-emulator__content"] {
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        word-break: break-word;
+        color: var(--terminal-text) !important;
 
-.projectsTermi{
-    color: rgba(23, 7, 250, 0.952);
-    white-space: pre-line;
-}
+        > div {
+            color: var(--terminal-text) !important;
+        }
+    }
 
-.github{
-    color: rgba(107, 106, 106, 0.377);
-    // background-color: black;
-}
-.aboutTerminal{
-    color: rgb(157, 221, 7);
-}
+    div[name="react-console-emulator__inputArea"] {
+        display: flex;
+        align-items: center;
+        margin-top: 4px;
+    }
+
+    input[name="react-console-emulator__input"] {
+        font-family: inherit;
+        background: transparent;
+        border: none;
+        outline: none;
+        caret-color: var(--terminal-prompt);
+        color: var(--terminal-text);
+        font-size: 13px;
+    }
+
+    ::selection {
+        background: rgba(56, 189, 248, 0.3);
+    }
+
+    // Common Section Title
+    .terminal-section-title {
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--accent);
+        margin-bottom: 6px;
+        letter-spacing: 0.02em;
+    }
+
+    // Help Command
+    .terminal-help {
+        margin-block: 4px;
+
+        .terminal-help-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 4px 16px;
+            margin-top: 6px;
+
+            .help-entry {
+                display: flex;
+                gap: 12px;
+                line-height: 1.45;
+
+                .help-keyword {
+                    color: #10b981;
+                    font-weight: 600;
+                    min-width: 90px;
+                    flex-shrink: 0;
+                }
+
+                .help-meaning {
+                    color: var(--terminal-text);
+                    opacity: 0.88;
+                }
+            }
+        }
+    }
+
+    // Whoami Command
+    .terminal-whoami {
+        margin-block: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+
+        .whoami-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #10b981;
+        }
+
+        .whoami-title {
+            color: #38bdf8;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .whoami-stack {
+            color: var(--terminal-text);
+            margin-top: 2px;
+            opacity: 0.92;
+        }
+
+        .whoami-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--window-text-secondary);
+            margin-top: 4px;
+        }
+    }
+
+    // About Command
+    .terminal-about {
+        margin-block: 4px;
+        line-height: 1.5;
+
+        p {
+            margin-bottom: 4px;
+            color: var(--terminal-text);
+            opacity: 0.92;
+
+            strong {
+                color: #10b981;
+            }
+        }
+    }
+
+    // Skills Command
+    .terminal-skills {
+        margin-block: 4px;
+
+        .skill-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 5px;
+            line-height: 1.45;
+
+            .skill-cat {
+                color: #38bdf8;
+                font-weight: 600;
+                min-width: 110px;
+                flex-shrink: 0;
+            }
+
+            .skill-items {
+                color: var(--terminal-text);
+                opacity: 0.9;
+            }
+        }
+    }
+
+    // Projects Command
+    .terminal-projects {
+        margin-block: 4px;
+
+        .project-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 6px;
+
+            .project-item {
+                display: flex;
+                gap: 12px;
+                align-items: baseline;
+
+                .project-num {
+                    color: #f59e0b;
+                    font-weight: 600;
+                    font-size: 12px;
+                    flex-shrink: 0;
+                }
+
+                .project-details {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1px;
+
+                    .project-title {
+                        color: #10b981;
+                        font-weight: 600;
+                        font-size: 13.5px;
+                    }
+
+                    .project-desc {
+                        color: var(--terminal-text);
+                        opacity: 0.85;
+                        font-size: 12.5px;
+                    }
+                }
+            }
+        }
+    }
+
+    // Experience Command
+    .terminal-experience {
+        margin-block: 4px;
+
+        .exp-card {
+            margin-bottom: 8px;
+
+            .exp-top {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                margin-bottom: 3px;
+
+                .exp-role {
+                    color: #10b981;
+                    font-weight: 600;
+                }
+
+                .exp-org {
+                    color: #38bdf8;
+                    font-weight: 500;
+                }
+
+                .exp-time {
+                    color: var(--window-text-secondary);
+                    font-size: 12px;
+                    margin-left: auto;
+                }
+            }
+
+            .exp-bullet {
+                color: var(--terminal-text);
+                opacity: 0.88;
+                font-size: 12.5px;
+                line-height: 1.45;
+                padding-left: 4px;
+            }
+        }
+    }
+
+    // Contact Command
+    .terminal-contact {
+        margin-block: 4px;
+
+        .contact-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 5px;
+            align-items: center;
+
+            .contact-type {
+                color: #f59e0b;
+                font-weight: 600;
+                min-width: 65px;
+            }
+
+            .contact-anchor {
+                color: var(--accent);
+                text-decoration: underline;
+                text-underline-offset: 2px;
+                transition: opacity 0.15s ease;
+
+                &:hover {
+                    opacity: 0.8;
+                }
+            }
+        }
+    }
+
+    // Feedback States
+    .terminal-success-output {
+        color: #10b981;
+        margin-block: 3px;
+        line-height: 1.45;
+    }
+
+    .terminal-error-output {
+        color: #f43f5e;
+        margin-block: 3px;
+        line-height: 1.5;
+    }
+
+    .terminal-info-output {
+        color: #38bdf8;
+        margin-block: 3px;
+        line-height: 1.45;
+    }
+
+    .terminal-hint {
+        color: var(--window-text-secondary);
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .terminal-code {
+        background: rgba(128, 128, 128, 0.16);
+        color: #f59e0b;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-weight: 500;
+    }
+
+    .terminal-date {
+        color: #06b6d4;
+        font-weight: 500;
+    }
+
+    .terminal-ls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-block: 3px;
+
+        .ls-dir {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .ls-file {
+            color: var(--terminal-text);
+            opacity: 0.9;
+        }
+    }
+
+    // Mobile Optimizations
+    @media (max-width: 600px) {
+        input[name="react-console-emulator__input"] {
+            font-size: 14px !important;
+        }
+
+        .terminal-help .terminal-help-table {
+            grid-template-columns: 1fr;
+        }
+
+        .terminal-experience .exp-card .exp-top {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1px;
+
+            .exp-time {
+                margin-left: 0;
+            }
+        }
+
+        .terminal-skills .skill-row {
+            flex-direction: column;
+            gap: 2px;
+        }
+    }
 }

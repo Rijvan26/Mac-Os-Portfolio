@@ -1,44 +1,212 @@
-import React from 'react'
+import React, { useState } from 'react'
 import "./dock.scss"
 
-const Dock = ({ windowState, setWindowState }) => {
+const DOCK_APPS = [
+  {
+    id: 'github',
+    title: 'GitHub',
+    className: 'github',
+    icon: '/docs-icons/github.svg',
+    action: (setWindowState) => setWindowState(state => ({ ...state, github: true })),
+  },
+  {
+    id: 'note',
+    title: 'Notes',
+    className: 'note',
+    icon: '/docs-icons/note.svg',
+    action: (setWindowState) => setWindowState(state => ({ ...state, note: true })),
+  },
+  {
+    id: 'resume',
+    title: 'Resume',
+    className: 'pdf',
+    icon: '/docs-icons/pdf.svg',
+    action: (setWindowState) => setWindowState(state => ({ ...state, resume: true })),
+  },
+  {
+    id: 'calender',
+    title: 'Calendar',
+    className: 'calender',
+    icon: '/docs-icons/calender.svg',
+    action: (setWindowState) => setWindowState(state => ({ ...state, calender: true })),
+  },
+  {
+    id: 'spotify',
+    title: 'Spotify',
+    className: 'spotify',
+    icon: '/docs-icons/spotify.svg',
+    action: (setWindowState) => setWindowState(state => ({ ...state, spotify: true })),
+  },
+  {
+    id: 'snake',
+    title: 'Snake Game',
+    className: 'snake',
+    icon: '/docs-icons/snake.svg?v=2',
+    action: (setWindowState) => setWindowState(state => ({ ...state, snake: true, snakeMaximized: true })),
+  },
+  {
+    id: 'mail',
+    title: 'Mail',
+    className: 'mail',
+    icon: '/docs-icons/mail.svg',
+    windowKey: 'contact',
+    action: (setWindowState) => setWindowState(state => ({ ...state, contact: true, contactMinimized: false })),
+  },
+  {
+    id: 'browser',
+    title: 'Safari',
+    className: 'browser',
+    icon: '/docs-icons/browser.svg',
+    action: (setWindowState) => setWindowState(state => ({ ...state, browser: true })),
+  },
+  {
+    id: 'cli',
+    title: 'Terminal',
+    className: 'cli',
+    icon: '/docs-icons/cli.svg',
+    action: (setWindowState) => setWindowState(state => ({ ...state, cli: true })),
+  },
+]
+
+const Dock = ({ windowState, setWindowState, bringToFront }) => {
+  const [hoveredIndex, setHoveredIndex] = useState(null)
+  const [clickedIndex, setClickedIndex] = useState(null)
+
+  const getMagnification = (index) => {
+    if (hoveredIndex === null) {
+      return { 
+        scale: 1, 
+        translateY: 0, 
+        zIndex: 1, 
+        paddingInline: '0.28rem' 
+      }
+    }
+    const distance = Math.abs(hoveredIndex - index)
+    if (distance === 0) {
+      return { 
+        scale: 1.36, 
+        translateY: -11, 
+        zIndex: 30, 
+        paddingInline: '0.78rem' 
+      }
+    }
+    if (distance === 1) {
+      return { 
+        scale: 1.18, 
+        translateY: -5, 
+        zIndex: 20, 
+        paddingInline: '0.50rem' 
+      }
+    }
+    if (distance === 2) {
+      return { 
+        scale: 1.06, 
+        translateY: -2, 
+        zIndex: 10, 
+        paddingInline: '0.36rem' 
+      }
+    }
+    return { 
+      scale: 1, 
+      translateY: 0, 
+      zIndex: 1, 
+      paddingInline: '0.28rem' 
+    }
+  }
+
+  const handleClick = (item, index) => {
+    setClickedIndex(index)
+    setTimeout(() => {
+      setClickedIndex(null)
+    }, 220)
+
+    const targetKey = item.windowKey || item.id
+    const isOpen = Boolean(windowState && windowState[targetKey])
+    const isMinimized = Boolean(windowState && windowState[`${targetKey}Minimized`])
+
+    if (isOpen && isMinimized) {
+      // Restore minimized window
+      setWindowState(state => ({
+        ...state,
+        [`${targetKey}Minimized`]: false
+      }))
+      if (bringToFront) bringToFront(targetKey)
+    } else if (isOpen) {
+      // Bring existing open window to front
+      if (bringToFront) bringToFront(targetKey)
+    } else {
+      // Open window
+      setWindowState(state => ({
+        ...state,
+        [targetKey]: true,
+        [`${targetKey}Minimized`]: false,
+        ...(targetKey === 'snake' ? { snakeMaximized: true } : {})
+      }))
+      if (bringToFront) bringToFront(targetKey)
+    }
+  }
+
   return (
-  <footer className="dock">
-    <div
-    onClick={() => {setWindowState(state => ({...state, github:true}))}}
-     className="icon github"><img src="/docs-icons/github.svg" alt="" /></div>
-    <div
-    onClick={() => {setWindowState(state => ({...state, note:true}))}}
-     className="icon note"><img src="/docs-icons/note.svg" alt="" /></div>
-    <div 
-    onClick={() => {setWindowState(state => ({...state, resume:true}))}}
-    className="icon pdf"><img src="/docs-icons/pdf.svg" alt="" /></div>
-    <div
-    onClick={() => {setWindowState(state => ({...state, calender:true}))}}
-     className="icon calender"><img src="/docs-icons/calender.svg" alt="" /></div>
-    <div
-    onClick={() => {setWindowState(state => ({...state, spotify:true}))}}
-     className="icon spotify"><img src="/docs-icons/spotify.svg" alt="" /></div>
-    <div
-      onClick={() =>{
-      const Email = "khanrijvan2604@gamil.com"
-      const Subject = "The message from portfolio"
-     window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${Email}&su=${Subject}`, "_blank");
-  
-    } }  
-      // onClick={() => {setWindowState(state => ({...state, mail:true}))}}
-     className="icon mail"><img src="/docs-icons/mail.svg" alt="" /></div>
-    <div 
-       onClick={() => {window.open("")}}
-    // {setWindowState(state => ({...state, link:true}))}
-    className="icon link"><img src="/docs-icons/link.svg" alt="" /></div>
-    <div
-    onClick={() => {setWindowState(state => ({...state, cli:true}))}}
-     className="icon cli"><img src="/docs-icons/cli.svg" alt="" /></div>
+    <footer 
+      className="dock" 
+      onMouseLeave={() => setHoveredIndex(null)}
+      role="toolbar"
+      aria-label="Application Dock"
+    >
+      {DOCK_APPS.map((item, index) => {
+        const { scale, translateY, zIndex, paddingInline } = getMagnification(index)
+        const isClicked = clickedIndex === index
+        const targetKey = item.windowKey || item.id
+        const isActive = Boolean(windowState && windowState[targetKey])
+        const isDirectHover = hoveredIndex === index
 
+        const transform = isClicked
+          ? 'scale(0.92) translateY(2px)'
+          : `scale(${scale}) translateY(${translateY}px)`
 
+        return (
+          <div
+            key={item.id}
+            className={`dock-item ${item.className || ''} ${isActive ? 'active' : ''} ${isClicked ? 'clicked' : ''}`}
+            style={{
+              zIndex,
+              paddingLeft: paddingInline,
+              paddingRight: paddingInline,
+            }}
+            onMouseEnter={() => setHoveredIndex(index)}
+            onClick={() => handleClick(item, index)}
+            role="button"
+            tabIndex={0}
+            aria-label={item.title}
+          >
+            {/* Tooltip on hover */}
+            <div
+              className={`dock-tooltip ${isDirectHover ? 'visible' : ''}`}
+              style={{
+                transform: `translateX(-50%) translateY(${isDirectHover ? `${translateY - 6}px` : '4px'})`
+              }}
+            >
+              {item.title}
+            </div>
 
-  </footer>
+            {/* Application Icon */}
+            <div
+              className={`icon ${item.className}`}
+              style={{ transform }}
+            >
+              <span className="icon-fill" aria-hidden="true" />
+              <img src={item.icon} alt={item.title} draggable={false} />
+            </div>
+
+            {/* Active Application Indicator Dot */}
+            <span 
+              className={`active-dot ${isActive ? 'visible' : ''}`} 
+              aria-hidden="true" 
+            />
+          </div>
+        )
+      })}
+    </footer>
   )
 }
 

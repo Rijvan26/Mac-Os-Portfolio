@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="45%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </radialGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.7)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0.15)" />
+    </linearGradient>
+    <linearGradient id="needleRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3b30" />
+      <stop offset="100%" stop-color="#d32f2f" />
+    </linearGradient>
+    <linearGradient id="needleWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Circular Outer Rim -->
+  <circle cx="64" cy="64" r="58" fill="url(#bgGrad)" stroke="url(#rimGrad)" stroke-width="2.5" filter="url(#shadow)" />
+
+  <!-- Inner Compass Ring -->
+  <circle cx="64" cy="64" r="50" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="2 4" />
+
+  <!-- Compass Compass Ticks (North, East, South, West) -->
+  <g stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round">
+    <line x1="64" y1="18" x2="64" y2="24" />
+    <line x1="64" y1="104" x2="64" y2="110" />
+    <line x1="18" y1="64" x2="24" y2="64" />
+    <line x1="104" y1="64" x2="110" y2="64" />
+  </g>
+
+  <!-- Minor Compass Ticks -->
+  <g stroke="rgba(255,255,255,0.35)" stroke-width="1.2" stroke-linecap="round">
+    <line x1="31.4" y1="31.4" x2="35.6" y2="35.6" />
+    <line x1="96.6" y1="31.4" x2="92.4" y2="35.6" />
+    <line x1="31.4" y1="96.6" x2="35.6" y2="92.4" />
+    <line x1="96.6" y1="96.6" x2="92.4" y2="92.4" />
+  </g>
+
+  <!-- Compass Needle (Rotated 45 degrees like Safari) -->
+  <g transform="rotate(-45 64 64)">
+    <!-- Red Half (Pointing Top) -->
+    <polygon points="64,18 70,64 64,61 58,64" fill="url(#needleRed)" />
+    <!-- White Half (Pointing Bottom) -->
+    <polygon points="64,110 70,64 64,67 58,64" fill="url(#needleWhite)" />
+    <!-- Center Pivot Pin -->
+    <circle cx="64" cy="64" r="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+    <circle cx="64" cy="64" r="2" fill="#d32f2f" />
+  </g>
+</svg>

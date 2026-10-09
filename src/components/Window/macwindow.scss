@@ -1,75 +1,267 @@
+.macwindow-rnd {
+  &.is-maximized {
+    width: 100vw !important;
+    height: calc(100vh - 32px - 70px) !important;
+    top: 32px !important;
+    left: 0 !important;
+    transform: none !important;
+  }
+
+  // Smooth animation when toggling maximize / restore
+  &.maximizing-transition {
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+}
+
+// Wrapper inside Rnd handling open/close/minimize/restore scale & opacity
+.window-wrapper {
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+
+  &.anim-opening {
+    animation: windowOpen 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  &.anim-closing {
+    animation: windowClose 0.2s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+  }
+
+  &.anim-minimizing {
+    animation: windowMinimize 0.26s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+  }
+
+  &.anim-restoring {
+    animation: windowRestore 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes windowOpen {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes windowClose {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+}
+
+@keyframes windowMinimize {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(140px) scale(0.62);
+  }
+}
+
+@keyframes windowRestore {
+  0% {
+    opacity: 0;
+    transform: translateY(140px) scale(0.62);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// The Window Container
 .window {
-    background: rgb(10, 10, 10);
-    border-radius: 5px;
-    height: 100%;
-    width: 100%;
-    overflow: hidden;
-    transition: border-radius 0.3s ease; // Smooth transition for corners
+  background: var(--window-bg);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--window-border);
+  box-shadow: var(--window-shadow);
+  border-radius: 10px;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: 
+    border-radius 0.25s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
 
-    // Use & for the maximized state
-    &.maximized {
-        border-radius: 0;
-        border: none;
-        z-index: 1000;
+  // Active / Focused Window State
+  &.focused {
+    border-color: var(--window-border-focused);
+    box-shadow: var(--window-shadow-focused), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+
+    .nav .macusername h3 {
+      color: var(--window-text);
+      opacity: 1;
     }
 
-    .nav {
+    .nav .dots .dot {
+      opacity: 1;
+      filter: none;
+    }
+  }
+
+  // Inactive / Unfocused Window State
+  &:not(.focused) {
+    border-color: var(--window-border);
+    box-shadow: var(--window-shadow);
+    opacity: var(--window-inactive-opacity, 0.99);
+
+    .nav .macusername h3 {
+      color: var(--window-inactive-title, var(--window-text-secondary));
+      opacity: 0.85;
+    }
+
+    .nav .dots .dot {
+      opacity: var(--window-inactive-dots-opacity, 0.52);
+      filter: var(--window-inactive-dots-filter, grayscale(60%));
+    }
+
+    &:hover .nav .dots .dot {
+      opacity: 0.92;
+      filter: none;
+    }
+  }
+
+  // Maximized state
+  &.maximized {
+    border-radius: 0;
+    border: none;
+  }
+
+  // Title Bar (Strictly fixed, never shrinks, never pushed away)
+  .nav.window-titlebar {
+    display: flex;
+    cursor: default;
+    padding-inline: 12px;
+    align-items: center;
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    flex-shrink: 0;
+    position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+    background: var(--window-nav-bg);
+    border-bottom: 1px solid var(--window-border-subtle);
+    user-select: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    // Traffic Light Buttons
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      z-index: 2;
+
+      .dot {
+        height: 12px;
+        width: 12px;
+        border-radius: 50%;
         display: flex;
-        cursor: default; // Change to default, usually only the title/drag area is a pointer
-        padding-inline: 8px;
         align-items: center;
-        padding-block: 5px;
-        position: relative;
-        gap: 12px;
-        font-family: system-ui, -apple-system, sans-serif;
-        border-bottom: 1px solid rgba(202, 201, 201, 0.2);
+        justify-content: center;
+        cursor: pointer;
+        border: 0.5px solid rgba(0, 0, 0, 0.15);
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
+        transition: opacity 0.15s ease, filter 0.15s ease, transform 0.1s ease;
 
-        .dots {
-            display: flex;
-            gap: 8px;
-
-            // Shared logic for all dots
-            .dot {
-                height: 12px;
-                width: 12px;
-                border-radius: 50%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                cursor: pointer;
-
-                i {
-                    font-size: 10px;
-                    opacity: 0; // Hidden by default
-                    transition: opacity 0.2s ease;
-                    color: rgba(0, 0, 0, 0.5);
-                }
-
-                // Show icon when hovering over the dot circle
-                &:hover i {
-                    opacity: 1;
-                }
-            }
-
-            // Colors
-            .red { background: #ff5f56; }
-            .yellow { background: #ffbd2e; }
-            .green { background: #27c93f; }
+        &:active {
+          transform: scale(0.92);
         }
 
-        .macusername h3 {
-            font-size: 12px;
-            font-weight: 400;
-            color: rgb(214, 212, 212);
+        i {
+          font-size: 9px;
+          opacity: 0;
+          transition: opacity 0.15s ease;
+          color: rgba(0, 0, 0, 0.6);
         }
+      }
+
+      // Reveal icons on hover of the dots group
+      &:hover .dot i {
+        opacity: 1;
+      }
+
+      // Traffic light button colors
+      .red { background: #ff5f56; }
+      .yellow { background: #ffbd2e; }
+      .green { background: #27c93f; }
     }
 
-    .mainpage {
-        height: calc(100% - 30px); // Subtract the nav height for better fit
-        width: 100%;
-        padding: 10px;
-        overflow-y: auto; // Let content scroll if it's too big
-    }
+    // Centered Window Title
+    .macusername {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      padding-inline: 70px;
 
-    
+      h3 {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: color 0.2s ease;
+      }
+    }
+  }
+
+  // Inner Application Viewport
+  .mainpage {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    height: calc(100% - 32px);
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: var(--window-text);
+  }
+
+  // Inactive Window Click-Focus Overlay
+  .window-inactive-overlay {
+    position: absolute;
+    inset: 32px 0 0 0;
+    z-index: 90;
+    background: transparent;
+    cursor: default;
+  }
+}
+
+// Accessibility: Respect prefers-reduced-motion
+@media (prefers-reduced-motion: reduce) {
+  .window-wrapper {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .macwindow-rnd.maximizing-transition {
+    transition: none !important;
+  }
 }

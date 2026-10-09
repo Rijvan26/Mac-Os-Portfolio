@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="40" height="40" fill="none">
+  <!-- Gamepad Body Silhouette -->
+  <path
+    d="M48 15 C44.5 15 40.5 16.5 32 16.5 C23.5 16.5 19.5 15 16 15 C8 15 3 21.5 3 30.5 C3 41.5 10.5 51 17.5 51 C21.5 51 24.5 47 26.5 42 L37.5 42 C39.5 47 42.5 51 46.5 51 C53.5 51 61 41.5 61 30.5 C61 21.5 56 15 48 15 Z"
+    fill="#ffffff"
+  />
+
+  <!-- D-Pad on Left Wing -->
+  <path
+    d="M19 25 H15 V28 H12 V32 H15 V35 H19 V32 H22 V28 H19 Z"
+    fill="#121316"
+  />
+
+  <!-- 4 Action Buttons on Right Wing -->
+  <circle cx="48" cy="25.5" r="2.2" fill="#121316" />
+  <circle cx="43.5" cy="30" r="2.2" fill="#121316" />
+  <circle cx="52.5" cy="30" r="2.2" fill="#121316" />
+  <circle cx="48" cy="34.5" r="2.2" fill="#121316" />
+
+  <!-- Center Gaming Accent (Subtle retro screen / vents) -->
+  <rect x="29" y="27" width="6" height="3" rx="1.5" fill="#121316" opacity="0.8" />
+  <circle cx="28" cy="34" r="1.5" fill="#10b981" />
+  <circle cx="36" cy="34" r="1.5" fill="#10b981" />
+</svg>

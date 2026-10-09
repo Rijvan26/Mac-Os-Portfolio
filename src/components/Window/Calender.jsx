@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Mackwindow from './Macwindow';
 import './Calendar.scss';
 
-const MacOSCalendar = ({windowName, setWindowState, toggleMaximize, isMaximized}) => {
+const MacOSCalendar = ({windowName, setWindowState, toggleMaximize, isMaximized, ...rest}) => {
   const [currDate, setCurrDate] = useState(new Date());
 
   const daysInMonth = (year, month) => new Date(year, month + 1, 0).getDate();
@@ -20,7 +20,7 @@ const MacOSCalendar = ({windowName, setWindowState, toggleMaximize, isMaximized}
     })
   }
   return (
-    <Mackwindow windowName={windowName} height='400px' setWindowState={setWindowState} toggleMaximize={toggleMaximize} isMaximized={isMaximized}>
+    <Mackwindow windowName={windowName} height='400px' setWindowState={setWindowState} toggleMaximize={toggleMaximize} isMaximized={isMaximized} {...rest}>
      
 
 <div className="window-container">

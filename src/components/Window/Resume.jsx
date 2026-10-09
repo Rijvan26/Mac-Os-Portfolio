@@ -1,11 +1,11 @@
 import React from 'react'
 import Mackwindow from './Macwindow'
 import "./resume.scss"
-const Resume = ({windowName, setWindowState, toggleMaximize, isMaximized}) => {
+const Resume = ({windowName, setWindowState, toggleMaximize, isMaximized, ...rest}) => {
   return (
-   <Mackwindow windowName={windowName} setWindowState={setWindowState} toggleMaximize={toggleMaximize} isMaximized={isMaximized}>
+   <Mackwindow windowName={windowName} setWindowState={setWindowState} toggleMaximize={toggleMaximize} isMaximized={isMaximized} {...rest}>
      <div className='resume-pdf'>
-  <iframe src="./resume.pdf" frameborder="0"></iframe>
+  <iframe src="./resume.pdf" style={{ border: 'none', width: '100%', height: '100%' }} title="Resume PDF"></iframe>
     </div>
    </Mackwindow>
   )

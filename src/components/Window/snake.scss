@@ -1,0 +1,158 @@
+.snake-window-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  background: #090a0f;
+
+  .snake-iframe {
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    display: block;
+    filter: none !important;
+    background: transparent;
+    opacity: 1;
+    transition: opacity 0.2s ease-in;
+
+    &.loading {
+      opacity: 0;
+    }
+  }
+
+  // Polished Apple-style Loading State Overlay
+  .snake-loading-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--window-bg, rgba(20, 21, 26, 0.95));
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    z-index: 10;
+    user-select: none;
+
+    .snake-spinner {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #10b981;
+      animation: snakeSpin 0.75s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .snake-loading-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary, #ffffff);
+      letter-spacing: -0.01em;
+      margin-top: 4px;
+    }
+
+    .snake-loading-subtitle {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-secondary, rgba(255, 255, 255, 0.65));
+      letter-spacing: 0.01em;
+    }
+  }
+
+  // Graceful Fallback UI if embedding is blocked
+  .snake-fallback-container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 2rem;
+    text-align: center;
+    background: var(--window-bg, rgba(20, 21, 26, 0.95));
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    z-index: 10;
+    color: var(--text-primary, #ffffff);
+
+    .fallback-icon {
+      font-size: 2.8rem;
+      color: #10b981;
+      line-height: 1;
+      filter: drop-shadow(0 4px 12px rgba(16, 185, 129, 0.3));
+    }
+
+    .fallback-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text-primary, #ffffff);
+    }
+
+    .fallback-text {
+      font-size: 0.88rem;
+      max-width: 420px;
+      margin: 0;
+      line-height: 1.5;
+      color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+    }
+
+    .fallback-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 0.65rem 1.4rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 16px -2px rgba(16, 185, 129, 0.45);
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+
+      &:hover {
+        transform: translateY(-1px) scale(1.02);
+        box-shadow: 0 6px 20px -2px rgba(16, 185, 129, 0.6);
+      }
+
+      &:active {
+        transform: translateY(1px) scale(0.98);
+      }
+    }
+  }
+}
+
+@keyframes snakeSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+[data-theme="light"] {
+  .snake-window-container {
+    .snake-loading-overlay {
+      background: rgba(246, 246, 248, 0.94);
+      .snake-spinner {
+        border-color: rgba(0, 0, 0, 0.1);
+        border-top-color: #059669;
+      }
+    }
+    .snake-fallback-container {
+      background: rgba(246, 246, 248, 0.94);
+    }
+  }
+}

@@ -1,105 +1,140 @@
 /**
  * @file: profile.config.ts
- * @author: Engineering Portfolio
- * @summary: A high-performance full-stack engineer.
+ * @author: Rijvan Khan
+ * @role: MERN Stack Developer
+ * @phone: +91-7389974179
+ * @email: khanrijvan2610@gmail.com
+ * @github: https://github.com/Rijvan26
+ * @linkedin: https://linkedin.com/in/rijvaan-khan-8884291b7
+ * @summary: Full-Stack MERN Developer building responsive, high-performance web applications.
  */
 
 // --------------------------------------------------
-// 1. CORE DEPENDENCIES & SKILLS
+// 1. CORE DEPENDENCIES & TECH STACK
 // --------------------------------------------------
 
 const TECH_STACK = {
   frontend: [
-    "React.js",    // 100%
-    "Next.js",     // 95%
-    "TailwindCSS", // 90%
-    "Three.js",    // 70%
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "React.js",
+    "Tailwind CSS",
+    "Redux Toolkit",
   ],
   backend: [
-    "Node.js",     // 90%
-    "PostgreSQL",  // 85%
-    "Redis",       // 75%
-    "Docker",      // 80%
+    "Node.js",
+    "Express.js",
+    "REST APIs",
+    "JWT Authentication",
+    "Nodemailer",
   ],
-  tools: ["AWS", "Git", "Figma", "Linux"]
+  database: [
+    "MongoDB",
+    "Mongoose",
+  ],
+  toolsAndPlatforms: [
+    "Git",
+    "GitHub",
+    "VS Code",
+    "Postman",
+    "Vercel",
+    "Render",
+  ]
 };
 
 // --------------------------------------------------
-// 2. EXPERIENCE LOG (Reverse Chronological)
+// 2. EXPERIENCE & HACKATHONS
 // --------------------------------------------------
 
 class ProfessionalHistory {
   
-  /** * CURRENT ROLE
-   * @period 2023 - Present 
+  /**
+   * HACKATHON PROJECT
+   * @period April 2026
+   * @stack React.js, JavaScript, GitHub
    */
-  public async TechFlow_Systems(): Promise<Impact> {
-    const role = "Senior Full-Stack Engineer";
+  public async HackathonProject(): Promise<Impact> {
+    const role = "Frontend Developer & Tester";
+    const team = "Team Collaboration Project";
     
-    // Key Achievements
-    const optimized = await api.optimize({ strategy: "Redis Caching" });
-    const latencyReduction = "40%";
+    // Key Achievements:
+    const webApp = "Developed responsive web application during hackathon";
+    const components = "Built reusable, user-friendly frontend components using React.js";
+    const testing = "Tested application features, identified UI bugs, improved usability";
     
-    const leadership = this.mentor(["Jr. Dev 1", "Jr. Dev 2", "Jr. Dev 3"]);
-    const architecture = "Monolith -> Microservices Migration";
-    
-    return { role, optimized, architecture, leadership };
-  }
-
-  /** * PREVIOUS ROLE
-   * @period 2021 - 2023
-   */
-  public PixelPerfect_Studios(): void {
-    this.role = "Frontend Developer";
-    this.focus = "High-Fidelity Animations";
-    
-    // Implemented GSAP scroll-triggers for 15+ clients
-    // Improved Lighthouse Performance Scores: 65 -> 98
+    return { role, team, webApp, components, testing };
   }
 }
 
 // --------------------------------------------------
-// 3. COMPETITIVE ACHIEVEMENTS
+// 3. FEATURED PROJECTS (from Resume)
 // --------------------------------------------------
 
-interface HackathonWin {
-  rank: number;
-  event: string;
-  project: string;
+interface ProjectItem {
+  name: string;
+  period: string;
+  stack: string[];
+  highlights: string[];
 }
 
-const trophyCabinet: HackathonWin[] = [
+const featuredProjects: ProjectItem[] = [
   {
-    rank: 1,
-    event: "Global AI Hackathon 2024",
-    project: "EcoVision (Computer Vision Waste Segregation)",
-    // Prize: $5,000
+    name: "Intelexx AI – Real-Time AI Search Assistant",
+    period: "June 2026",
+    stack: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini API", "Tailwind CSS", "JWT", "Nodemailer", "Tavily"],
+    highlights: [
+      "Perplexity AI-inspired full-stack search engine with real-time web results",
+      "AI model & Tavily web search integration for instant answer synthesis",
+      "Secure JWT auth, protected routes & Nodemailer OTP email verification",
+      "Responsive chat UI with conversation history, markdown & typing indicators",
+      "Scalable backend APIs with session persistence & efficient DB queries"
+    ]
   },
   {
-    rank: 500, // Top 500 Global
-    event: "Google Code Jam 2023",
-    project: "Algorithm Optimization (Dynamic Programming)",
+    name: "Student Management System",
+    period: "Sep 2026",
+    stack: ["React.js", "JavaScript", "Tailwind CSS"],
+    highlights: [
+      "Component-based student management application with structured architecture",
+      "Full CRUD functionality: Add, View, Edit, and Delete student records",
+      "Instant search & filtering functionality across all records",
+      "Responsive, mobile-friendly interface designed with Tailwind CSS"
+    ]
+  },
+  {
+    name: "FakeStore E-Commerce Platform",
+    period: "2026",
+    stack: ["React.js", "JavaScript", "FakeStore API", "React Router"],
+    highlights: [
+      "Responsive e-commerce web application utilizing FakeStore REST API",
+      "Product listing, category filtering, detail pages & instant search",
+      "Shopping cart with dynamic quantity management and price calculation",
+      "Seamless React Router client-side page navigation with state handling"
+    ]
   }
 ];
 
 // --------------------------------------------------
-// 4. ACADEMIC BACKGROUND
+// 4. ACADEMIC EDUCATION
 // --------------------------------------------------
 
-const education = new Map<string, string>([
-  ["Stanford University", "MS Computer Science (3.9 GPA)"],
-  ["MIT World Peace Univ", "B.Tech Information Tech (8.8 CGPA)"]
-]);
+const education = {
+  institution: "P.G College, Guna",
+  degree: "B.A Arts",
+  graduated: "2026"
+};
 
 export default new ProfessionalHistory();
 
-
 ```bash
-# TERMINAL OUTPUT
+# DEVELOPER PROFILE SUMMARY
 # ---------------------------------------
-$ user --status
+$ developer --whoami
+> Name: Rijvan Khan
+> Title: MERN Stack Developer
+> Contact: khanrijvan2610@gmail.com | +91-7389974179
+> Links: github.com/Rijvan26 | linkedin.com/in/rijvaan-khan-8884291b7
 > Status: Open to Opportunities
-> Location: Global / Remote
-> Loading Assets... [||||||||||] 100%
-> Ready.
+> Location: Guna, MP / Remote
 ```
