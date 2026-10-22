@@ -180,17 +180,17 @@ const Macwindow = ({
         zIndex: isMaximized ? 1000 : zIndex,
       }}
       size={isMaximized 
-        ? { width: '100vw', height: 'calc(100vh - 32px - 72px)' } 
+        ? { width: '100%', height: 'calc(100vh - 30px)' } 
         : size
       }
-      position={isMaximized ? { x: 0, y: 32 } : position}
+      position={isMaximized ? { x: 0, y: 30 } : position}
       onDragStop={(e, d) => {
         if (!isMaximized) {
-          const minY = 32
-          const maxY = Math.max(minY, (window.innerHeight || 800) - 100)
-          const maxX = Math.max(0, (window.innerWidth || 1200) - 100)
+          const minY = 30
+          const maxY = Math.max(minY, (window.innerHeight || 800) - 80)
+          const maxX = Math.max(0, (window.innerWidth || 1200) - 80)
           setPosition({ 
-            x: Math.min(Math.max(-100, d.x), maxX), 
+            x: Math.min(Math.max(-40, d.x), maxX), 
             y: Math.max(minY, Math.min(d.y, maxY)) 
           })
         }
@@ -200,17 +200,18 @@ const Macwindow = ({
           setSize({ width: ref.style.width, height: ref.style.height })
           setPosition({
             x: newPosition.x,
-            y: Math.max(32, newPosition.y)
+            y: Math.max(30, newPosition.y)
           })
         }
       }}
       dragHandleClassName="window-titlebar"
       cancel=".dots, .dots *, button, a, input, select, textarea"
       disableDragging={isMaximized}
+      enableResizing={!isMaximized}
       minWidth={280}
       minHeight={180}
-      maxWidth={typeof window !== 'undefined' ? Math.max(320, window.innerWidth - 20) : 'calc(100vw - 20px)'}
-      maxHeight={typeof window !== 'undefined' ? Math.max(260, window.innerHeight - 105) : 'calc(100vh - 105px)'}
+      maxWidth={isMaximized ? '100%' : (typeof window !== 'undefined' ? Math.max(300, window.innerWidth - 10) : '100%')}
+      maxHeight={isMaximized ? 'calc(100vh - 30px)' : (typeof window !== 'undefined' ? Math.max(240, window.innerHeight - 30) : '100%')}
       onMouseDownCapture={handleWindowFocus}
       onMouseDown={handleWindowFocus}
     >
