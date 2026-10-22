@@ -24,7 +24,7 @@ export const PROJECTS = rawProjects.map((item) => {
     category: item.category || 'General',
     status: item.status || 'Completed',
     // Featured selection: Projects with rich capabilities (e.g. Full Stack, Realtime, Dashboard, AI)
-    featured: [1, 2, 4, 5].includes(item.id),
+    featured: [1, 2, 3, 4, 5, 6].includes(item.id),
   }
 })
 

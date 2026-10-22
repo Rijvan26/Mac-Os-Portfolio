@@ -750,6 +750,23 @@
             border-color: var(--accent);
           }
         }
+
+        &.disabled-btn,
+        &:disabled {
+          opacity: 0.55;
+          cursor: not-allowed;
+          pointer-events: none;
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px dashed var(--window-border-subtle);
+          color: var(--window-text-secondary);
+          box-shadow: none;
+
+          &:hover {
+            transform: none;
+            box-shadow: none;
+            background: rgba(255, 255, 255, 0.05);
+          }
+        }
       }
     }
   }

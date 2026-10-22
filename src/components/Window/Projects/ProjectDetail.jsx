@@ -72,38 +72,48 @@ const ProjectDetail = ({ project, onBack }) => {
 
           {/* Action Links */}
           <div className="detail-action-buttons">
-            {hasLiveDemo && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="detail-btn primary-btn"
-                title={`Open Live Demo for ${project.name}`}
-              >
-                <i className="ri-global-line" />
-                <span>Live Demo</span>
-                <i className="ri-external-link-line btn-ext-icon" />
-              </a>
-            )}
+            {hasLiveDemo ? (
+              <>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="detail-btn primary-btn"
+                  title={`Open Live Demo for ${project.name}`}
+                >
+                  <i className="ri-global-line" />
+                  <span>Live Demo</span>
+                  <i className="ri-external-link-line btn-ext-icon" />
+                </a>
 
-            {hasLiveDemo && (
+                <button
+                  type="button"
+                  className="detail-btn browser-btn"
+                  onClick={() => {
+                    window.dispatchEvent(
+                      new CustomEvent('portfolio-open-app', { detail: { appId: 'browser' } })
+                    )
+                    window.dispatchEvent(
+                      new CustomEvent('portfolio-browser-navigate', {
+                        detail: { url: project.liveUrl, title: project.name }
+                      })
+                    )
+                  }}
+                  title={`Open preview for ${project.name} in Safari Browser`}
+                >
+                  <i className="ri-compass-3-line" aria-hidden="true" />
+                  <span>Open in Browser</span>
+                </button>
+              </>
+            ) : (
               <button
                 type="button"
-                className="detail-btn browser-btn"
-                onClick={() => {
-                  window.dispatchEvent(
-                    new CustomEvent('portfolio-open-app', { detail: { appId: 'browser' } })
-                  )
-                  window.dispatchEvent(
-                    new CustomEvent('portfolio-browser-navigate', {
-                      detail: { url: project.liveUrl, title: project.name }
-                    })
-                  )
-                }}
-                title={`Open preview for ${project.name} in Safari Browser`}
+                className="detail-btn primary-btn disabled-btn"
+                disabled
+                title="Live demo is not available for this project"
               >
-                <i className="ri-compass-3-line" aria-hidden="true" />
-                <span>Open in Browser</span>
+                <i className="ri-global-line" />
+                <span>Live Demo (Unavailable)</span>
               </button>
             )}
 

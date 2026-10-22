@@ -61,12 +61,13 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
       usage: 'whoami',
       fn: () => (
         <div className="terminal-whoami">
-          <div className="whoami-name">Rijvan Khan</div>
+          <div className="whoami-name">Rizvan Khan</div>
           <div className="whoami-title">MERN Stack Developer</div>
-          <div className="whoami-stack">React.js • Node.js • Express.js • MongoDB • Tailwind CSS • Redux Toolkit</div>
+          <div className="whoami-stack">React.js • Node.js • Express.js • MongoDB • TypeScript • Redux Toolkit • RTK Query</div>
           <div className="whoami-meta">
             <span>Location: Guna, MP / Remote</span>
             <span>Status: Open to Opportunities</span>
+            <span>Contact: +91-7389974179 | khanrijvan2610@gmail.com</span>
           </div>
         </div>
       ),
@@ -79,13 +80,13 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
         <div className="terminal-about">
           <div className="terminal-section-title">About Me</div>
           <p>
-            Hi, I'm <strong>Rijvan Khan</strong> — a Full-Stack MERN Developer with experience building and deploying web applications using React, Node.js, Express, and MongoDB.
+            MERN Stack Developer with hands-on experience building full-stack web applications using React.js, Node.js, Express.js, and MongoDB.
           </p>
           <p style={{ marginTop: '6px' }}>
-            Strong understanding of JavaScript, RESTful APIs, authentication (JWT), and database design. Seeking opportunities to contribute to impactful software products while growing as a developer.
+            Skilled in RESTful API development, authentication and authorization, database operations, Redux Toolkit, and third-party integrations (Razorpay, ImageKit). Experienced in integrating frontend and backend functionality, implementing payment workflows, and structuring modular server-side applications.
           </p>
           <div className="terminal-hint" style={{ marginTop: '8px' }}>
-            Tip: Type <span className="terminal-code">open notes</span> to read my complete profile configuration.
+            Tip: Type <span className="terminal-code">open notes</span> to view my complete profile configuration.
           </div>
         </div>
       ),
@@ -98,20 +99,32 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
         <div className="terminal-skills">
           <div className="terminal-section-title">Technical Skills & Core Stack</div>
           <div className="skill-row">
+            <span className="skill-cat">Languages:</span>
+            <span className="skill-items">JavaScript (ES6+), TypeScript</span>
+          </div>
+          <div className="skill-row">
             <span className="skill-cat">Frontend:</span>
-            <span className="skill-items">HTML5, CSS3, JavaScript, React.js, Tailwind CSS, Redux Toolkit, React Router</span>
+            <span className="skill-items">React.js, HTML5, CSS3, React Router, Tailwind CSS, Redux Toolkit, RTK Query, Responsive Web Design</span>
           </div>
           <div className="skill-row">
             <span className="skill-cat">Backend:</span>
-            <span className="skill-items">Node.js, Express.js, REST APIs, JWT Authentication, Nodemailer OTP</span>
+            <span className="skill-items">Node.js, Express.js, RESTful APIs, Middleware, Request Validation, CRUD Operations</span>
+          </div>
+          <div className="skill-row">
+            <span className="skill-cat">Security:</span>
+            <span className="skill-items">JWT, Access & Refresh Tokens, HTTP-Only Cookies, Password Hashing with bcrypt</span>
           </div>
           <div className="skill-row">
             <span className="skill-cat">Database:</span>
-            <span className="skill-items">MongoDB, Mongoose</span>
+            <span className="skill-items">MongoDB, Mongoose, Schema Design, Indexing, Aggregation Pipeline</span>
           </div>
           <div className="skill-row">
-            <span className="skill-cat">Tools & Platforms:</span>
-            <span className="skill-items">Git & GitHub, VS Code, Postman, Vercel, Render</span>
+            <span className="skill-cat">Integrations:</span>
+            <span className="skill-items">Razorpay, ImageKit</span>
+          </div>
+          <div className="skill-row">
+            <span className="skill-cat">Tools & DevOps:</span>
+            <span className="skill-items">Git, GitHub, Postman, Docker, AWS, Vercel, Render</span>
           </div>
         </div>
       ),
@@ -122,46 +135,60 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
       usage: 'projects',
       fn: () => (
         <div className="terminal-projects">
-          <div className="terminal-section-title">Projects</div>
+          <div className="terminal-section-title">Projects (from Resume)</div>
           <div className="project-grid">
             <div className="project-item">
               <span className="project-num">01</span>
               <div className="project-details">
-                <span className="project-title">Intelexx AI</span>
-                <span className="project-desc">Real-Time AI Search Assistant (Perplexity-inspired, Gemini API, Tavily, JWT)</span>
+                <span className="project-title">RizzGram <span style={{ color: '#34c759', fontSize: '11px', fontWeight: 600 }}>• [Live Demo]</span></span>
+                <span className="project-desc">MERN Social Media Application (https://rizzzgram.onrender.com/)</span>
               </div>
             </div>
             <div className="project-item">
               <span className="project-num">02</span>
               <div className="project-details">
-                <span className="project-title">Student Management System</span>
-                <span className="project-desc">Component-based CRUD application with instant search and filtering</span>
+                <span className="project-title">Intelexx AI <span style={{ color: '#34c759', fontSize: '11px', fontWeight: 600 }}>• [Live Demo]</span></span>
+                <span className="project-desc">Real-Time AI Search Assistant (https://perplexity-phi-mauve.vercel.app/)</span>
               </div>
             </div>
             <div className="project-item">
               <span className="project-num">03</span>
               <div className="project-details">
-                <span className="project-title">FakeStore E-Commerce</span>
-                <span className="project-desc">Shopping platform with FakeStore API, dynamic cart, and price calculation</span>
+                <span className="project-title">Snake Game <span style={{ color: '#34c759', fontSize: '11px', fontWeight: 600 }}>• [Live Demo]</span></span>
+                <span className="project-desc">Retro Arcade Game (https://snakerizzz.netlify.app/)</span>
               </div>
             </div>
             <div className="project-item">
               <span className="project-num">04</span>
               <div className="project-details">
-                <span className="project-title">Snake Game</span>
-                <span className="project-desc">Classic retro arcade game deployed live on Netlify</span>
+                <span className="project-title">Student Management System <span style={{ color: '#34c759', fontSize: '11px', fontWeight: 600 }}>• [Live Demo]</span></span>
+                <span className="project-desc">CRUD & Records Portal (https://student-management-nine-lyart.vercel.app/)</span>
               </div>
             </div>
             <div className="project-item">
               <span className="project-num">05</span>
               <div className="project-details">
-                <span className="project-title">Hackathon Collaboration</span>
-                <span className="project-desc">Responsive web app with reusable components and feature testing</span>
+                <span className="project-title">Buy Me a Coffee <span style={{ opacity: 0.6, fontSize: '11px' }}>• (Offline)</span></span>
+                <span className="project-desc">Creator Support Platform (React, TS, Redux, RTK Query, Node, Express, MongoDB, Razorpay)</span>
+              </div>
+            </div>
+            <div className="project-item">
+              <span className="project-num">06</span>
+              <div className="project-details">
+                <span className="project-title">QuizApp <span style={{ opacity: 0.6, fontSize: '11px' }}>• (Offline)</span></span>
+                <span className="project-desc">Custom React-Inspired Framework (JavaScript, HTML5, CSS3, Custom UI Framework)</span>
+              </div>
+            </div>
+            <div className="project-item">
+              <span className="project-num">07</span>
+              <div className="project-details">
+                <span className="project-title">Schema Slayers <span style={{ opacity: 0.6, fontSize: '11px' }}>• (Offline)</span></span>
+                <span className="project-desc">Visual Backend Flow System (Hackathon 4th Place, Six-Member Team)</span>
               </div>
             </div>
           </div>
           <div className="terminal-hint" style={{ marginTop: '10px' }}>
-            Type: <span className="terminal-code">open projects</span> or <span className="terminal-code">open snake</span>
+            Type: <span className="terminal-code">open projects</span> or <span className="terminal-code">open resume</span>
           </div>
         </div>
       ),
@@ -184,19 +211,18 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
         const t = target.toLowerCase().trim()
 
         const projectAliases = {
+          coffee: 'Buy Me a Coffee',
+          buymeacoffee: 'Buy Me a Coffee',
           rizzgram: 'RizzGram',
           social: 'RizzGram',
+          quizapp: 'QuizApp',
+          quiz: 'QuizApp',
+          schemaslayers: 'Schema Slayers',
+          schema: 'Schema Slayers',
           intelx: 'IntelX AI',
+          intelexx: 'Intelexx AI',
           ai: 'IntelX AI',
           snitch: 'Snitch (E-Commerce Store)',
-          ecommerce: 'Snitch (E-Commerce Store)',
-          store: 'Snitch (E-Commerce Store)',
-          backend: 'Backend Generator',
-          generator: 'Backend Generator',
-          chat: 'Real-Time Chat App',
-          movie: 'Movie Streaming UI',
-          dashboard: 'Admin Dashboard',
-          weather: 'Weather App',
           projects: 'Projects Application',
           github: 'Projects Application',
         }
@@ -346,25 +372,32 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
     },
 
     experience: {
-      description: 'View work experience and education history.',
+      description: 'View work experience, education, and certifications.',
       usage: 'experience',
       fn: () => (
         <div className="terminal-experience">
           <div className="terminal-section-title">Professional Experience</div>
           <div className="exp-card">
             <div className="exp-top">
-              <span className="exp-role">Frontend Developer & Tester</span>
-              <span className="exp-org">Hackathon Project — Team Collaboration</span>
+              <span className="exp-role">Full-Stack Developer</span>
+              <span className="exp-org">Schema Slayers Hackathon (4th Place Finish)</span>
               <span className="exp-time">April 2026</span>
             </div>
-            <div className="exp-bullet">• Collaborated with team to develop responsive web application during hackathon</div>
-            <div className="exp-bullet">• Built reusable and user-friendly frontend components using React.js & JavaScript</div>
-            <div className="exp-bullet">• Tested application features, identified UI bugs, and improved overall usability</div>
+            <div className="exp-bullet">• Collaborated on Schema Slayers, a visual backend flow system designed to represent backend structures and workflows through a visual interface</div>
+            <div className="exp-bullet">• Contributed to full-stack feature integration, connecting frontend interactions with backend functionality and coordinating communication</div>
+            <div className="exp-bullet">• Worked on edge-case handling, feature testing, and integration debugging to improve consistency across application workflows</div>
+            <div className="exp-bullet">• Collaborated with five teammates to integrate and deliver the project, securing fourth place in the hackathon</div>
           </div>
 
           <div className="terminal-section-title" style={{ marginTop: '12px' }}>Education</div>
           <div className="exp-card">
-            <div className="exp-bullet">• <strong>P.G College, Guna</strong> — B.A Arts (Graduated: 2026)</div>
+            <div className="exp-bullet">• <strong>P.G. College, Guna</strong> — Bachelor of Arts (B.A.) (Graduated: 2026)</div>
+          </div>
+
+          <div className="terminal-section-title" style={{ marginTop: '12px' }}>Certifications</div>
+          <div className="exp-card">
+            <div className="exp-bullet">• <strong>Sheryians Coding School</strong> — Full Stack Development</div>
+            <div className="exp-bullet">• <strong>Sheryians Coding School</strong> — Data Structures and Algorithms (DSA)</div>
           </div>
         </div>
       ),
@@ -399,8 +432,8 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
           </div>
           <div className="contact-item">
             <span className="contact-type">LinkedIn:</span>
-            <a href="https://linkedin.com/in/rijvaan-khan-8884291b7" target="_blank" rel="noopener noreferrer" className="contact-anchor">
-              https://linkedin.com/in/rijvaan-khan-8884291b7
+            <a href="https://www.linkedin.com/in/rijvaan-khan" target="_blank" rel="noopener noreferrer" className="contact-anchor">
+              www.linkedin.com/in/rijvaan-khan
             </a>
           </div>
         </div>
@@ -424,10 +457,10 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
       description: 'Open LinkedIn profile in new tab.',
       usage: 'linkedin',
       fn: () => {
-        window.open('https://linkedin.com', '_blank')
+        window.open('https://www.linkedin.com/in/rijvaan-khan', '_blank')
         return (
           <div className="terminal-success-output">
-            Opening LinkedIn profile in a new tab...
+            Opening LinkedIn profile (www.linkedin.com/in/rijvaan-khan)...
           </div>
         )
       },

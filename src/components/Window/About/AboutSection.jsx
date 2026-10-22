@@ -9,6 +9,17 @@ const AboutSection = () => {
         <h2 className="section-title">About Me</h2>
       </div>
 
+      {/* Professional Summary Quote Card */}
+      {PROFILE.summary && (
+        <div className="about-summary-box">
+          <div className="summary-box-header">
+            <i className="ri-quote-text" aria-hidden="true" />
+            <span>Professional Summary</span>
+          </div>
+          <p className="summary-box-text">{PROFILE.summary}</p>
+        </div>
+      )}
+
       {/* Structured narrative cards communicating role, stack, passion, and direction */}
       <div className="about-narrative-grid">
         <div className="about-narrative-item">

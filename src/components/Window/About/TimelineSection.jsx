@@ -29,7 +29,10 @@ const TimelineSection = () => {
               <div className="timeline-header-row">
                 <div className="timeline-role-col">
                   <h3 className="timeline-role">{exp.role}</h3>
-                  <span className="timeline-company">{exp.company}</span>
+                  <div className="timeline-company-row">
+                    <span className="timeline-company">{exp.company}</span>
+                    {exp.type && <span className="timeline-team-badge">{exp.type}</span>}
+                  </div>
                 </div>
               </div>
 
@@ -47,7 +50,7 @@ const TimelineSection = () => {
         ))}
       </div>
 
-      {/* Academic Background & Honors */}
+      {/* Academic Background, Certifications & Honors */}
       <div className="timeline-sub-grid">
         {/* Education */}
         {PROFILE.education && PROFILE.education.length > 0 && (
@@ -65,6 +68,27 @@ const TimelineSection = () => {
                   </div>
                   <span className="sub-item-degree">{edu.degree}</span>
                   <span className="sub-item-period">{edu.period}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Certifications */}
+        {PROFILE.certifications && PROFILE.certifications.length > 0 && (
+          <div className="sub-grid-card">
+            <div className="sub-grid-header">
+              <i className="ri-award-line" aria-hidden="true" />
+              <h3 className="sub-grid-title">Certifications</h3>
+            </div>
+            <div className="sub-grid-items">
+              {PROFILE.certifications.map((cert, idx) => (
+                <div key={idx} className="sub-item">
+                  <div className="sub-item-top">
+                    <span className="sub-item-name">{cert.title}</span>
+                    <span className="sub-item-score">{cert.status || 'Verified'}</span>
+                  </div>
+                  <span className="sub-item-degree">{cert.issuer}</span>
                 </div>
               ))}
             </div>

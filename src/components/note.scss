@@ -406,6 +406,41 @@
 // 6. About Me & Current Focus
 // -----------------------------------------------------------------------------
 .about-overview-section {
+  .about-summary-box {
+    background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(var(--accent-rgb), 0.02) 100%);
+    border: 1px solid rgba(var(--accent-rgb), 0.22);
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    margin-bottom: 2px;
+
+    .summary-box-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+
+      i {
+        font-size: 14px;
+      }
+    }
+
+    .summary-box-text {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--card-text);
+      margin: 0;
+    }
+  }
+
   .about-narrative-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -568,6 +603,10 @@
           justify-content: center;
           font-size: 14px;
 
+          &.languages-icon {
+            background: rgba(0, 122, 255, 0.15);
+            color: #007aff;
+          }
           &.frontend-icon {
             background: rgba(10, 132, 255, 0.15);
             color: #0a84ff;
@@ -576,13 +615,21 @@
             background: rgba(52, 199, 89, 0.15);
             color: #34c759;
           }
+          &.auth-icon {
+            background: rgba(255, 69, 58, 0.15);
+            color: #ff453a;
+          }
           &.database-icon {
             background: rgba(191, 90, 242, 0.15);
             color: #bf5af2;
           }
-          &.tools-icon {
+          &.integrations-icon {
             background: rgba(255, 159, 10, 0.15);
             color: #ff9f0a;
+          }
+          &.tools-icon {
+            background: rgba(100, 210, 255, 0.15);
+            color: #64d2ff;
           }
           &.other-icon {
             background: rgba(255, 69, 58, 0.15);
@@ -726,10 +773,28 @@
               margin: 0;
             }
 
-            .timeline-company {
-              font-size: 12px;
-              font-weight: 500;
-              color: var(--window-text-secondary);
+            .timeline-company-row {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              flex-wrap: wrap;
+              margin-top: 2px;
+
+              .timeline-company {
+                font-size: 12px;
+                font-weight: 500;
+                color: var(--window-text-secondary);
+              }
+
+              .timeline-team-badge {
+                font-size: 9.5px;
+                font-weight: 600;
+                color: #ff9f0a;
+                background: rgba(255, 159, 10, 0.12);
+                border: 1px solid rgba(255, 159, 10, 0.25);
+                padding: 1px 6px;
+                border-radius: 4px;
+              }
             }
           }
         }
@@ -764,7 +829,7 @@
 
   .timeline-sub-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 12px;
     margin-top: 4px;
 

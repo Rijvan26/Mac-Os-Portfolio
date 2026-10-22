@@ -126,6 +126,31 @@ const ContactSection = () => {
               </div>
             </div>
           )}
+
+          {/* Phone action */}
+          {PROFILE.phone && (
+            <div className="contact-action-item" role="listitem">
+              <div className="action-top">
+                <div className="action-icon-wrap phone-icon" aria-hidden="true">
+                  <i className="ri-phone-line" />
+                </div>
+                <div className="action-details">
+                  <span className="action-label">Phone</span>
+                  <span className="action-val">{PROFILE.phone}</span>
+                </div>
+              </div>
+              <div className="action-buttons-wrap">
+                <a
+                  href={`tel:${PROFILE.phone}`}
+                  className="action-btn-link"
+                  title="Call via phone"
+                >
+                  <span>Call</span>
+                  <i className="ri-phone-fill" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

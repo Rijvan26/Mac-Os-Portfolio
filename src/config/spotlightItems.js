@@ -128,7 +128,7 @@ export const SPOTLIGHT_ITEMS = [
     iconType: 'img',
     iconBg: 'linear-gradient(180deg, #0a66c2 0%, #004182 100%)',
     keywords: ['linkedin', 'social', 'network', 'career', 'connections', 'profile'],
-    action: () => window.open('https://linkedin.com/in/rijvaan-khan-8884291b7', '_blank'),
+    action: () => window.open('https://www.linkedin.com/in/rijvaan-khan', '_blank'),
   },
   {
     id: 'github-profile',

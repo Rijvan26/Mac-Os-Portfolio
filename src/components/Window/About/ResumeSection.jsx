@@ -18,10 +18,10 @@ const ResumeSection = ({ onOpenResume }) => {
             <span className="pdf-tag">PDF</span>
           </div>
           <div className="resume-meta-info">
-            <h3 className="resume-filename">Resume.pdf</h3>
-            <span className="resume-subtitle">Full-Stack Engineer CV • Verified Credentials</span>
+            <h3 className="resume-filename">Rijvan_Resume.pdf</h3>
+            <span className="resume-subtitle">MERN Stack Developer CV • Verified Credentials</span>
             <div className="resume-tags-row">
-              <span className="resume-pill">Updated</span>
+              <span className="resume-pill">2026 Updated</span>
               <span className="resume-pill">Ready to View</span>
             </div>
           </div>

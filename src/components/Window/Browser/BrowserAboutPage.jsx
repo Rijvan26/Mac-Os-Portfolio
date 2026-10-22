@@ -55,9 +55,24 @@ const BrowserAboutPage = ({ onNavigate, onOpenApp }) => {
               <i className="ri-mail-line" aria-hidden="true" />
               <span>{PROFILE.email}</span>
             </span>
+            <span className="meta-item">
+              <i className="ri-phone-line" aria-hidden="true" />
+              <span>{PROFILE.phone}</span>
+            </span>
           </div>
         </div>
       </div>
+
+      {/* Professional Summary */}
+      {PROFILE.summary && (
+        <div className="about-browser-card summary-card">
+          <div className="summary-card-header">
+            <i className="ri-quote-text" aria-hidden="true" />
+            <span>Professional Summary</span>
+          </div>
+          <p className="summary-card-text">{PROFILE.summary}</p>
+        </div>
+      )}
 
       {/* Narrative Highlights */}
       <div className="narrative-cards-grid">
@@ -87,7 +102,10 @@ const BrowserAboutPage = ({ onNavigate, onOpenApp }) => {
             <div key={idx} className="timeline-entry">
               <div className="entry-period-badge">{exp.period}</div>
               <div className="entry-content">
-                <h4 className="entry-role">{exp.role} • <span className="entry-company">{exp.company}</span></h4>
+                <h4 className="entry-role">
+                  {exp.role} • <span className="entry-company">{exp.company}</span>
+                  {exp.type && <span className="entry-team-pill"> • {exp.type}</span>}
+                </h4>
                 <ul className="entry-bullets">
                   {exp.achievements.map((item, i) => (
                     <li key={i}>{item}</li>

@@ -1,71 +1,74 @@
 /**
  * @file: profile.config.ts
- * @author: Rijvan Khan
+ * @author: Rizvan Khan
  * @role: MERN Stack Developer
  * @phone: +91-7389974179
  * @email: khanrijvan2610@gmail.com
  * @github: https://github.com/Rijvan26
- * @linkedin: https://linkedin.com/in/rijvaan-khan-8884291b7
- * @summary: Full-Stack MERN Developer building responsive, high-performance web applications.
+ * @linkedin: https://www.linkedin.com/in/rijvaan-khan
+ * @summary: MERN Stack Developer with hands-on experience building full-stack web applications using React.js, Node.js, Express.js, and MongoDB.
  */
 
 // --------------------------------------------------
-// 1. CORE DEPENDENCIES & TECH STACK
+// 1. PROFESSIONAL SUMMARY
 // --------------------------------------------------
 
-const TECH_STACK = {
-  frontend: [
+const PROFESSIONAL_SUMMARY = `MERN Stack Developer with hands-on experience building full-stack web applications using React.js, Node.js, Express.js, and MongoDB. Skilled in RESTful API development, authentication and authorization, database operations, Redux Toolkit, and third-party integrations. Experienced in integrating frontend and backend functionality, implementing payment workflows, and structuring modular server-side applications. Seeking a junior full-stack development role to build maintainable software and contribute to real-world engineering projects.`;
+
+// --------------------------------------------------
+// 2. TECHNICAL SKILLS & STACK
+// --------------------------------------------------
+
+const TECHNICAL_SKILLS = {
+  programmingLanguages: [
+    "JavaScript (ES6+)",
+    "TypeScript",
+  ],
+  frontendDevelopment: [
+    "React.js",
     "HTML5",
     "CSS3",
-    "JavaScript",
-    "React.js",
+    "React Router",
     "Tailwind CSS",
     "Redux Toolkit",
+    "RTK Query",
+    "Responsive Web Design",
   ],
-  backend: [
+  backendDevelopment: [
     "Node.js",
     "Express.js",
-    "REST APIs",
-    "JWT Authentication",
-    "Nodemailer",
+    "RESTful APIs",
+    "Middleware",
+    "Request Validation",
+    "CRUD Operations",
+  ],
+  authenticationAndSecurity: [
+    "JWT",
+    "Access and Refresh Tokens",
+    "HTTP-Only Cookies",
+    "Password Hashing with bcrypt",
   ],
   database: [
     "MongoDB",
     "Mongoose",
+    "Schema Design",
+    "Indexing",
+    "Aggregation Pipeline",
+  ],
+  thirdPartyIntegrations: [
+    "Razorpay",
+    "ImageKit",
   ],
   toolsAndPlatforms: [
     "Git",
     "GitHub",
-    "VS Code",
     "Postman",
+    "Docker",
+    "AWS",
     "Vercel",
     "Render",
-  ]
+  ],
 };
-
-// --------------------------------------------------
-// 2. EXPERIENCE & HACKATHONS
-// --------------------------------------------------
-
-class ProfessionalHistory {
-  
-  /**
-   * HACKATHON PROJECT
-   * @period April 2026
-   * @stack React.js, JavaScript, GitHub
-   */
-  public async HackathonProject(): Promise<Impact> {
-    const role = "Frontend Developer & Tester";
-    const team = "Team Collaboration Project";
-    
-    // Key Achievements:
-    const webApp = "Developed responsive web application during hackathon";
-    const components = "Built reusable, user-friendly frontend components using React.js";
-    const testing = "Tested application features, identified UI bugs, improved usability";
-    
-    return { role, team, webApp, components, testing };
-  }
-}
 
 // --------------------------------------------------
 // 3. FEATURED PROJECTS (from Resume)
@@ -73,57 +76,124 @@ class ProfessionalHistory {
 
 interface ProjectItem {
   name: string;
-  period: string;
+  category: string;
+  year: string;
+  liveUrl?: string;
   stack: string[];
-  highlights: string[];
+  bulletPoints: string[];
 }
 
 const featuredProjects: ProjectItem[] = [
   {
-    name: "Intelexx AI – Real-Time AI Search Assistant",
-    period: "June 2026",
-    stack: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini API", "Tailwind CSS", "JWT", "Nodemailer", "Tavily"],
-    highlights: [
-      "Perplexity AI-inspired full-stack search engine with real-time web results",
-      "AI model & Tavily web search integration for instant answer synthesis",
-      "Secure JWT auth, protected routes & Nodemailer OTP email verification",
-      "Responsive chat UI with conversation history, markdown & typing indicators",
-      "Scalable backend APIs with session persistence & efficient DB queries"
+    name: "Buy Me a Coffee",
+    category: "Creator Support Platform",
+    year: "2026",
+    stack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "RTK Query",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Razorpay"
+    ],
+    bulletPoints: [
+      "Developed a full-stack creator-support platform with public creator profiles and a guest contribution flow, allowing visitors to support creators without creating accounts.",
+      "Implemented access and refresh token authentication, protected routes, and HTTP-only refresh-token cookies; organized backend logic into routes, controllers, data-access modules, models, middleware, and validation utilities.",
+      "Integrated Razorpay order creation, payment verification, and webhook processing, connecting payment events with backend workflows and using RTK Query for frontend API communication."
     ]
   },
   {
-    name: "Student Management System",
-    period: "Sep 2026",
-    stack: ["React.js", "JavaScript", "Tailwind CSS"],
-    highlights: [
-      "Component-based student management application with structured architecture",
-      "Full CRUD functionality: Add, View, Edit, and Delete student records",
-      "Instant search & filtering functionality across all records",
-      "Responsive, mobile-friendly interface designed with Tailwind CSS"
+    name: "RizzGram",
+    category: "MERN Social Media Application",
+    year: "2026",
+    liveUrl: "https://rizzzgram.onrender.com/",
+    stack: [
+      "MongoDB",
+      "Express.js",
+      "React.js",
+      "Node.js",
+      "JavaScript",
+      "JWT",
+      "bcrypt",
+      "ImageKit"
+    ],
+    bulletPoints: [
+      "Built a full-stack social media application inspired by Instagram, connecting reusable React components with backend APIs and MongoDB.",
+      "Implemented JWT-based authentication and bcrypt password hashing to support user authentication and protected application features.",
+      "Integrated ImageKit for image uploads and media hosting, connecting uploaded assets with application workflows through frontend and backend functionality."
     ]
   },
   {
-    name: "FakeStore E-Commerce Platform",
-    period: "2026",
-    stack: ["React.js", "JavaScript", "FakeStore API", "React Router"],
-    highlights: [
-      "Responsive e-commerce web application utilizing FakeStore REST API",
-      "Product listing, category filtering, detail pages & instant search",
-      "Shopping cart with dynamic quantity management and price calculation",
-      "Seamless React Router client-side page navigation with state handling"
+    name: "QuizApp",
+    category: "Custom React-Inspired Framework",
+    year: "2026",
+    stack: [
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Custom UI Framework"
+    ],
+    bulletPoints: [
+      "Built a quiz application using a custom React-inspired framework, applying its own abstractions to develop an interactive user interface.",
+      "Organized quiz screens into reusable components and implemented question presentation and user interactions using the framework's supported features.",
+      "Applied the framework to a practical application to evaluate its component rendering and interactive UI capabilities."
     ]
   }
 ];
 
 // --------------------------------------------------
-// 4. ACADEMIC EDUCATION
+// 4. PROFESSIONAL EXPERIENCE
+// --------------------------------------------------
+
+class ProfessionalHistory {
+  /**
+   * SCHEMA SLAYERS HACKATHON
+   * @period April 2026
+   * @role Full-Stack Developer
+   * @team Six-Member Team | Fourth-Place Finish
+   */
+  public async SchemaSlayersHackathon() {
+    const role = "Full-Stack Developer";
+    const event = "Schema Slayers Hackathon";
+    const period = "April 2026";
+    const finish = "Fourth-Place Finish (Six-Member Team)";
+
+    const achievements = [
+      "Collaborated on Schema Slayers, a visual backend flow system designed to represent backend structures and workflows through a visual interface.",
+      "Contributed to full-stack feature integration, connecting frontend interactions with backend functionality and coordinating communication between different application components.",
+      "Worked on edge-case handling, feature testing, and integration debugging to address unexpected inputs and improve consistency across connected application workflows.",
+      "Collaborated with five teammates to integrate and deliver the project, securing fourth place in the hackathon."
+    ];
+
+    return { role, event, period, finish, achievements };
+  }
+}
+
+// --------------------------------------------------
+// 5. EDUCATION & CERTIFICATIONS
 // --------------------------------------------------
 
 const education = {
-  institution: "P.G College, Guna",
-  degree: "B.A Arts",
-  graduated: "2026"
+  institution: "P.G. College, Guna",
+  degree: "Bachelor of Arts (B.A.)",
+  status: "Graduated: 2026"
 };
+
+const certifications = [
+  {
+    title: "Full Stack Development",
+    issuer: "Sheryians Coding School",
+    status: "Verified"
+  },
+  {
+    title: "Data Structures and Algorithms (DSA)",
+    issuer: "Sheryians Coding School",
+    status: "Verified"
+  }
+];
 
 export default new ProfessionalHistory();
 
@@ -131,10 +201,11 @@ export default new ProfessionalHistory();
 # DEVELOPER PROFILE SUMMARY
 # ---------------------------------------
 $ developer --whoami
-> Name: Rijvan Khan
+> Name: Rizvan Khan
 > Title: MERN Stack Developer
 > Contact: khanrijvan2610@gmail.com | +91-7389974179
-> Links: github.com/Rijvan26 | linkedin.com/in/rijvaan-khan-8884291b7
+> Links: github.com/Rijvan26 | www.linkedin.com/in/rijvaan-khan
 > Status: Open to Opportunities
-> Location: Guna, MP / Remote
+> Degree: Bachelor of Arts (B.A.) — P.G. College, Guna (2026)
+> Certifications: Full Stack Development & DSA (Sheryians Coding School)
 ```

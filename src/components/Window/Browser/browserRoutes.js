@@ -66,7 +66,7 @@ export const BOOKMARKS = [
   {
     id: 'linkedin',
     title: 'LinkedIn',
-    url: 'https://linkedin.com',
+    url: 'https://www.linkedin.com/in/rijvaan-khan',
     icon: 'ri-linkedin-fill',
     category: 'external',
   },
@@ -119,10 +119,10 @@ export function resolveRoute(input) {
     }
   }
 
-  if (lower === 'linkedin' || lower === 'https://linkedin.com' || lower.startsWith('https://linkedin.com')) {
+  if (lower === 'linkedin' || lower === 'https://linkedin.com' || lower.includes('linkedin.com')) {
     return {
       type: 'external',
-      route: trimmed.startsWith('http') ? trimmed : 'https://linkedin.com',
+      route: trimmed.startsWith('http') ? trimmed : 'https://www.linkedin.com/in/rijvaan-khan',
       title: 'LinkedIn — Professional Profile',
       description: 'View professional experience, endorsements, and network.',
     }

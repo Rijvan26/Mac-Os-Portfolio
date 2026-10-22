@@ -143,6 +143,18 @@ const Contact = ({
                 <i className="ri-arrow-right-up-line channel-arrow" aria-hidden="true" />
               </a>
             )}
+
+            {PROFILE.phone && (
+              <div className="channel-card phone-channel">
+                <div className="channel-icon" aria-hidden="true">
+                  <i className="ri-phone-line" />
+                </div>
+                <div className="channel-info">
+                  <span className="channel-label">Phone</span>
+                  <span className="channel-value" title={PROFILE.phone}>{PROFILE.phone}</span>
+                </div>
+              </div>
+            )}
           </div>
         </aside>
 

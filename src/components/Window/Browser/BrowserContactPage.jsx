@@ -107,7 +107,7 @@ const BrowserContactPage = ({ onNavigate }) => {
                 <div className="box-icon linkedin"><i className="ri-linkedin-fill" /></div>
                 <div>
                   <h3 className="box-title">LinkedIn Network</h3>
-                  <span className="box-val">{PROFILE.linkedinUrl}</span>
+                  <span className="box-val">{PROFILE.linkedinUrl.replace(/^https?:\/\//, '')}</span>
                 </div>
               </div>
               <div className="box-actions">
