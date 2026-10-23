@@ -1,0 +1,335 @@
+.mac-lockscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.unlocking {
+    opacity: 0;
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+
+  // Warm Creamish Frosted Glass Blur (Organic & Luxurious, Never AI Blue)
+  .lockscreen-blur-layer {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at center,
+      rgba(38, 32, 26, 0.28) 0%,
+      rgba(18, 15, 12, 0.55) 100%
+    );
+    backdrop-filter: blur(38px) saturate(180%);
+    -webkit-backdrop-filter: blur(38px) saturate(180%);
+  }
+
+  .lockscreen-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+    padding: 1.5rem;
+    color: #fffdf9;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+
+  // Prominent Locked Icon Pill - Warm Cream / Champagne Gold
+  .locked-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 248, 238, 0.15);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 243, 224, 0.32);
+    border-radius: 9999px;
+    padding: 5px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #fffdfa;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    margin-bottom: 0.9rem;
+
+    i {
+      font-size: 0.98rem;
+      color: #ebd7a3; // Warm cream gold padlock
+      filter: drop-shadow(0 0 6px rgba(235, 215, 163, 0.5));
+    }
+  }
+
+  // Clean Typography for Time & 2026 Date (Warm Ivory White)
+  .lockscreen-time-wrap {
+    text-align: center;
+    margin-bottom: 1.6rem;
+
+    .lock-clock-display {
+      font-size: 3.8rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin: 0;
+      line-height: 1.05;
+      color: #fffdfa;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .lock-date-display {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: rgba(255, 247, 234, 0.92);
+      margin-top: 0.35rem;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  // Transparent Blurry Auth Box - Warm Luxury Cream Frosted Glass
+  .lockscreen-auth-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background: rgba(255, 250, 242, 0.12);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border: 1px solid rgba(255, 246, 230, 0.26);
+    border-top: 1px solid rgba(255, 250, 240, 0.55);
+    border-radius: 1.6rem;
+    padding: 1.6rem 1.4rem 1.2rem 1.4rem;
+    box-shadow: 
+      0 20px 48px rgba(0, 0, 0, 0.38),
+      inset 0 1px 1.5px 0 rgba(255, 250, 240, 0.45);
+
+    &.shake {
+      animation: appleShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    // Avatar Monogram - Rich Cream & Warm Amber Gold Gradient
+    .user-avatar-glass {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e4c590 0%, #cfa362 50%, #9e7332 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+      border: 2px solid rgba(255, 250, 238, 0.55);
+      margin-bottom: 0.7rem;
+
+      .avatar-monogram {
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: 0.02em;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    .user-display-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fffdfa;
+      margin: 0;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .user-subtitle {
+      font-size: 0.78rem;
+      color: rgba(255, 246, 232, 0.75);
+      margin-top: 0.15rem;
+      margin-bottom: 1.1rem;
+    }
+
+    // Password Input Field - Cream Frosted Pill
+    .passcode-field-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 250px;
+      display: flex;
+      align-items: center;
+
+      .passcode-input {
+        width: 100%;
+        height: 38px;
+        background: rgba(255, 250, 242, 0.16);
+        border: 1px solid rgba(255, 246, 230, 0.32);
+        border-radius: 9999px;
+        padding: 0 2.4rem 0 1rem;
+        font-size: 0.92rem;
+        color: #fffdfa;
+        outline: none;
+        letter-spacing: 0.06em;
+        text-align: center;
+        transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+
+        &::placeholder {
+          color: rgba(255, 246, 232, 0.55);
+          letter-spacing: normal;
+          font-size: 0.8rem;
+        }
+
+        &:focus {
+          border-color: rgba(235, 215, 163, 0.8);
+          background: rgba(255, 250, 242, 0.24);
+          box-shadow: 0 0 16px rgba(235, 215, 163, 0.35);
+        }
+      }
+
+      .passcode-submit-arrow {
+        position: absolute;
+        right: 4px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(235, 215, 163, 0.4);
+        color: #fffdfa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.05rem;
+        transition: background 0.18s ease, transform 0.12s ease;
+
+        &:hover {
+          background: rgba(235, 215, 163, 0.65);
+          transform: scale(1.05);
+        }
+
+        &:active {
+          transform: scale(0.92);
+        }
+      }
+    }
+
+    // Touch Keypad - Cream Frosted Buttons
+    .touch-keypad-grid {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      width: 100%;
+      max-width: 240px;
+      margin-top: 1rem;
+
+      .keypad-digit-btn {
+        height: 46px;
+        border-radius: 9999px;
+        background: rgba(255, 250, 242, 0.14);
+        border: 1px solid rgba(255, 248, 235, 0.22);
+        color: #fffdfa;
+        font-size: 1.25rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.12s ease, transform 0.1s ease;
+
+        &:active {
+          background: rgba(255, 250, 242, 0.32);
+          transform: scale(0.92);
+        }
+
+        &.keypad-action-btn {
+          font-size: 0.82rem;
+          font-weight: 600;
+          letter-spacing: 0.03em;
+          background: linear-gradient(135deg, #cfa362 0%, #b88a44 100%);
+          border-color: rgba(255, 245, 220, 0.5);
+          color: #fffdfa;
+          box-shadow: 0 4px 12px rgba(184, 138, 68, 0.4);
+        }
+
+        &.keypad-backspace-btn {
+          font-size: 1.15rem;
+          color: rgba(255, 248, 238, 0.85);
+        }
+      }
+    }
+
+    .click-to-unlock-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 246, 232, 0.82);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      margin-top: 0.95rem;
+      transition: color 0.15s ease, background 0.15s ease;
+
+      &:hover {
+        color: #ffffff;
+        background: rgba(255, 248, 235, 0.16);
+      }
+    }
+  }
+}
+
+// Mobile view refinement
+@media (max-width: 640px) {
+  .mac-lockscreen {
+    .lockscreen-inner {
+      padding: 1rem;
+      max-width: 340px;
+    }
+
+    .lockscreen-time-wrap {
+      margin-bottom: 1.1rem;
+
+      .lock-clock-display {
+        font-size: 3rem;
+      }
+
+      .lock-date-display {
+        font-size: 0.95rem;
+      }
+    }
+
+    .lockscreen-auth-box {
+      padding: 1.3rem 1.1rem 1rem 1.1rem;
+
+      .user-avatar-glass {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 0.45rem;
+
+        .avatar-monogram {
+          font-size: 1.35rem;
+        }
+      }
+
+      .user-display-name {
+        font-size: 1.15rem;
+      }
+
+      .touch-keypad-grid {
+        display: grid;
+      }
+    }
+  }
+}
+
+@keyframes appleShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-10px); }
+  40%, 80% { transform: translateX(10px); }
+}

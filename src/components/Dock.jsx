@@ -7,6 +7,7 @@ const DOCK_APPS = [
     title: 'GitHub',
     className: 'github',
     icon: '/docs-icons/github.svg',
+    mobileDock: true,
     action: (setWindowState) => setWindowState(state => ({ ...state, github: true })),
   },
   {
@@ -14,6 +15,7 @@ const DOCK_APPS = [
     title: 'Notes',
     className: 'note',
     icon: '/docs-icons/note.svg',
+    mobileDock: true,
     action: (setWindowState) => setWindowState(state => ({ ...state, note: true })),
   },
   {
@@ -21,6 +23,7 @@ const DOCK_APPS = [
     title: 'Resume',
     className: 'pdf',
     icon: '/docs-icons/pdf.svg',
+    mobileDock: false,
     action: (setWindowState) => setWindowState(state => ({ ...state, resume: true })),
   },
   {
@@ -28,6 +31,7 @@ const DOCK_APPS = [
     title: 'Calendar',
     className: 'calender',
     icon: '/docs-icons/calender.svg',
+    mobileDock: false,
     action: (setWindowState) => setWindowState(state => ({ ...state, calender: true })),
   },
   {
@@ -35,6 +39,7 @@ const DOCK_APPS = [
     title: 'Spotify',
     className: 'spotify',
     icon: '/docs-icons/spotify.svg',
+    mobileDock: false,
     action: (setWindowState) => setWindowState(state => ({ ...state, spotify: true })),
   },
   {
@@ -42,6 +47,7 @@ const DOCK_APPS = [
     title: 'Snake Game',
     className: 'snake',
     icon: '/docs-icons/snake.svg?v=2',
+    mobileDock: false,
     action: (setWindowState) => setWindowState(state => ({ ...state, snake: true, snakeMaximized: true })),
   },
   {
@@ -50,6 +56,7 @@ const DOCK_APPS = [
     className: 'mail',
     icon: '/docs-icons/mail.svg',
     windowKey: 'contact',
+    mobileDock: true,
     action: (setWindowState) => setWindowState(state => ({ ...state, contact: true, contactMinimized: false })),
   },
   {
@@ -57,6 +64,7 @@ const DOCK_APPS = [
     title: 'Safari',
     className: 'browser',
     icon: '/docs-icons/browser.svg',
+    mobileDock: true,
     action: (setWindowState) => setWindowState(state => ({ ...state, browser: true })),
   },
   {
@@ -64,6 +72,7 @@ const DOCK_APPS = [
     title: 'Terminal',
     className: 'cli',
     icon: '/docs-icons/cli.svg',
+    mobileDock: false,
     action: (setWindowState) => setWindowState(state => ({ ...state, cli: true })),
   },
 ]
@@ -71,6 +80,14 @@ const DOCK_APPS = [
 const Dock = ({ windowState, setWindowState, bringToFront }) => {
   const [hoveredIndex, setHoveredIndex] = useState(null)
   const [clickedIndex, setClickedIndex] = useState(null)
+
+  const handleMouseEnter = (index) => {
+    // Only apply hover magnification on devices with actual mouse hover support
+    if (typeof window !== 'undefined' && window.matchMedia && !window.matchMedia('(hover: hover)').matches) {
+      return
+    }
+    setHoveredIndex(index)
+  }
 
   const getMagnification = (index) => {
     if (hoveredIndex === null) {
@@ -120,6 +137,11 @@ const Dock = ({ windowState, setWindowState, bringToFront }) => {
       setClickedIndex(null)
     }, 220)
 
+    // Clear hover state on touch devices
+    if (typeof window !== 'undefined' && window.matchMedia && !window.matchMedia('(hover: hover)').matches) {
+      setHoveredIndex(null)
+    }
+
     const targetKey = item.windowKey || item.id
     const isOpen = Boolean(windowState && windowState[targetKey])
     const isMinimized = Boolean(windowState && windowState[`${targetKey}Minimized`])
@@ -150,6 +172,7 @@ const Dock = ({ windowState, setWindowState, bringToFront }) => {
     <footer 
       className="dock" 
       onMouseLeave={() => setHoveredIndex(null)}
+      onTouchEnd={() => setTimeout(() => setHoveredIndex(null), 150)}
       role="toolbar"
       aria-label="Application Dock"
     >
@@ -159,6 +182,7 @@ const Dock = ({ windowState, setWindowState, bringToFront }) => {
         const targetKey = item.windowKey || item.id
         const isActive = Boolean(windowState && windowState[targetKey])
         const isDirectHover = hoveredIndex === index
+        const isMobileHidden = !item.mobileDock
 
         const transform = isClicked
           ? 'scale(0.92) translateY(2px)'
@@ -167,13 +191,13 @@ const Dock = ({ windowState, setWindowState, bringToFront }) => {
         return (
           <div
             key={item.id}
-            className={`dock-item ${item.className || ''} ${isActive ? 'active' : ''} ${isClicked ? 'clicked' : ''}`}
+            className={`dock-item ${item.className || ''} ${isActive ? 'active' : ''} ${isClicked ? 'clicked' : ''} ${isMobileHidden ? 'mobile-hidden' : ''}`}
             style={{
               zIndex,
               paddingLeft: paddingInline,
               paddingRight: paddingInline,
             }}
-            onMouseEnter={() => setHoveredIndex(index)}
+            onMouseEnter={() => handleMouseEnter(index)}
             onClick={() => handleClick(item, index)}
             role="button"
             tabIndex={0}

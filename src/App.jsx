@@ -17,10 +17,13 @@ import Contact from './components/Window/Contact'
 import Spotlight from './components/Spotlight/Spotlight'
 import InteractiveWallpaper from './components/Wallpaper/InteractiveWallpaper'
 import PortfolioBootScreen from './components/Boot/PortfolioBootScreen'
+import MobileHomeScreen from './components/Mobile/MobileHomeScreen'
+import LockScreen from './components/LockScreen/LockScreen'
 
 function AppContent() {
   const { wallpaper } = useWallpaper()
   const [isBooting, setIsBooting] = useState(true)
+  const [isLocked, setIsLocked] = useState(true)
 
   // Consolidate everything into one state object
   const [windowState, setWindowState] = useState({
@@ -96,7 +99,14 @@ function AppContent() {
       }
     }
     window.addEventListener('portfolio-open-app', handleCustomOpenApp)
-    return () => window.removeEventListener('portfolio-open-app', handleCustomOpenApp)
+    
+    const handleLockEvent = () => setIsLocked(true)
+    window.addEventListener('portfolio-lock-screen', handleLockEvent)
+
+    return () => {
+      window.removeEventListener('portfolio-open-app', handleCustomOpenApp)
+      window.removeEventListener('portfolio-lock-screen', handleLockEvent)
+    }
   }, [])
 
   // Keyboard shortcut: Escape closes focused window (only if Spotlight is NOT open)
@@ -156,7 +166,9 @@ function AppContent() {
 
   const getZIndex = (name) => {
     const index = zOrder.indexOf(name)
-    return 100 + (index !== -1 ? index : 0)
+    const isFocused = focusedWindow === name
+    const base = 100 + (index !== -1 ? index * 10 : 0)
+    return isFocused ? base + 50 : base
   }
 
   const handleDesktopMouseDown = (e) => {
@@ -186,6 +198,12 @@ function AppContent() {
         />
       )}
       <div className="desktop-overlay" aria-hidden="true" />
+
+      {/* iOS-Style Mobile Home Screen App Grid */}
+      <MobileHomeScreen 
+        openApp={openApp} 
+        windowState={windowState} 
+      />
 
       <Nav 
         setWindowState={setWindowState} 
@@ -341,6 +359,13 @@ function AppContent() {
         openApp={openApp}
       />
     </main>
+
+    {/* macOS / iOS Lock Screen with Password System & 2026 */}
+    <LockScreen 
+      isLocked={!isBooting && isLocked} 
+      onUnlock={() => setIsLocked(false)} 
+      wallpaper={wallpaper} 
+    />
 
     {/* Initial Portfolio Boot Screen */}
     {isBooting && (

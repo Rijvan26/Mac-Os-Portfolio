@@ -22,7 +22,7 @@ const APPEARANCE_OPTIONS = [
   },
 ]
 
-const Settings = ({ windowName, setWindowState, toggleMaximize, isMaximized }) => {
+const Settings = ({ windowName, setWindowState, toggleMaximize, isMaximized, ...rest }) => {
   const { theme, setTheme, effectiveTheme, systemTheme } = useTheme()
   const { wallpaper, setWallpaper, wallpapers } = useWallpaper()
 
@@ -68,6 +68,7 @@ const Settings = ({ windowName, setWindowState, toggleMaximize, isMaximized }) =
       isMaximized={isMaximized}
       width="46rem"
       height="34rem"
+      {...rest}
     >
       <div className="settings-window">
         <div className="settings-sidebar">

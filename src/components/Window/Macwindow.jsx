@@ -177,7 +177,7 @@ const Macwindow = ({
     <Rnd
       className={`macwindow-rnd ${isMaximized ? 'is-maximized' : ''} ${isTransitioning ? 'maximizing-transition' : ''}`}
       style={{
-        zIndex: isMaximized ? 1000 : zIndex,
+        zIndex: zIndex,
       }}
       size={isMaximized 
         ? { width: '100%', height: 'calc(100vh - 30px)' } 

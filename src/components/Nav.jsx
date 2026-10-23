@@ -28,7 +28,7 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
       hours = hours ? hours : 12
       const minutesStr = minutes < 10 ? '0' + minutes : minutes
       
-      const formattedDateTime = `${dayName} ${monthName} ${date} ${hours}:${minutesStr} ${ampm}`
+      const formattedDateTime = `${dayName} ${monthName} ${date}, 2026 ${hours}:${minutesStr} ${ampm}`
       setDateTime(formattedDateTime)
     }
 
@@ -103,6 +103,19 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
               <div className="dropdown-item" onClick={() => handleOpenWindow('note')}>
                 <i className="ri-mac-line"></i>
                 <span>About This Mac</span>
+              </div>
+              <div className="dropdown-divider" />
+              <div 
+                className="dropdown-item" 
+                onClick={() => {
+                  setAppleMenuOpen(false)
+                  if (onOpenSpotlight) {
+                    window.dispatchEvent(new CustomEvent('portfolio-lock-screen'))
+                  }
+                }}
+              >
+                <i className="ri-lock-line"></i>
+                <span>Lock Screen</span>
               </div>
             </div>
           )}

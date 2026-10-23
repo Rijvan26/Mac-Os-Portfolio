@@ -343,40 +343,44 @@
   }
 }
 
-// Responsive layout behavior for smaller screens
-@media (max-width: 680px) {
+// Responsive iPhone-style dock behavior for mobile screens
+@media (max-width: 640px) {
   .dock {
-    bottom: 0.4rem;
+    bottom: 0.65rem;
     left: 50%;
     transform: translateX(-50%);
-    max-width: calc(100vw - 16px);
-    width: max-content;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-x;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    &::-webkit-scrollbar {
-      display: none;
+    width: auto;
+    max-width: calc(100vw - 2rem);
+    overflow: visible !important;
+    padding: 0.5rem 0.85rem 0.45rem 0.85rem;
+    border-radius: 1.6rem;
+    box-shadow: 
+      0 12px 32px rgba(0, 0, 0, 0.45),
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
+
+    // Hide secondary apps from bottom dock on mobile (they show on home screen grid)
+    .dock-item.mobile-hidden {
+      display: none !important;
     }
-    padding: 0.35rem 0.5rem 0.3rem 0.5rem;
-    border-radius: 1.25rem;
 
     .dock-item {
-      flex-shrink: 0;
-      padding-bottom: 4px;
-      padding-inline: 0.28rem !important;
+      padding-bottom: 5px;
+      padding-inline: 0.52rem !important;
 
       &:hover .icon {
         transform: none;
       }
+
+      &:active .icon,
+      &.clicked .icon {
+        transform: scale(0.9) translateY(2px) !important;
+      }
     }
 
     .icon {
-      width: 2.35rem;
-      height: 2.35rem;
-      border-radius: 0.6rem;
+      width: 2.95rem;
+      height: 2.95rem;
+      border-radius: 0.75rem;
     }
 
     .dock-tooltip {
@@ -385,20 +389,20 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 360px) {
   .dock {
-    bottom: 0.3rem;
-    padding: 0.3rem 0.4rem 0.25rem 0.4rem;
-    max-width: calc(100vw - 12px);
+    bottom: 0.45rem;
+    padding: 0.35rem 0.5rem 0.3rem 0.5rem;
+    max-width: calc(100vw - 1rem);
 
     .dock-item {
-      padding-inline: 0.2rem !important;
+      padding-inline: 0.3rem !important;
     }
 
     .icon {
-      width: 2.15rem;
-      height: 2.15rem;
-      border-radius: 0.5rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.65rem;
     }
   }
 }
