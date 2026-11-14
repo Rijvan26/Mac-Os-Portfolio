@@ -58,7 +58,7 @@ const ProjectDetail = ({ project, onBack }) => {
           ) : (
             <div className="detail-banner-placeholder">
               <i className="ri-macbook-line" />
-              <span>{project.name}</span>
+              <span>{project.name} • Screenshot Placeholder</span>
             </div>
           )}
         </div>
@@ -72,7 +72,7 @@ const ProjectDetail = ({ project, onBack }) => {
 
           {/* Action Links */}
           <div className="detail-action-buttons">
-            {hasLiveDemo ? (
+            {hasLiveDemo && (
               <>
                 <a
                   href={project.liveUrl}
@@ -105,16 +105,6 @@ const ProjectDetail = ({ project, onBack }) => {
                   <span>Open in Browser</span>
                 </button>
               </>
-            ) : (
-              <button
-                type="button"
-                className="detail-btn primary-btn disabled-btn"
-                disabled
-                title="Live demo is not available for this project"
-              >
-                <i className="ri-global-line" />
-                <span>Live Demo (Unavailable)</span>
-              </button>
             )}
 
             {hasGithub && (

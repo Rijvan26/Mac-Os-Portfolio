@@ -84,7 +84,7 @@ const BrowserHome = ({ onNavigate, onOpenApp }) => {
               </div>
 
               <div className="project-card-actions">
-                {project.liveUrl ? (
+                {project.liveUrl && (
                   <button
                     type="button"
                     className="card-action-btn primary"
@@ -93,16 +93,6 @@ const BrowserHome = ({ onNavigate, onOpenApp }) => {
                   >
                     <i className="ri-external-link-line" aria-hidden="true" />
                     <span>Live Demo</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="card-action-btn primary disabled"
-                    disabled
-                    title="Live Demo not deployed for this project"
-                  >
-                    <i className="ri-global-line" aria-hidden="true" />
-                    <span>Live Demo (Unavailable)</span>
                   </button>
                 )}
                 {onOpenApp && (

@@ -58,7 +58,7 @@ const Note = ({
       }))
       bringToFront?.('resume')
     } else {
-      window.open('./resume.pdf', '_blank')
+      window.open('./Rijvaan_Khan_Resume.pdf', '_blank')
     }
   }
 
@@ -74,7 +74,7 @@ const Note = ({
       bringToFront={bringToFront}
       width="54rem"
       height="36rem"
-      title="About Me — Developer Profile"
+      title="About Me"
       {...rest}
     >
       <div className="about-window-container">

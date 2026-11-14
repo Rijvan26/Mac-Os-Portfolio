@@ -11,9 +11,22 @@ const ProjectToolbar = ({
   onToggleMobileSidebar,
 }) => {
   const getFilterLabel = () => {
+    if (searchQuery.trim()) return `Search: "${searchQuery.trim()}"`
     if (currentFilter === 'all') return 'All Projects'
     if (currentFilter === 'featured') return 'Featured'
     return currentFilter
+  }
+
+  const handleInputFocus = () => {
+    if (selectedProject && onBack) {
+      onBack()
+    }
+  }
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Escape') {
+      onClearSearch()
+    }
   }
 
   return (
@@ -75,13 +88,18 @@ const ProjectToolbar = ({
             placeholder="Search projects, tech..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
+            onFocus={handleInputFocus}
+            onKeyDown={handleKeyDown}
             aria-label="Search projects by name, description, or technology"
           />
           {searchQuery && (
             <button
               type="button"
               className="search-clear-btn"
-              onClick={onClearSearch}
+              onClick={(e) => {
+                e.stopPropagation()
+                onClearSearch()
+              }}
               aria-label="Clear search query"
               title="Clear Search"
             >

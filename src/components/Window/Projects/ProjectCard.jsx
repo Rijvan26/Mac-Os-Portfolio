@@ -36,7 +36,7 @@ const ProjectCard = ({ project, onSelectProject }) => {
         ) : (
           <div className="card-media-placeholder">
             <i className="ri-macbook-line" />
-            <span>{project.category}</span>
+            <span>{project.name} • Preview Placeholder</span>
           </div>
         )}
         <div className="card-category-pill">{project.category}</div>

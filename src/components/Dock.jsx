@@ -4,7 +4,7 @@ import "./dock.scss"
 const DOCK_APPS = [
   {
     id: 'github',
-    title: 'GitHub',
+    title: 'Projects',
     className: 'github',
     icon: '/docs-icons/github.svg',
     mobileDock: true,
@@ -12,7 +12,7 @@ const DOCK_APPS = [
   },
   {
     id: 'note',
-    title: 'Notes',
+    title: 'About Me',
     className: 'note',
     icon: '/docs-icons/note.svg',
     mobileDock: true,

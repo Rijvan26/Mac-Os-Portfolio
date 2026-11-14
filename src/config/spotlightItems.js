@@ -26,13 +26,13 @@ export const SPOTLIGHT_ITEMS = [
   {
     id: 'about',
     appId: 'note',
-    title: 'About Me & Skills',
-    subtitle: 'profile.config.ts — tech stack, frontend, backend & tools',
+    title: 'About Me',
+    subtitle: 'Developer profile, technical skills & background',
     category: 'Applications',
     icon: '/docs-icons/note.svg',
     iconType: 'img',
     iconBg: 'linear-gradient(180deg, #ffd13b 0%, #f39712 100%)',
-    keywords: ['about', 'skills', 'profile', 'bio', 'experience', 'typescript', 'react', 'stack', 'notes'],
+    keywords: ['about', 'aboutme', 'skills', 'profile', 'bio', 'experience', 'typescript', 'react', 'stack', 'notes'],
     action: (openApp) => openApp('note'),
   },
   {

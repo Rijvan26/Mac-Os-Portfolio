@@ -39,7 +39,7 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
             <div className="help-entry"><span className="help-keyword">skills</span><span className="help-meaning">Technical stack and competencies</span></div>
             <div className="help-entry"><span className="help-keyword">projects</span><span className="help-meaning">View featured development projects</span></div>
             <div className="help-entry"><span className="help-keyword">browser</span><span className="help-meaning">Open portfolio Safari browser</span></div>
-            <div className="help-entry"><span className="help-keyword">open &lt;app&gt;</span><span className="help-meaning">Open project or app (e.g. open rizzgram, open resume, open browser)</span></div>
+            <div className="help-entry"><span className="help-keyword">open &lt;app&gt;</span><span className="help-meaning">Open project or app (e.g. open resolver, open resume, open browser)</span></div>
             <div className="help-entry"><span className="help-keyword">experience</span><span className="help-meaning">Work history and education</span></div>
             <div className="help-entry"><span className="help-keyword">resume</span><span className="help-meaning">Open interactive resume window</span></div>
             <div className="help-entry"><span className="help-keyword">contact</span><span className="help-meaning">Contact information</span></div>
@@ -100,31 +100,23 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
           <div className="terminal-section-title">Technical Skills & Core Stack</div>
           <div className="skill-row">
             <span className="skill-cat">Languages:</span>
-            <span className="skill-items">JavaScript (ES6+), TypeScript</span>
+            <span className="skill-items">JavaScript, TypeScript</span>
           </div>
           <div className="skill-row">
             <span className="skill-cat">Frontend:</span>
-            <span className="skill-items">React.js, HTML5, CSS3, React Router, Tailwind CSS, Redux Toolkit, RTK Query, Responsive Web Design</span>
+            <span className="skill-items">React, React Router, Redux Toolkit, RTK Query, Tailwind CSS, HTML5, SCSS, CSS3, ShadCN</span>
           </div>
           <div className="skill-row">
             <span className="skill-cat">Backend:</span>
-            <span className="skill-items">Node.js, Express.js, RESTful APIs, Middleware, Request Validation, CRUD Operations</span>
-          </div>
-          <div className="skill-row">
-            <span className="skill-cat">Security:</span>
-            <span className="skill-items">JWT, Access & Refresh Tokens, HTTP-Only Cookies, Password Hashing with bcrypt</span>
+            <span className="skill-items">Node.js, Express.js, REST APIs, JWT, bcrypt, middleware, API validation, BullMQ</span>
           </div>
           <div className="skill-row">
             <span className="skill-cat">Database:</span>
-            <span className="skill-items">MongoDB, Mongoose, Schema Design, Indexing, Aggregation Pipeline</span>
+            <span className="skill-items">MongoDB, Mongoose, Redis</span>
           </div>
           <div className="skill-row">
-            <span className="skill-cat">Integrations:</span>
-            <span className="skill-items">Razorpay, ImageKit</span>
-          </div>
-          <div className="skill-row">
-            <span className="skill-cat">Tools & DevOps:</span>
-            <span className="skill-items">Git, GitHub, Postman, Docker, AWS, Vercel, Render</span>
+            <span className="skill-cat">Tools & Integrations:</span>
+            <span className="skill-items">Git, GitHub, Postman, Docker, Razorpay, Socket.IO, Gemini API, Groq API</span>
           </div>
         </div>
       ),
@@ -140,50 +132,22 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
             <div className="project-item">
               <span className="project-num">01</span>
               <div className="project-details">
-                <span className="project-title">RizzGram <span style={{ color: '#34c759', fontSize: '11px', fontWeight: 600 }}>• [Live Demo]</span></span>
-                <span className="project-desc">MERN Social Media Application (https://rizzzgram.onrender.com/)</span>
+                <span className="project-title">Resolver <span style={{ color: '#34c759', fontSize: '11px', fontWeight: 600 }}>• [Live Demo]</span></span>
+                <span className="project-desc">AI-powered multi-tenant incident management platform (https://resolver-orcin.vercel.app/dashboard)</span>
               </div>
             </div>
             <div className="project-item">
               <span className="project-num">02</span>
               <div className="project-details">
-                <span className="project-title">Intelexx AI <span style={{ color: '#34c759', fontSize: '11px', fontWeight: 600 }}>• [Live Demo]</span></span>
-                <span className="project-desc">Real-Time AI Search Assistant (https://perplexity-phi-mauve.vercel.app/)</span>
+                <span className="project-title">SupportMe <span style={{ color: '#34c759', fontSize: '11px', fontWeight: 600 }}>• [Live Demo]</span></span>
+                <span className="project-desc">Creator support platform with UPI & Razorpay payouts (https://support-me000.vercel.app/dashboard)</span>
               </div>
             </div>
             <div className="project-item">
               <span className="project-num">03</span>
               <div className="project-details">
-                <span className="project-title">Snake Game <span style={{ color: '#34c759', fontSize: '11px', fontWeight: 600 }}>• [Live Demo]</span></span>
-                <span className="project-desc">Retro Arcade Game (https://snakerizzz.netlify.app/)</span>
-              </div>
-            </div>
-            <div className="project-item">
-              <span className="project-num">04</span>
-              <div className="project-details">
-                <span className="project-title">Student Management System <span style={{ color: '#34c759', fontSize: '11px', fontWeight: 600 }}>• [Live Demo]</span></span>
-                <span className="project-desc">CRUD & Records Portal (https://student-management-nine-lyart.vercel.app/)</span>
-              </div>
-            </div>
-            <div className="project-item">
-              <span className="project-num">05</span>
-              <div className="project-details">
-                <span className="project-title">Buy Me a Coffee <span style={{ opacity: 0.6, fontSize: '11px' }}>• (Offline)</span></span>
-                <span className="project-desc">Creator Support Platform (React, TS, Redux, RTK Query, Node, Express, MongoDB, Razorpay)</span>
-              </div>
-            </div>
-            <div className="project-item">
-              <span className="project-num">06</span>
-              <div className="project-details">
-                <span className="project-title">QuizApp <span style={{ opacity: 0.6, fontSize: '11px' }}>• (Offline)</span></span>
-                <span className="project-desc">Custom React-Inspired Framework (JavaScript, HTML5, CSS3, Custom UI Framework)</span>
-              </div>
-            </div>
-            <div className="project-item">
-              <span className="project-num">07</span>
-              <div className="project-details">
-                <span className="project-title">Schema Slayers <span style={{ opacity: 0.6, fontSize: '11px' }}>• (Offline)</span></span>
-                <span className="project-desc">Visual Backend Flow System (Hackathon 4th Place, Six-Member Team)</span>
+                <span className="project-title">Intelexx AI <span style={{ opacity: 0.6, fontSize: '11px' }}>• (GitHub Only)</span></span>
+                <span className="project-desc">Real-time AI search assistant inspired by Perplexity AI (https://github.com/Rijvan26/intelexx-ai)</span>
               </div>
             </div>
           </div>
@@ -196,14 +160,14 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
 
     open: {
       description: 'Open a project or application window.',
-      usage: 'open <target>  (e.g. open rizzgram, open snitch, open resume, open settings)',
+      usage: 'open <target>  (e.g. open resolver, open supportme, open resume, open settings)',
       fn: (target) => {
         if (!target) {
           return (
             <div className="terminal-error-output">
               Usage: open &lt;project|app&gt;
               <br />
-              Examples: open rizzgram, open intelx, open snitch, open backend, open resume, open settings
+              Examples: open resolver, open supportme, open intelexx, open resume, open settings
             </div>
           )
         }
@@ -211,18 +175,12 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
         const t = target.toLowerCase().trim()
 
         const projectAliases = {
-          coffee: 'Buy Me a Coffee',
-          buymeacoffee: 'Buy Me a Coffee',
-          rizzgram: 'RizzGram',
-          social: 'RizzGram',
-          quizapp: 'QuizApp',
-          quiz: 'QuizApp',
-          schemaslayers: 'Schema Slayers',
-          schema: 'Schema Slayers',
-          intelx: 'IntelX AI',
+          resolver: 'Resolver',
+          supportme: 'SupportMe',
+          support: 'SupportMe',
+          intelx: 'Intelexx AI',
           intelexx: 'Intelexx AI',
-          ai: 'IntelX AI',
-          snitch: 'Snitch (E-Commerce Store)',
+          ai: 'Intelexx AI',
           projects: 'Projects Application',
           github: 'Projects Application',
         }
@@ -254,11 +212,11 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
           )
         }
 
-        if (t === 'note' || t === 'notes' || t === 'about' || t === 'skills') {
+        if (t === 'note' || t === 'notes' || t === 'about' || t === 'aboutme' || t === 'about-me' || t === 'skills') {
           openAppRef.current?.('note')
           return (
             <div className="terminal-success-output">
-              Opening Notes (profile.config.ts)...
+              Opening About Me...
             </div>
           )
         }
@@ -311,9 +269,9 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
           <div className="terminal-error-output">
             Target '{target}' not recognized.
             <br />
-            Available projects: rizzgram, intelx, snitch, backend, chat, projects
+            Available projects: resolver, supportme, intelexx, projects
             <br />
-            Available apps: browser, resume, settings, notes, spotify, snake, calendar
+            Available apps: browser, resume, settings, aboutme, spotify, snake, calendar
           </div>
         )
       },
@@ -372,32 +330,25 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
     },
 
     experience: {
-      description: 'View work experience, education, and certifications.',
+      description: 'View work experience and education.',
       usage: 'experience',
       fn: () => (
         <div className="terminal-experience">
           <div className="terminal-section-title">Professional Experience</div>
           <div className="exp-card">
             <div className="exp-top">
-              <span className="exp-role">Full-Stack Developer</span>
-              <span className="exp-org">Schema Slayers Hackathon (4th Place Finish)</span>
+              <span className="exp-role">Frontend Developer & Tester</span>
+              <span className="exp-org">Hackathon Project</span>
               <span className="exp-time">April 2026</span>
             </div>
-            <div className="exp-bullet">• Collaborated on Schema Slayers, a visual backend flow system designed to represent backend structures and workflows through a visual interface</div>
-            <div className="exp-bullet">• Contributed to full-stack feature integration, connecting frontend interactions with backend functionality and coordinating communication</div>
-            <div className="exp-bullet">• Worked on edge-case handling, feature testing, and integration debugging to improve consistency across application workflows</div>
-            <div className="exp-bullet">• Collaborated with five teammates to integrate and deliver the project, securing fourth place in the hackathon</div>
+            <div className="exp-bullet">• Collaborated with a team to build a responsive web application during a hackathon using reusable React.js components</div>
+            <div className="exp-bullet">• Tested features, identified UI bugs, and improved usability and responsiveness</div>
           </div>
 
           <div className="terminal-section-title" style={{ marginTop: '12px' }}>Education</div>
           <div className="exp-card">
-            <div className="exp-bullet">• <strong>P.G. College, Guna</strong> — Bachelor of Arts (B.A.) (Graduated: 2026)</div>
-          </div>
-
-          <div className="terminal-section-title" style={{ marginTop: '12px' }}>Certifications</div>
-          <div className="exp-card">
-            <div className="exp-bullet">• <strong>Sheryians Coding School</strong> — Full Stack Development</div>
-            <div className="exp-bullet">• <strong>Sheryians Coding School</strong> — Data Structures and Algorithms (DSA)</div>
+            <div className="exp-bullet">• <strong>P.G. College, Guna</strong> — B.A. (Arts) (Graduated: 2026)</div>
+            <div className="exp-bullet">• <strong>Malwa Institute of Technology, Indore</strong> — B.Tech, Computer Science and Engineering (2022 – 2023)</div>
           </div>
         </div>
       ),
@@ -494,7 +445,7 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
       usage: 'ls [path]',
       fn: (path) => {
         if (path) {
-          return `Contents of ${path}:\n  README.md   profile.config.ts   Resume.pdf`
+          return `Contents of ${path}:\n  README.md   profile.config.ts   Rijvaan_Khan_Resume.pdf`
         }
         return (
           <div className="terminal-ls">
@@ -502,7 +453,7 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
             <span className="ls-dir">Settings/</span>
             <span className="ls-file">About.ts</span>
             <span className="ls-file">Experience.md</span>
-            <span className="ls-file">Resume.pdf</span>
+            <span className="ls-file">Rijvaan_Khan_Resume.pdf</span>
             <span className="ls-file">Skills.json</span>
           </div>
         )
@@ -536,15 +487,13 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
         if (val.startsWith('open ')) {
           const sub = val.replace('open ', '').trim()
           const openTargets = [
-            'rizzgram',
-            'snitch',
-            'intelx',
-            'backend',
-            'chat',
-            'movie',
+            'resolver',
+            'supportme',
+            'intelexx',
             'projects',
             'resume',
             'settings',
+            'aboutme',
             'notes',
             'spotify',
             'snake',

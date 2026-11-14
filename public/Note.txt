@@ -1,72 +1,64 @@
 /**
  * @file: profile.config.ts
- * @author: Rizvan Khan
+ * @author: Rijvan Khan
  * @role: MERN Stack Developer
  * @phone: +91-7389974179
  * @email: khanrijvan2610@gmail.com
  * @github: https://github.com/Rijvan26
- * @linkedin: https://www.linkedin.com/in/rijvaan-khan
- * @summary: MERN Stack Developer with hands-on experience building full-stack web applications using React.js, Node.js, Express.js, and MongoDB.
+ * @linkedin: https://www.linkedin.com/in/rijvaan-khan-8884291b7
+ * @summary: Full-Stack MERN Developer who builds and deploys production-style web applications with React, TypeScript, Node.js, Express, and MongoDB.
  */
 
 // --------------------------------------------------
 // 1. PROFESSIONAL SUMMARY
 // --------------------------------------------------
 
-const PROFESSIONAL_SUMMARY = `MERN Stack Developer with hands-on experience building full-stack web applications using React.js, Node.js, Express.js, and MongoDB. Skilled in RESTful API development, authentication and authorization, database operations, Redux Toolkit, and third-party integrations. Experienced in integrating frontend and backend functionality, implementing payment workflows, and structuring modular server-side applications. Seeking a junior full-stack development role to build maintainable software and contribute to real-world engineering projects.`;
+const PROFESSIONAL_SUMMARY = `Full-Stack MERN Developer who builds and deploys production-style web applications with React, TypeScript, Node.js, Express, and MongoDB. Experienced in REST API design, secure authentication (JWT, Google OAuth), payment integration, automated testing, and resilient system design. Shipped three full-stack products: an incident management platform, a creator-support platform, and an AI search assistant.`;
 
 // --------------------------------------------------
 // 2. TECHNICAL SKILLS & STACK
 // --------------------------------------------------
 
 const TECHNICAL_SKILLS = {
-  programmingLanguages: [
-    "JavaScript (ES6+)",
+  languages: [
+    "JavaScript",
     "TypeScript",
   ],
-  frontendDevelopment: [
-    "React.js",
-    "HTML5",
-    "CSS3",
+  frontend: [
+    "React",
     "React Router",
-    "Tailwind CSS",
     "Redux Toolkit",
     "RTK Query",
-    "Responsive Web Design",
+    "Tailwind CSS",
+    "HTML5",
+    "SCSS",
+    "CSS3",
+    "ShadCN",
   ],
-  backendDevelopment: [
+  backend: [
     "Node.js",
     "Express.js",
-    "RESTful APIs",
-    "Middleware",
-    "Request Validation",
-    "CRUD Operations",
-  ],
-  authenticationAndSecurity: [
+    "REST APIs",
     "JWT",
-    "Access and Refresh Tokens",
-    "HTTP-Only Cookies",
-    "Password Hashing with bcrypt",
+    "bcrypt",
+    "middleware",
+    "API validation",
+    "BullMQ",
   ],
   database: [
     "MongoDB",
     "Mongoose",
-    "Schema Design",
-    "Indexing",
-    "Aggregation Pipeline",
+    "Redis",
   ],
-  thirdPartyIntegrations: [
-    "Razorpay",
-    "ImageKit",
-  ],
-  toolsAndPlatforms: [
+  toolsAndIntegrations: [
     "Git",
     "GitHub",
     "Postman",
     "Docker",
-    "AWS",
-    "Vercel",
-    "Render",
+    "Razorpay",
+    "Socket.IO",
+    "Gemini API",
+    "Groq API",
   ],
 };
 
@@ -85,61 +77,70 @@ interface ProjectItem {
 
 const featuredProjects: ProjectItem[] = [
   {
-    name: "Buy Me a Coffee",
+    name: "Resolver",
+    category: "AI-Powered Incident Management Platform",
+    year: "2026",
+    liveUrl: "https://resolver-orcin.vercel.app/dashboard",
+    stack: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "Redis",
+      "Zod",
+      "Vitest"
+    ],
+    bulletPoints: [
+      "Built a multi-tenant incident management platform where AI only suggests and humans make the final decision, with an operations dashboard for incident trends, severity breakdown, and team workloads.",
+      "Engineered an in-memory rules engine for incident triage with 1.0 µs median latency (p99 6.2 µs) and 100% decision accuracy over 100,000 evaluations in local benchmarks.",
+      "Designed a fail-open architecture and tested it against 6 failure scenarios (Redis outage, AI provider down, embedding failure); incident creation and alert ingestion stayed at 100% success, with 8.7 s recovery after a broker restart.",
+      "Built an alert deduplication and clustering engine that grouped 30 noisy alerts into 8 incidents (73% reduction) during a burst test.",
+      "Hardened the LLM layer with a tool allowlist, Zod schema validation, PII/secret redaction, and human-in-the-loop approval; blocked all 10 adversarial test cases (prompt injection, jailbreak, privilege escalation).",
+      "Implemented Google OAuth 2.0 (PKCE) and email/password login, HttpOnly refresh-token rotation with reuse detection, RBAC, and organization-scoped data isolation; backed by 448 passing automated tests across 34 suites."
+    ]
+  },
+  {
+    name: "SupportMe",
     category: "Creator Support Platform",
     year: "2026",
+    liveUrl: "https://support-me000.vercel.app/dashboard",
     stack: [
       "React",
       "TypeScript",
       "Tailwind CSS",
       "Redux Toolkit",
-      "RTK Query",
       "Node.js",
       "Express.js",
       "MongoDB",
       "Razorpay"
     ],
     bulletPoints: [
-      "Developed a full-stack creator-support platform with public creator profiles and a guest contribution flow, allowing visitors to support creators without creating accounts.",
-      "Implemented access and refresh token authentication, protected routes, and HTTP-only refresh-token cookies; organized backend logic into routes, controllers, data-access modules, models, middleware, and validation utilities.",
-      "Integrated Razorpay order creation, payment verification, and webhook processing, connecting payment events with backend workflows and using RTK Query for frontend API communication."
+      "Built a full-stack platform where creators get a public profile page and accept UPI and card contributions from supporters through a guest checkout flow.",
+      "Integrated Razorpay for payments and payouts, with a creator dashboard showing total received, supporters, cups bought, and milestone progress.",
+      "Implemented shareable creator links, profile settings, verified badges, and support tiers; managed state with Redux Toolkit and typed components with TypeScript."
     ]
   },
   {
-    name: "RizzGram",
-    category: "MERN Social Media Application",
+    name: "Intelexx AI",
+    category: "Real-Time AI Search Assistant",
     year: "2026",
-    liveUrl: "https://rizzzgram.onrender.com/",
     stack: [
-      "MongoDB",
-      "Express.js",
-      "React.js",
+      "React",
       "Node.js",
-      "JavaScript",
+      "Express.js",
+      "MongoDB",
+      "Gemini API",
+      "Tavily API",
+      "Tailwind CSS",
       "JWT",
-      "bcrypt",
-      "ImageKit"
+      "Nodemailer"
     ],
     bulletPoints: [
-      "Built a full-stack social media application inspired by Instagram, connecting reusable React components with backend APIs and MongoDB.",
-      "Implemented JWT-based authentication and bcrypt password hashing to support user authentication and protected application features.",
-      "Integrated ImageKit for image uploads and media hosting, connecting uploaded assets with application workflows through frontend and backend functionality."
-    ]
-  },
-  {
-    name: "QuizApp",
-    category: "Custom React-Inspired Framework",
-    year: "2026",
-    stack: [
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "Custom UI Framework"
-    ],
-    bulletPoints: [
-      "Built a quiz application using a custom React-inspired framework, applying its own abstractions to develop an interactive user interface.",
-      "Organized quiz screens into reusable components and implemented question presentation and user interactions using the framework's supported features.",
-      "Applied the framework to a practical application to evaluate its component rendering and interactive UI capabilities."
+      "Built a full-stack AI search assistant inspired by Perplexity AI that answers natural language questions with real-time web information using the Gemini API and Tavily search.",
+      "Implemented JWT authentication with registration, login, protected routes, and Nodemailer-based OTP email verification.",
+      "Developed responsive chat interfaces with conversation history, markdown rendering, typing indicators, and prompt suggestions; designed backend APIs for AI requests and chat session persistence."
     ]
   }
 ];
@@ -150,62 +151,41 @@ const featuredProjects: ProjectItem[] = [
 
 class ProfessionalHistory {
   /**
-   * SCHEMA SLAYERS HACKATHON
+   * HACKATHON PROJECT
    * @period April 2026
-   * @role Full-Stack Developer
-   * @team Six-Member Team | Fourth-Place Finish
+   * @role Frontend Developer & Tester
+   * @team Team Collaboration Project | React.js, JavaScript, GitHub
    */
-  public async SchemaSlayersHackathon() {
-    const role = "Full-Stack Developer";
-    const event = "Schema Slayers Hackathon";
+  public async HackathonProject() {
+    const role = "Frontend Developer & Tester";
+    const event = "Hackathon Project";
     const period = "April 2026";
-    const finish = "Fourth-Place Finish (Six-Member Team)";
+    const type = "Team Collaboration Project | React.js, JavaScript, GitHub";
 
     const achievements = [
-      "Collaborated on Schema Slayers, a visual backend flow system designed to represent backend structures and workflows through a visual interface.",
-      "Contributed to full-stack feature integration, connecting frontend interactions with backend functionality and coordinating communication between different application components.",
-      "Worked on edge-case handling, feature testing, and integration debugging to address unexpected inputs and improve consistency across connected application workflows.",
-      "Collaborated with five teammates to integrate and deliver the project, securing fourth place in the hackathon."
+      "Collaborated with a team to build a responsive web application during a hackathon using reusable React.js components.",
+      "Tested features, identified UI bugs, and improved usability and responsiveness."
     ];
 
-    return { role, event, period, finish, achievements };
+    return { role, event, period, type, achievements };
   }
 }
 
 // --------------------------------------------------
-// 5. EDUCATION & CERTIFICATIONS
+// 5. EDUCATION
 // --------------------------------------------------
 
-const education = {
-  institution: "P.G. College, Guna",
-  degree: "Bachelor of Arts (B.A.)",
-  status: "Graduated: 2026"
-};
-
-const certifications = [
+const education = [
   {
-    title: "Full Stack Development",
-    issuer: "Sheryians Coding School",
-    status: "Verified"
+    institution: "P.G. College, Guna",
+    degree: "B.A. (Arts)",
+    period: "Graduated: 2026"
   },
   {
-    title: "Data Structures and Algorithms (DSA)",
-    issuer: "Sheryians Coding School",
-    status: "Verified"
+    institution: "Malwa Institute of Technology, Indore",
+    degree: "B.Tech, Computer Science and Engineering",
+    period: "2022 – 2023"
   }
 ];
 
 export default new ProfessionalHistory();
-
-```bash
-# DEVELOPER PROFILE SUMMARY
-# ---------------------------------------
-$ developer --whoami
-> Name: Rizvan Khan
-> Title: MERN Stack Developer
-> Contact: khanrijvan2610@gmail.com | +91-7389974179
-> Links: github.com/Rijvan26 | www.linkedin.com/in/rijvaan-khan
-> Status: Open to Opportunities
-> Degree: Bachelor of Arts (B.A.) — P.G. College, Guna (2026)
-> Certifications: Full Stack Development & DSA (Sheryians Coding School)
-```

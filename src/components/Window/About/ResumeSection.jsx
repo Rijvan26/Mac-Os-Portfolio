@@ -18,7 +18,7 @@ const ResumeSection = ({ onOpenResume }) => {
             <span className="pdf-tag">PDF</span>
           </div>
           <div className="resume-meta-info">
-            <h3 className="resume-filename">Rijvan_Resume.pdf</h3>
+            <h3 className="resume-filename">Rijvaan_Khan_Resume.pdf</h3>
             <span className="resume-subtitle">MERN Stack Developer CV • Verified Credentials</span>
             <div className="resume-tags-row">
               <span className="resume-pill">2026 Updated</span>
@@ -40,7 +40,7 @@ const ResumeSection = ({ onOpenResume }) => {
 
           <a
             href={PROFILE.resumePath}
-            download="Rijvan_Khan_Resume.pdf"
+            download="Rijvaan_Khan_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="resume-action-btn secondary-btn"

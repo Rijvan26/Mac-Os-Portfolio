@@ -1,106 +1,243 @@
 [
   {
     "id": 1,
-    "title": "Buy Me a Coffee",
-    "subtitle": "Creator Support Platform",
-    "image": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=870&auto=format&fit=crop",
-    "description": "Full-stack creator-support platform with public creator profiles and a guest contribution flow. Built with access/refresh token authentication, HTTP-only cookies, modular server-side architecture, and Razorpay webhook payment processing with RTK Query API communication.",
-    "repoLink": "https://github.com/Rijvan26",
-    "liveLink": "",
-    "tech": ["React", "TypeScript", "Tailwind CSS", "Redux Toolkit", "RTK Query", "Node.js", "Express.js", "MongoDB", "Razorpay"],
-    "features": ["Public Creator Profiles", "Guest Contribution Flow", "Access & Refresh Token Auth", "HTTP-Only Cookie Sessions", "Razorpay Payment & Webhooks", "RTK Query Caching"],
+    "title": "Resolver",
+    "subtitle": "AI-Powered Incident Management Platform",
+    "image": "/projects/resolver.jpg",
+    "description": "AI-powered multi-tenant incident management platform where AI only suggests and humans make the final decision.",
+    "repoLink": "",
+    "liveLink": "https://resolver-orcin.vercel.app/dashboard",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "Redis",
+      "Zod",
+      "Vitest"
+    ],
+    "features": [
+      "Operations dashboard with incident velocity trends, severity breakdown, and team workloads",
+      "In-memory rules engine for incident triage: 1.0 µs median latency (p99 6.2 µs) and 100% decision accuracy over 100,000 evaluations (local benchmarks)",
+      "Fail-open architecture tested against 6 failure scenarios (Redis outage, AI provider down, embedding failure): 100% incident creation and alert ingestion success, 8.7 s recovery after a broker restart",
+      "Alert deduplication and clustering: 30 noisy alerts grouped into 8 incidents (73% reduction) in a burst test",
+      "LLM security: tool allowlist, Zod schema validation, PII/secret redaction, human-in-the-loop approval; blocked all 10 adversarial test cases",
+      "Google OAuth 2.0 (PKCE) and email/password login, HttpOnly refresh-token rotation with reuse detection, RBAC, organization-scoped data isolation",
+      "448 passing automated tests across 34 suites"
+    ],
     "category": "Full Stack",
-    "status": "Completed"
+    "status": "Completed",
+    "featured": true
   },
   {
     "id": 2,
+    "title": "SupportMe",
+    "subtitle": "Creator Support Platform",
+    "image": "/projects/supportme.jpg",
+    "description": "Creator support platform with public creator pages, UPI and card contributions, and Razorpay payouts.",
+    "repoLink": "https://github.com/Rijvan26",
+    "liveLink": "https://support-me000.vercel.app/dashboard",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Razorpay"
+    ],
+    "features": [
+      "Public creator profile page with guest checkout for supporters",
+      "Razorpay payments and payouts",
+      "Creator dashboard: total received, supporters, cups bought, milestone progress",
+      "Shareable creator links, profile settings, verified badge, support tiers"
+    ],
+    "category": "Full Stack",
+    "status": "Completed",
+    "featured": true
+  },
+  {
+    "id": 3,
+    "title": "Intelexx AI",
+    "subtitle": "Real-Time AI Search Assistant",
+    "image": "/projects/intellexx.png",
+    "description": "Real-time AI search assistant inspired by Perplexity AI.",
+    "repoLink": "https://github.com/Rijvan26/intelexx-ai",
+    "liveLink": "",
+    "tech": [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Gemini API",
+      "Tavily API",
+      "Tailwind CSS",
+      "JWT",
+      "Nodemailer"
+    ],
+    "features": [
+      "Natural language questions answered with real-time web information",
+      "JWT authentication with OTP email verification (Nodemailer)",
+      "Chat interface with conversation history, markdown rendering, typing indicators, and prompt suggestions"
+    ],
+    "category": "Full Stack",
+    "status": "Completed",
+    "featured": false
+  },
+  {
+    "id": 4,
     "title": "RizzGram",
     "subtitle": "MERN Social Media Application",
     "image": "/projects/rizzgram.png",
     "description": "Full-stack social media application inspired by Instagram, connecting reusable React components with backend APIs and MongoDB. Features JWT authentication, bcrypt password hashing, and ImageKit media hosting pipelines.",
     "repoLink": "https://github.com/Rijvan26",
     "liveLink": "https://rizzzgram.onrender.com/",
-    "tech": ["MongoDB", "Express.js", "React.js", "Node.js", "JavaScript", "JWT", "bcrypt", "ImageKit"],
-    "features": ["Instagram-Inspired UI", "JWT Authentication", "bcrypt Password Hashing", "ImageKit Media Hosting", "Protected Application Features", "Reusable React Architecture"],
+    "tech": [
+      "MongoDB",
+      "Express.js",
+      "React.js",
+      "Node.js",
+      "JavaScript",
+      "JWT",
+      "bcrypt",
+      "ImageKit"
+    ],
+    "features": [
+      "Instagram-Inspired UI",
+      "JWT Authentication",
+      "bcrypt Password Hashing",
+      "ImageKit Media Hosting",
+      "Protected Application Features",
+      "Reusable React Architecture"
+    ],
     "category": "Full Stack",
-    "status": "Completed"
+    "status": "Completed",
+    "featured": true
   },
   {
-    "id": 3,
+    "id": 5,
     "title": "QuizApp",
     "subtitle": "Custom React-Inspired Framework",
     "image": "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?q=80&w=870&auto=format&fit=crop",
     "description": "Interactive quiz application built using a custom React-inspired framework, applying its own component abstractions, state lifecycle management, and evaluation of practical interactive UI rendering capabilities.",
     "repoLink": "https://github.com/Rijvan26",
     "liveLink": "",
-    "tech": ["JavaScript", "HTML5", "CSS3", "Custom UI Framework"],
-    "features": ["Custom UI Framework Abstractions", "Component-Based Architecture", "Question Presentation Engine", "Interactive State Rendering", "Framework UI Capability Testing"],
+    "tech": [
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Custom UI Framework"
+    ],
+    "features": [
+      "Custom UI Framework Abstractions",
+      "Component-Based Architecture",
+      "Question Presentation Engine",
+      "Interactive State Rendering",
+      "Framework UI Capability Testing"
+    ],
     "category": "Frontend",
-    "status": "Completed"
+    "status": "Completed",
+    "featured": false
   },
   {
-    "id": 4,
+    "id": 6,
     "title": "Schema Slayers",
     "subtitle": "Visual Backend Flow System (Hackathon)",
     "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=870&auto=format&fit=crop",
     "description": "Visual backend flow system designed during the Schema Slayers Hackathon to represent backend structures and workflows through a visual interface. Built by a six-member team, securing fourth-place finish.",
     "repoLink": "https://github.com/Rijvan26",
     "liveLink": "",
-    "tech": ["React.js", "Node.js", "Express.js", "JavaScript", "REST APIs", "GitHub"],
-    "features": ["Visual Backend Flow System", "Full-Stack Feature Integration", "Edge-Case Handling & Debugging", "Six-Member Team Collaboration", "Fourth-Place Hackathon Finish"],
+    "tech": [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "JavaScript",
+      "REST APIs",
+      "GitHub"
+    ],
+    "features": [
+      "Visual Backend Flow System",
+      "Full-Stack Feature Integration",
+      "Edge-Case Handling & Debugging",
+      "Six-Member Team Collaboration",
+      "Fourth-Place Hackathon Finish"
+    ],
     "category": "Full Stack",
-    "status": "Completed"
+    "status": "Completed",
+    "featured": false
   },
   {
-    "id": 5,
-    "title": "Intelexx AI",
-    "subtitle": "Real-Time AI Search Assistant",
-    "image": "/projects/intellexx.png",
-    "description": "Full-stack AI-powered search assistant inspired by Perplexity AI, delivering real-time web search results via Tavily, Gemini AI integration, secure JWT auth, and Nodemailer OTP email verification.",
-    "repoLink": "https://github.com/Rijvan26/intelexx-ai",
-    "liveLink": "https://perplexity-phi-mauve.vercel.app/",
-    "tech": ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini API", "Tailwind CSS", "JWT", "Nodemailer", "Tavily"],
-    "features": ["Perplexity AI Search", "Real-Time Tavily Search", "Gemini AI Synthesis", "JWT Auth & OTP Verification", "Chat History Persistence"],
-    "category": "Full Stack",
-    "status": "Completed"
-  },
-  {
-    "id": 6,
+    "id": 7,
     "title": "Snake Game",
     "subtitle": "Retro Arcade Game",
     "image": "/projects/snake.png",
     "description": "Classic arcade snake game built and deployed live on Netlify with fluid score tracking, responsive keyboard controls, and retro visuals.",
     "repoLink": "https://github.com/Rijvan26",
     "liveLink": "https://snakerizzz.netlify.app/",
-    "tech": ["HTML5 Canvas", "JavaScript", "CSS3", "Netlify"],
-    "features": ["Classic Arcade Controls", "Real-Time Score Tracking", "Speed Progression", "Responsive Canvas"],
+    "tech": [
+      "HTML5 Canvas",
+      "JavaScript",
+      "CSS3",
+      "Netlify"
+    ],
+    "features": [
+      "Classic Arcade Controls",
+      "Real-Time Score Tracking",
+      "Speed Progression",
+      "Responsive Canvas"
+    ],
     "category": "Games",
-    "status": "Completed"
+    "status": "Completed",
+    "featured": false
   },
   {
-    "id": 7,
+    "id": 8,
     "title": "Student Management System",
     "subtitle": "CRUD & Records Portal",
     "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=870&auto=format&fit=crop",
     "description": "Component-based student management web application with full CRUD operations, live search and filtering, and structured component architecture.",
     "repoLink": "https://github.com/Rijvan26/student-management-system",
     "liveLink": "https://student-management-nine-lyart.vercel.app/",
-    "tech": ["React.js", "JavaScript", "Tailwind CSS"],
-    "features": ["Full CRUD Operations", "Instant Search & Filtering", "Modular Components", "Responsive Layout"],
+    "tech": [
+      "React.js",
+      "JavaScript",
+      "Tailwind CSS"
+    ],
+    "features": [
+      "Full CRUD Operations",
+      "Instant Search & Filtering",
+      "Modular Components",
+      "Responsive Layout"
+    ],
     "category": "Full Stack",
-    "status": "Completed"
+    "status": "Completed",
+    "featured": false
   },
   {
-    "id": 8,
+    "id": 9,
     "title": "FakeStore E-Commerce Platform",
     "subtitle": "Online Shopping Application",
     "image": "https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=870&auto=format&fit=crop",
     "description": "Responsive e-commerce shopping platform integrated with FakeStore REST API, featuring dynamic cart quantity management, category filters, and price calculation.",
     "repoLink": "https://github.com/Rijvan26/fakestore-ecommerce",
     "liveLink": "",
-    "tech": ["React.js", "JavaScript", "FakeStore API", "React Router"],
-    "features": ["Product Catalog", "Category Filtering", "Dynamic Cart & Pricing", "React Router Navigation"],
+    "tech": [
+      "React.js",
+      "JavaScript",
+      "FakeStore API",
+      "React Router"
+    ],
+    "features": [
+      "Product Catalog",
+      "Category Filtering",
+      "Dynamic Cart & Pricing",
+      "React Router Navigation"
+    ],
     "category": "Full Stack",
-    "status": "Completed"
+    "status": "Completed",
+    "featured": false
   }
 ]

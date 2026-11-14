@@ -3,9 +3,9 @@ import { Rnd } from 'react-rnd'
 import './macwindow.scss'
 
 const defaultTitles = {
-  github: 'GitHub — Projects',
-  note: 'Notes — profile.config.ts',
-  resume: 'Preview — Resume.pdf',
+  github: 'Projects',
+  note: 'About Me',
+  resume: 'Preview — Rijvaan_Khan_Resume.pdf',
   spotify: 'Spotify',
   snake: 'Snake Game',
   cli: 'Terminal — rijvankhan~zx7',
@@ -60,13 +60,13 @@ const getInitialSize = (w, h, initialY = 50) => {
   }
 }
 
-const Macwindow = ({ 
-  children, 
-  width = "34rem", 
-  height = "25rem", 
-  windowName, 
-  setWindowState, 
-  toggleMaximize, 
+const Macwindow = ({
+  children,
+  width = "34rem",
+  height = "25rem",
+  windowName,
+  setWindowState,
+  toggleMaximize,
   isMaximized = false,
   isMinimized = false,
   isFocused = true,
@@ -82,7 +82,7 @@ const Macwindow = ({
   const [prevRect, setPrevRect] = useState(null)
   const [animState, setAnimState] = useState('anim-opening')
   const [isTransitioning, setIsTransitioning] = useState(false)
-  
+
   const isClosingRef = useRef(false)
   const prevMinimizedRef = useRef(isMinimized)
 
@@ -179,8 +179,8 @@ const Macwindow = ({
       style={{
         zIndex: zIndex,
       }}
-      size={isMaximized 
-        ? { width: '100%', height: 'calc(100vh - 30px)' } 
+      size={isMaximized
+        ? { width: '100%', height: 'calc(100vh - 30px)' }
         : size
       }
       position={isMaximized ? { x: 0, y: 30 } : position}
@@ -189,9 +189,9 @@ const Macwindow = ({
           const minY = 30
           const maxY = Math.max(minY, (window.innerHeight || 800) - 80)
           const maxX = Math.max(0, (window.innerWidth || 1200) - 80)
-          setPosition({ 
-            x: Math.min(Math.max(-40, d.x), maxX), 
-            y: Math.max(minY, Math.min(d.y, maxY)) 
+          setPosition({
+            x: Math.min(Math.max(-40, d.x), maxX),
+            y: Math.max(minY, Math.min(d.y, maxY))
           })
         }
       }}
@@ -219,16 +219,16 @@ const Macwindow = ({
         <div className={`window ${isMaximized ? 'maximized' : ''} ${isFocused ? 'focused' : ''}`}>
           {/* Inactive Click Interceptor for nested iframes/components */}
           {!isFocused && (
-            <div 
-              className="window-inactive-overlay" 
-              onClick={handleWindowFocus} 
-              onMouseDown={handleWindowFocus} 
-              aria-hidden="true" 
+            <div
+              className="window-inactive-overlay"
+              onClick={handleWindowFocus}
+              onMouseDown={handleWindowFocus}
+              aria-hidden="true"
             />
           )}
 
           {/* Title Bar */}
-          <div 
+          <div
             className="nav window-titlebar"
             onDoubleClick={(e) => {
               if (!e.target.closest('.dots')) {
@@ -238,29 +238,29 @@ const Macwindow = ({
           >
             {/* Traffic Light Buttons */}
             <div className="dots">
-              <div 
-                className="red dot" 
-                onClick={handleClose} 
-                title="Close (Esc)" 
-                role="button" 
+              <div
+                className="red dot"
+                onClick={handleClose}
+                title="Close (Esc)"
+                role="button"
                 tabIndex={0}
               >
                 <i className="ri-close-line"></i>
               </div>
-              <div 
-                className="yellow dot" 
-                onClick={handleMinimize} 
-                title="Minimize" 
-                role="button" 
+              <div
+                className="yellow dot"
+                onClick={handleMinimize}
+                title="Minimize"
+                role="button"
                 tabIndex={0}
               >
                 <i className="ri-subtract-line"></i>
               </div>
-              <div 
-                className="green dot" 
-                onClick={handleToggleMaximize} 
-                title={isMaximized ? "Restore" : "Maximize"} 
-                role="button" 
+              <div
+                className="green dot"
+                onClick={handleToggleMaximize}
+                title={isMaximized ? "Restore" : "Maximize"}
+                role="button"
                 tabIndex={0}
               >
                 <i className="ri-expand-diagonal-2-fill"></i>

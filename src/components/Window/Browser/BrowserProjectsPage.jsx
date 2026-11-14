@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
-import { PROJECTS } from '../Projects/projectData'
+import { PROJECTS, CATEGORIES } from '../Projects/projectData'
 
 const BrowserProjectsPage = ({ onNavigate, onOpenApp }) => {
   const [selectedCategory, setSelectedCategory] = useState('All')
 
-  const categories = ['All', 'Full Stack', 'Realtime App', 'API Based', 'Dashboard', 'AI App']
+  const categories = ['All', ...CATEGORIES]
 
   const filtered = selectedCategory === 'All' 
     ? PROJECTS 
@@ -82,7 +82,7 @@ const BrowserProjectsPage = ({ onNavigate, onOpenApp }) => {
 
             {/* Actions */}
             <div className="catalog-card-actions">
-              {project.liveUrl ? (
+              {project.liveUrl && (
                 <button
                   type="button"
                   className="catalog-btn primary"
@@ -91,16 +91,6 @@ const BrowserProjectsPage = ({ onNavigate, onOpenApp }) => {
                 >
                   <i className="ri-external-link-line" aria-hidden="true" />
                   <span>Live Demo</span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="catalog-btn primary disabled"
-                  disabled
-                  title="Live Demo not deployed for this project"
-                >
-                  <i className="ri-global-line" aria-hidden="true" />
-                  <span>Live Demo (Unavailable)</span>
                 </button>
               )}
 

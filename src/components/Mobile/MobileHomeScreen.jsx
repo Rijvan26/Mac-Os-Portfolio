@@ -5,14 +5,14 @@ import './mobileHomeScreen.scss'
 const ALL_DRAWER_APPS = [
   {
     id: 'github',
-    title: 'GitHub',
+    title: 'Projects',
     category: 'Development',
     className: 'github',
     icon: '/docs-icons/github.svg',
   },
   {
     id: 'note',
-    title: 'Notes',
+    title: 'About Me',
     category: 'Productivity',
     className: 'note',
     icon: '/docs-icons/note.svg',

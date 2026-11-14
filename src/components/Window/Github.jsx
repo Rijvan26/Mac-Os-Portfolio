@@ -25,36 +25,42 @@ const Github = ({
 
   // Filter projects based on sidebar category selection and search query
   const filteredProjects = useMemo(() => {
-    // 1. Sidebar filter
-    let baseList = PROJECTS
-    if (currentFilter === 'featured') {
-      baseList = FEATURED_PROJECTS
-    } else if (currentFilter !== 'all') {
-      baseList = PROJECTS.filter((p) => p.category === currentFilter)
+    const query = searchQuery.trim().toLowerCase()
+
+    // 1. If actively searching, search across all projects so user finds everything
+    if (query) {
+      return PROJECTS.filter((p) => {
+        const matchName = (p.name || '').toLowerCase().includes(query)
+        const matchDesc =
+          (p.description || '').toLowerCase().includes(query) ||
+          (p.shortDescription || '').toLowerCase().includes(query)
+        const matchTech = (p.technologies || []).some((tech) =>
+          (tech || '').toLowerCase().includes(query)
+        )
+        const matchFeatures = (p.features || []).some((feat) =>
+          (feat || '').toLowerCase().includes(query)
+        )
+        const matchCategory = (p.category || '').toLowerCase().includes(query)
+
+        return matchName || matchDesc || matchTech || matchFeatures || matchCategory
+      })
     }
 
-    // 2. Search query filter
-    const query = searchQuery.trim().toLowerCase()
-    if (!query) return baseList
+    // 2. If no search query, filter by sidebar category selection
+    if (currentFilter === 'featured') {
+      return FEATURED_PROJECTS
+    }
+    if (currentFilter !== 'all') {
+      return PROJECTS.filter((p) => (p.category || '').toLowerCase() === currentFilter.toLowerCase())
+    }
 
-    return baseList.filter((p) => {
-      const matchName = p.name.toLowerCase().includes(query)
-      const matchDesc = p.description.toLowerCase().includes(query)
-      const matchTech = p.technologies.some((tech) =>
-        tech.toLowerCase().includes(query)
-      )
-      const matchFeatures = p.features.some((feat) =>
-        feat.toLowerCase().includes(query)
-      )
-      const matchCategory = p.category.toLowerCase().includes(query)
-
-      return matchName || matchDesc || matchTech || matchFeatures || matchCategory
-    })
+    return PROJECTS
   }, [currentFilter, searchQuery])
 
   // Handlers
   const handleSelectFilter = useCallback((filterKey) => {
     setCurrentFilter(filterKey)
+    setSearchQuery('')
     setSelectedProject(null)
     setMobileSidebarOpen(false)
   }, [])
@@ -67,8 +73,14 @@ const Github = ({
     setSelectedProject(null)
   }, [])
 
+  const handleSearchChange = useCallback((value) => {
+    setSearchQuery(value)
+    setSelectedProject(null)
+  }, [])
+
   const handleClearSearch = useCallback(() => {
     setSearchQuery('')
+    setSelectedProject(null)
   }, [])
 
   const handleResetFilters = useCallback(() => {
@@ -103,7 +115,7 @@ const Github = ({
           selectedProject={selectedProject}
           onBack={handleBackToGrid}
           searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
+          onSearchChange={handleSearchChange}
           onClearSearch={handleClearSearch}
           itemCount={filteredProjects.length}
           onToggleMobileSidebar={handleToggleMobileSidebar}

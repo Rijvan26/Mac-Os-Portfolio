@@ -48,7 +48,11 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
     }
 
     document.addEventListener('mousedown', handleOutsideClick)
-    return () => document.removeEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('touchstart', handleOutsideClick, { passive: true })
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('touchstart', handleOutsideClick)
+    }
   }, [])
 
   const openSettings = () => {
@@ -150,7 +154,7 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
           title="Open About Me window"
           aria-label="Open About Me window"
         >
-          <span>About</span>
+          <span>About Me</span>
         </button>
 
         <button
@@ -192,7 +196,10 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
           <i className={effectiveTheme === 'dark' ? 'ri-moon-line' : 'ri-sun-line'}></i>
 
           {controlCenterOpen && (
-            <div className="nav-dropdown control-center-dropdown">
+            <div 
+              className="nav-dropdown control-center-dropdown"
+              onClick={(e) => e.stopPropagation()}
+            >
               <div className="control-section-header">
                 <span>Appearance</span>
               </div>
