@@ -1,0 +1,170 @@
+@use '../../styles/theme.scss';
+
+.first-visit-tour-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10010;
+  user-select: none;
+
+  // Spotlight Cutout around the Target Element
+  .tour-spotlight-box {
+    pointer-events: none;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 9999px var(--scrim), 0 0 20px rgba(var(--accent-rgb), 0.45);
+    transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 10011;
+  }
+
+  // Tooltip Card
+  .tour-tooltip-card {
+    position: fixed;
+    pointer-events: auto;
+    z-index: 10015;
+    width: 280px;
+    max-width: calc(100vw - 32px);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 1px var(--accent);
+    outline: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: top 0.24s cubic-bezier(0.16, 1, 0.3, 1), left 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+
+    .tour-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .tour-step-counter {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .tour-skip-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-faint);
+        font-family: var(--font-mono);
+        font-size: 9px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        cursor: pointer;
+        padding: 2px 4px;
+        transition: color 0.15s ease;
+
+        &:hover {
+          color: var(--danger);
+        }
+      }
+    }
+
+    .tour-step-title {
+      margin: 0;
+      font-family: var(--font-display, var(--font-sans));
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .tour-step-desc {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    // Step Dots Row
+    .tour-dots-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+
+      .tour-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--border-strong);
+        transition: all 0.2s ease;
+
+        &.active {
+          width: 14px;
+          border-radius: 3px;
+          background: var(--accent);
+          box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.6);
+        }
+      }
+    }
+
+    // Action buttons row
+    .tour-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+
+      .tour-btn {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 2px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+
+        &.tour-back-btn {
+          background: transparent;
+          border: 1px solid var(--border);
+          color: var(--text-muted);
+
+          &:hover:not(:disabled) {
+            border-color: var(--text-muted);
+            color: var(--text);
+            background: var(--surface-2);
+          }
+
+          &:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+          }
+        }
+
+        &.tour-next-btn {
+          background: var(--accent);
+          border: 1px solid var(--accent);
+          color: var(--on-accent);
+
+          &:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.45);
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first-visit-tour-root {
+    .tour-spotlight-box,
+    .tour-tooltip-card,
+    .tour-dot {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

@@ -5,10 +5,16 @@
   min-height: 0;
   min-width: 0;
   overflow: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   user-select: none;
-  background-color: var(--window-bg);
-  color: var(--window-text);
+  background-color: var(--surface);
+  color: var(--text);
+
+  --settings-card-bg: var(--surface-2);
+  --settings-card-border: var(--border);
+  --settings-card-hover: var(--surface);
+  --settings-card-selected-border: var(--accent);
+  --settings-card-selected-bg: rgba(var(--accent-rgb), 0.12);
 
   .settings-sidebar {
     width: 11.5rem;

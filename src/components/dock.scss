@@ -1,38 +1,48 @@
+@use '../styles/theme.scss';
+
 .dock {
   display: flex;
   position: fixed;
-  bottom: 0.85rem;
+  bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
-  gap: 0;
+  gap: var(--sp-1);
   align-items: flex-end;
   z-index: 9999;
 
-  // Frosted glass with dynamic theme tokens
-  background: var(--dock-bg);
-  backdrop-filter: blur(28px) saturate(190%) contrast(105%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%) contrast(105%);
-  
-  padding: 0.5rem 0.55rem 0.45rem 0.55rem;
-  border-radius: 1.35rem;
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--blur-2)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--blur-2)) saturate(1.4);
 
-  // Subtle border with specular top highlight
-  border: 1px solid var(--dock-border);
-  border-top: 1px solid var(--dock-border-top);
-  border-bottom: 1px solid var(--dock-border-bottom);
-
-  // Soft atmospheric shadows & delicate inner bevel
-  box-shadow: 
-    var(--dock-shadow),
-    inset 0 1px 1px 0 var(--dock-inner-highlight),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.12);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-xl);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
   user-select: none;
   overflow: visible;
-  transition: 
-    background 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+
+  // 1px gradient hairline border
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.28),
+      rgba(255, 255, 255, 0.05),
+      rgba(var(--accent-rgb), 0.18)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
 
   .dock-item {
     position: relative;
@@ -40,347 +50,184 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    padding-bottom: 7px; // Dedicated space for the active dot indicator
+    padding-bottom: var(--sp-2);
     cursor: pointer;
     outline: none;
     -webkit-tap-highlight-color: transparent;
-    transition: padding 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: padding 0.22s var(--ease-out-expo, cubic-bezier(0.22, 1, 0.36, 1));
 
-    &:active .icon,
-    &.clicked .icon {
-      transform: scale(0.92) translateY(2px) !important;
-      transition: transform 0.08s ease-out !important;
+    &:focus-visible .icon {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    &.bouncing .icon {
+      animation: dockAppBounce 0.46s var(--ease-out-expo, cubic-bezier(0.22, 1, 0.36, 1));
     }
   }
 
-  // Application Icon - Transparent Glassmorphic Base
+  // Unified 52px rounded (14px) tile with subtle vertical gradient and 1px inner border
   .icon {
-    width: 3.15rem;
-    height: 3.15rem;
-    aspect-ratio: 1/1;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 0.78rem; // Apple macOS squircle
+    border-radius: 14px;
     position: relative;
     overflow: hidden;
     transform-origin: bottom center;
+    color: var(--dock-icon);
 
-    // Normal State: Pure transparent frosted glassmorphism
     background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.18) 0%,
-      rgba(255, 255, 255, 0.05) 100%
+      180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.03) 100%
     );
-    backdrop-filter: blur(20px) saturate(190%);
-    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 6px 16px rgba(0, 0, 0, 0.28);
 
-    // Specular glass perimeter and light bevel
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-top: 1px solid rgba(255, 255, 255, 0.48);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-
-    // Subtle atmospheric shadow and inner glass rim
-    box-shadow: 
-      0 6px 18px -2px rgba(0, 0, 0, 0.28),
-      inset 0 1px 1px 0 rgba(255, 255, 255, 0.42),
-      inset 0 -1px 1px 0 rgba(0, 0, 0, 0.12);
-
-    transition: 
-      transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), 
-      box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+      transform 0.22s var(--ease-out-expo, cubic-bezier(0.22, 1, 0.36, 1)),
+      box-shadow 0.22s ease;
     will-change: transform;
 
-    // Specular glass highlight reflection across top half
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 48%;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.32) 0%,
-        rgba(255, 255, 255, 0.02) 100%
-      );
-      border-radius: 0.78rem 0.78rem 0.2rem 0.2rem;
+    .dock-icon-mask {
+      width: 28px;
+      height: 28px;
+      display: block;
+      background-color: currentColor;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      -webkit-mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
       pointer-events: none;
-      z-index: 2;
+
+      &.brand-spotify {
+        background-color: #1ed760;
+      }
     }
 
-    // Inner bevel for tactile depth
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      box-shadow: inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.15);
+    .dock-svg-icon {
+      width: 28px;
+      height: 28px;
+      display: block;
       pointer-events: none;
-      z-index: 3;
-    }
-
-    // Dynamic Color Filling Layer (Liquid rising animation on hover with ease-in)
-    .icon-fill {
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      pointer-events: none;
-      z-index: 1;
-      transform: translateY(102%);
-      opacity: 0;
-      transition: 
-        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.22s ease-out;
-      will-change: transform, opacity;
     }
 
     img {
-      width: 56%;
-      height: 56%;
+      width: 30px;
+      height: 30px;
       object-fit: contain;
-      position: relative;
-      z-index: 4;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+      display: block;
       pointer-events: none;
-      transition: filter 0.22s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
   }
 
-  // Hover state: Color starts filling in with smooth ease-in animation
-  .dock-item:hover {
-    .icon {
-      border-color: rgba(255, 255, 255, 0.45);
-      border-top-color: rgba(255, 255, 255, 0.75);
-
-      .icon-fill {
-        transform: translateY(0%);
-        opacity: 1;
-        transition: 
-          transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-          opacity 0.22s ease-in;
-      }
-
-      img {
-        transform: scale(1.06);
-        filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5));
-      }
-    }
+  .dock-item:hover .icon {
+    box-shadow:
+      inset 0 0 0 1px rgba(var(--accent-rgb), 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 10px 24px rgba(0, 0, 0, 0.4);
   }
 
-  // Curated, Masterpiece Color Palettes for Hover Fill
-  // 1. GitHub - Deep Obsidian Slate with Silver Sheen
-  .icon.github .icon-fill {
-    background: linear-gradient(150deg, #373e47 0%, #22272e 50%, #161b22 100%);
-  }
-  .dock-item:hover .icon.github {
-    box-shadow: 
-      0 12px 28px -3px rgba(0, 0, 0, 0.6),
-      0 0 18px rgba(255, 255, 255, 0.22),
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.6);
-  }
-
-  // 2. Notes - Imperial Amber Canary & Golden Honey
-  .icon.note .icon-fill {
-    background: linear-gradient(150deg, #ffc837 0%, #ff9800 60%, #e65100 100%);
-  }
-  .dock-item:hover .icon.note {
-    box-shadow: 
-      0 12px 28px -3px rgba(230, 81, 0, 0.58),
-      0 0 22px rgba(255, 200, 55, 0.5),
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.65);
-    border-color: rgba(255, 220, 100, 0.6);
-  }
-
-  // 3. Resume / PDF - Vivid Crimson Scarlet & Sunset Ruby
-  .icon.pdf .icon-fill {
-    background: linear-gradient(150deg, #ff416c 0%, #ff2a4b 50%, #c60021 100%);
-  }
-  .dock-item:hover .icon.pdf {
-    box-shadow: 
-      0 12px 28px -3px rgba(213, 0, 0, 0.58),
-      0 0 22px rgba(255, 65, 108, 0.5),
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.65);
-    border-color: rgba(255, 120, 140, 0.6);
-  }
-
-  // 4. Calendar - Swiss Cobalt Azure & Royal Electric Blue
-  .icon.calender .icon-fill {
-    background: linear-gradient(150deg, #3b82f6 0%, #1d4ed8 55%, #172554 100%);
-  }
-  .dock-item:hover .icon.calender {
-    box-shadow: 
-      0 12px 28px -3px rgba(29, 78, 216, 0.6),
-      0 0 22px rgba(59, 130, 246, 0.5),
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.65);
-    border-color: rgba(147, 197, 253, 0.6);
-  }
-
-  // 5. Spotify - Signature Neo-Mint & Acoustic Emerald
-  .icon.spotify .icon-fill {
-    background: linear-gradient(150deg, #1ed760 0%, #1db954 50%, #116830 100%);
-  }
-  .dock-item:hover .icon.spotify {
-    box-shadow: 
-      0 12px 28px -3px rgba(29, 185, 84, 0.6),
-      0 0 22px rgba(30, 215, 96, 0.5),
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.65);
-    border-color: rgba(134, 239, 172, 0.6);
-  }
-
-  // 6. Snake Game - Cyber Jade & Emerald Arcade
-  .icon.snake .icon-fill {
-    background: linear-gradient(150deg, #10b981 0%, #059669 50%, #064e3b 100%);
-  }
-  .dock-item:hover .icon.snake {
-    box-shadow: 
-      0 12px 28px -3px rgba(5, 150, 105, 0.6),
-      0 0 22px rgba(16, 185, 129, 0.5),
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.65);
-    border-color: rgba(110, 231, 183, 0.6);
-  }
-
-  // 7. Mail - Celestial Cerulean & Deep Sky Blue
-  .icon.mail .icon-fill {
-    background: linear-gradient(150deg, #38bdf8 0%, #0284c7 50%, #075985 100%);
-  }
-  .dock-item:hover .icon.mail {
-    box-shadow: 
-      0 12px 28px -3px rgba(2, 132, 199, 0.6),
-      0 0 22px rgba(56, 189, 248, 0.5),
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.65);
-    border-color: rgba(125, 211, 252, 0.6);
-  }
-
-  // 7. Safari (Browser) - Oceanic Deep Azure & Indigo Wave
-  .icon.browser .icon-fill {
-    background: linear-gradient(150deg, #38bdf8 0%, #2563eb 55%, #1e1b4b 100%);
-  }
-  .dock-item:hover .icon.browser {
-    box-shadow: 
-      0 12px 28px -3px rgba(37, 99, 235, 0.6),
-      0 0 22px rgba(56, 189, 248, 0.5),
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.65);
-    border-color: rgba(147, 197, 253, 0.6);
-  }
-
-  // 8. Terminal (CLI) - Stealth Cyber Graphite & Midnight Onyx
-  .icon.cli .icon-fill {
-    background: linear-gradient(150deg, #374151 0%, #1f2937 50%, #0b0f17 100%);
-  }
-  .dock-item:hover .icon.cli {
-    box-shadow: 
-      0 12px 28px -3px rgba(0, 0, 0, 0.75),
-      0 0 18px rgba(148, 163, 184, 0.3),
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.5);
-    border-color: rgba(203, 213, 225, 0.5);
-  }
-
-  // Active Application Indicator Dot with Theme Support
+  // Open-app indicator dot under the tile
   .active-dot {
     position: absolute;
-    bottom: 0px;
+    bottom: 1px;
     left: 50%;
-    transform: translateX(-50%) scale(0);
+    transform: translateX(-50%);
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: var(--dock-dot-color);
-    box-shadow: var(--dock-dot-shadow);
-    pointer-events: none;
+    background: var(--accent);
+    box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.65);
     opacity: 0;
-    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease;
+    transition: opacity 0.2s ease;
 
     &.visible {
       opacity: 1;
-      transform: translateX(-50%) scale(1);
     }
   }
 
-  // Modern macOS Tooltip with Theme Support
+  // Tooltip: dark pill with white text, one at a time, nowrap
   .dock-tooltip {
     position: absolute;
-    bottom: calc(100% + 8px);
+    bottom: calc(100% + 10px);
     left: 50%;
-    pointer-events: none;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.18s;
-
-    // Translucent dark/light glass styling
-    background: var(--tooltip-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    color: var(--tooltip-text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    font-size: 0.72rem;
+    background: #1b1f2b;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+    padding: 4px 10px;
+    font-family: var(--font-sans);
+    font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.01em;
-    padding: 3.5px 9px;
-    border-radius: 6px;
-    border: 1px solid var(--tooltip-border);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    pointer-events: none;
     z-index: 10000;
-
-    // Subtle downward caret
-    &::after {
-      content: '';
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      transform: translateX(-50%);
-      border-width: 4px 4px 0 4px;
-      border-style: solid;
-      border-color: var(--tooltip-bg) transparent transparent transparent;
-    }
-
-    &.visible {
-      opacity: 1;
-      visibility: visible;
-    }
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+    animation: tooltipFadeIn 0.14s var(--ease-out-expo, ease-out);
   }
-}
 
-// Responsive iPhone-style dock behavior for mobile screens
-@media (max-width: 640px) {
-  .dock {
-    bottom: 0.65rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: auto;
-    max-width: calc(100vw - 2rem);
-    overflow: visible !important;
-    padding: 0.5rem 0.85rem 0.45rem 0.85rem;
-    border-radius: 1.6rem;
-    box-shadow: 
-      0 12px 32px rgba(0, 0, 0, 0.45),
-      inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
+  .dock-item.mobile-only {
+    display: none;
+  }
 
-    // Hide secondary apps from bottom dock on mobile (they show on home screen grid)
+  .dock-all-apps-icon {
+    font-size: 24px;
+    color: var(--dock-icon);
+    pointer-events: none;
+  }
+
+  @media (max-width: 700px), (hover: none) and (pointer: coarse) {
+    position: static;
+    transform: none;
+    left: auto;
+    bottom: auto;
+    margin: 0 auto calc(8px + env(safe-area-inset-bottom, 0px)) auto;
+    padding: var(--sp-2) var(--sp-2);
+    max-width: calc(100vw - var(--sp-4));
+    border-radius: var(--r-xl);
+    gap: 6px;
+    justify-content: center;
+
+    .dock-item {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      padding-bottom: 5px;
+    }
+
     .dock-item.mobile-hidden {
       display: none !important;
     }
 
-    .dock-item {
-      padding-bottom: 5px;
-      padding-inline: 0.52rem !important;
-
-      &:hover .icon {
-        transform: none;
-      }
-
-      &:active .icon,
-      &.clicked .icon {
-        transform: scale(0.9) translateY(2px) !important;
-      }
+    .dock-item.mobile-only {
+      display: flex !important;
     }
 
     .icon {
-      width: 2.95rem;
-      height: 2.95rem;
-      border-radius: 0.75rem;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+
+      .dock-icon-mask,
+      .dock-svg-icon {
+        width: 26px;
+        height: 26px;
+      }
+
+      img {
+        width: 28px;
+        height: 28px;
+      }
     }
 
     .dock-tooltip {
@@ -389,28 +236,72 @@
   }
 }
 
-@media (max-width: 360px) {
-  .dock {
-    bottom: 0.45rem;
-    padding: 0.35rem 0.5rem 0.3rem 0.5rem;
-    max-width: calc(100vw - 1rem);
+@keyframes dockAppBounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-14px) scale(1.06);
+  }
+  70% {
+    transform: translateY(2px) scale(0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
 
-    .dock-item {
-      padding-inline: 0.3rem !important;
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Light theme Dock glassmorphism & tile refinement (inherits tokens, keeps light colors)
+[data-theme="light"] {
+  .dock {
+    background: var(--surface-glass);
+    box-shadow: var(--shadow-2);
+
+    &::before {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.85),
+        rgba(220, 226, 238, 0.5),
+        rgba(var(--accent-rgb), 0.2)
+      );
     }
 
     .icon {
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: 0.65rem;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(241, 245, 252, 0.72) 100%
+      );
+      color: var(--dock-icon);
+      box-shadow:
+        inset 0 0 0 1px rgba(14, 19, 31, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .dock-item:hover .icon {
+      box-shadow:
+        inset 0 0 0 1px rgba(var(--accent-rgb), 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 8px 18px rgba(15, 23, 42, 0.14);
     }
   }
 }
 
-// Light theme Dock icon contrast refinement
-[data-theme="light"] {
-  .dock .dock-item:not(:hover) .icon img {
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28)) brightness(0.68) contrast(1.12);
+@media (prefers-reduced-motion: reduce) {
+  .dock .dock-item,
+  .dock .icon {
+    transition: none !important;
+    animation: none !important;
   }
 }
-

@@ -1,0 +1,71 @@
+.cursor-glow-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out-expo, ease);
+
+  &.is-visible {
+    opacity: 1;
+  }
+
+  &.is-hidden {
+    opacity: 0;
+  }
+
+  .cursor-radial-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 200px;
+    margin-left: -100px;
+    margin-top: -100px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at center,
+      rgba(var(--accent-rgb), 0.10) 0%,
+      rgba(var(--accent-rgb), 0.03) 42%,
+      transparent 72%
+    );
+    pointer-events: none;
+    transform: translate3d(-9999px, -9999px, 0);
+    will-change: transform;
+    mix-blend-mode: screen;
+  }
+
+  .cursor-lerp-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--accent-rgb), 0.42);
+    background: transparent;
+    pointer-events: none;
+    transform: translate3d(-9999px, -9999px, 0);
+    transition:
+      width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.2s ease;
+    will-change: transform, width, height;
+
+    &.hovered {
+      border-color: rgba(var(--accent-rgb), 0.8);
+    }
+  }
+}
+
+[data-theme="light"] .cursor-glow-container {
+  .cursor-radial-glow {
+    mix-blend-mode: multiply;
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .cursor-glow-container {
+    display: none !important;
+  }
+}

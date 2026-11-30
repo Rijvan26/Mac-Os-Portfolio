@@ -23,8 +23,8 @@ const APPEARANCE_OPTIONS = [
 ]
 
 const Settings = ({ windowName, setWindowState, toggleMaximize, isMaximized, ...rest }) => {
-  const { theme, setTheme, effectiveTheme, systemTheme } = useTheme()
-  const { wallpaper, setWallpaper, wallpapers } = useWallpaper()
+  const { theme, setTheme, effectiveTheme, systemTheme, themeStyle, setThemeStyle } = useTheme()
+  const { wallpaper, setWallpaper, wallpapers, openPicker } = useWallpaper()
 
   const handleThemeKeyDown = (e, optionId) => {
     if (e.key === ' ' || e.key === 'Enter') {
@@ -140,7 +140,48 @@ const Settings = ({ windowName, setWindowState, toggleMaximize, isMaximized, ...
               <span>
                 Active mode: <strong>{effectiveTheme === 'dark' ? 'Dark' : 'Light'}</strong>
                 {theme === 'auto' && ` (matching system: ${systemTheme})`}
+                {' · '}
+                Style: <strong>{themeStyle === 'glitch' ? 'Glitch Reality' : 'Classic macOS'}</strong>
               </span>
+            </div>
+
+            {/* Theme Style Switcher */}
+            <div style={{ marginTop: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>THEME STYLE:</span>
+              <button
+                type="button"
+                onClick={() => setThemeStyle('glitch')}
+                style={{
+                  padding: '4px 10px',
+                  borderRadius: '4px',
+                  border: themeStyle === 'glitch' ? '1px solid var(--cyan, #27e1ff)' : '1px solid rgba(255,255,255,0.15)',
+                  background: themeStyle === 'glitch' ? 'rgba(39,225,255,0.18)' : 'transparent',
+                  color: 'inherit',
+                  cursor: 'pointer',
+                  fontSize: '11px',
+                  fontFamily: 'inherit',
+                  fontWeight: 600,
+                }}
+              >
+                Glitch Reality
+              </button>
+              <button
+                type="button"
+                onClick={() => setThemeStyle('classic')}
+                style={{
+                  padding: '4px 10px',
+                  borderRadius: '4px',
+                  border: themeStyle === 'classic' ? '1px solid var(--accent, #0a84ff)' : '1px solid rgba(255,255,255,0.15)',
+                  background: themeStyle === 'classic' ? 'rgba(10,132,255,0.22)' : 'transparent',
+                  color: 'inherit',
+                  cursor: 'pointer',
+                  fontSize: '11px',
+                  fontFamily: 'inherit',
+                  fontWeight: 600,
+                }}
+              >
+                Classic macOS
+              </button>
             </div>
           </div>
 
@@ -148,9 +189,19 @@ const Settings = ({ windowName, setWindowState, toggleMaximize, isMaximized, ...
 
           {/* Section 2: Wallpaper Selection */}
           <div className="settings-section">
-            <div className="settings-header">
-              <h3>Wallpaper</h3>
-              <p>Choose a desktop background for your Mac.</p>
+            <div className="settings-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div>
+                <h3>Wallpaper</h3>
+                <p>Choose a desktop background for your Mac.</p>
+              </div>
+              <button
+                type="button"
+                className="glitch-btn cyan"
+                onClick={openPicker}
+                style={{ padding: '6px 12px', fontSize: '10px' }}
+              >
+                STUDIO / CHANGE...
+              </button>
             </div>
 
             <div 
@@ -160,6 +211,7 @@ const Settings = ({ windowName, setWindowState, toggleMaximize, isMaximized, ...
             >
               {wallpapers.map((wp) => {
                 const isSelected = wallpaper.id === wp.id
+                const thumbSrc = wp.thumbnail || wp.src
 
                 return (
                   <div
@@ -174,7 +226,7 @@ const Settings = ({ windowName, setWindowState, toggleMaximize, isMaximized, ...
                   >
                     <div className="wallpaper-thumb-wrapper">
                       <img 
-                        src={wp.src} 
+                        src={thumbSrc} 
                         alt={wp.name} 
                         className="wallpaper-thumb" 
                         loading="lazy" 

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useMemo } from 'react'
+import GlitchText from '../Glitch/GlitchText'
 import './mobileHomeScreen.scss'
 
 // All Applications in the Android-style App Drawer
@@ -76,8 +77,10 @@ const ALL_DRAWER_APPS = [
   },
 ]
 
-const MobileHomeScreen = ({ openApp, windowState }) => {
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false)
+const MobileHomeScreen = ({ openApp, windowState, isDrawerOpen: controlledOpen, setIsDrawerOpen: setControlledOpen }) => {
+  const [internalOpen, setInternalOpen] = useState(false)
+  const isDrawerOpen = controlledOpen !== undefined ? controlledOpen : internalOpen
+  const setIsDrawerOpen = setControlledOpen || setInternalOpen
   const [searchQuery, setSearchQuery] = useState('')
   const touchStartY = useRef(null)
 
@@ -119,33 +122,20 @@ const MobileHomeScreen = ({ openApp, windowState }) => {
 
   return (
     <div 
-      className="mobile-homescreen"
+      className={`mobile-homescreen ${isDrawerOpen ? 'drawer-open' : ''}`}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       role="region"
       aria-label="Mobile Home Screen"
     >
-      {/* Clean Home Screen Surface (Center is clean wallpaper, no apps in middle) */}
+      {/* Classic-only home surface (Glitch mobile uses the unified grid stack) */}
       <div className="home-screen-surface">
         <div className="home-clean-center-area">
-          {/* Subtle Year 2026 Badge directly on wallpaper */}
-          <span className="home-2026-badge">Rijvan's Portfolio • 2026</span>
-        </div>
-
-        {/* Android-style Swipe-Up Indicator directly above bottom 5 apps */}
-        <div className="home-bottom-swipe-zone">
-          <button
-            type="button"
-            className="drawer-swipe-handle-btn"
-            onClick={() => setIsDrawerOpen(true)}
-            aria-label="Swipe up or tap for all apps drawer"
-          >
-            <div className="swipe-chevron-icon">
-              <i className="ri-arrow-up-s-line" />
-            </div>
-            <span className="swipe-handle-text">Swipe up for all apps</span>
-            <span className="swipe-handle-pill" />
-          </button>
+          <span className="mobile-hero-welcome">WELCOME TO</span>
+          <h2 className="mobile-hero-title">
+            <GlitchText text="RIJVAN'S PORTFOLIO">RIJVAN'S PORTFOLIO</GlitchText>
+          </h2>
+          <span className="home-2026-badge">FULL STACK DEVELOPER · 2026</span>
         </div>
       </div>
 

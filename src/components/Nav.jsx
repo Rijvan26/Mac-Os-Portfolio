@@ -1,39 +1,48 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useTheme } from '../context/ThemeContext'
+import { useWallpaper } from '../context/WallpaperContext'
+import { useGlitch } from '../context/GlitchContext'
 import "./Nav.scss"
 
-const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow, onOpenSpotlight }) => {
+const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow, onOpenSpotlight, onLock }) => {
   const [dateTime, setDateTime] = useState('')
+  const [timeString, setTimeString] = useState('')
   const [appleMenuOpen, setAppleMenuOpen] = useState(false)
-  const [controlCenterOpen, setControlCenterOpen] = useState(false)
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false)
+  const [focusedThemeIndex, setFocusedThemeIndex] = useState(0)
   
-  const { theme, setTheme, effectiveTheme } = useTheme()
+  const { setTheme, effectiveTheme } = useTheme()
+  const { openPicker } = useWallpaper()
+  const { glitchSetting, setGlitchIntensity, reducedMotion } = useGlitch()
   const navRef = useRef(null)
+  const themeBtnRef = useRef(null)
+  const themeItemRefs = useRef([])
 
-  // Clock formatter
+  const THEME_OPTIONS = [
+    { id: 'glitch', label: 'Glitch', icon: 'ri-flashlight-line' },
+    { id: 'dark', label: 'Dark', icon: 'ri-moon-line' },
+    { id: 'light', label: 'Light', icon: 'ri-sun-line' },
+  ]
+
+  // 24h Mono Clock Formatter
   useEffect(() => {
     const updateDateTime = () => {
       const now = new Date()
-      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
+      const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
       
       const dayName = days[now.getDay()]
       const monthName = months[now.getMonth()]
-      const date = now.getDate()
-      let hours = now.getHours()
-      const minutes = now.getMinutes()
-      const ampm = hours >= 12 ? 'PM' : 'AM'
+      const date = String(now.getDate()).padStart(2, '0')
+      const hours = String(now.getHours()).padStart(2, '0')
+      const minutes = String(now.getMinutes()).padStart(2, '0')
       
-      hours = hours % 12
-      hours = hours ? hours : 12
-      const minutesStr = minutes < 10 ? '0' + minutes : minutes
-      
-      const formattedDateTime = `${dayName} ${monthName} ${date}, 2026 ${hours}:${minutesStr} ${ampm}`
-      setDateTime(formattedDateTime)
+      setTimeString(`${hours}:${minutes}`)
+      setDateTime(`${dayName} ${monthName} ${date} · ${hours}:${minutes}`)
     }
 
     updateDateTime()
-    const interval = setInterval(updateDateTime, 10000)
+    const interval = setInterval(updateDateTime, 1000)
     
     return () => clearInterval(interval)
   }, [])
@@ -43,7 +52,7 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
     const handleOutsideClick = (e) => {
       if (navRef.current && !navRef.current.contains(e.target)) {
         setAppleMenuOpen(false)
-        setControlCenterOpen(false)
+        setThemeMenuOpen(false)
       }
     }
 
@@ -55,6 +64,55 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
     }
   }, [])
 
+  // Auto-focus active menuitem when theme menu opens
+  useEffect(() => {
+    if (themeMenuOpen) {
+      const activeIdx = THEME_OPTIONS.findIndex(t => t.id === effectiveTheme)
+      const targetIdx = activeIdx >= 0 ? activeIdx : 0
+      const timer = setTimeout(() => {
+        setFocusedThemeIndex(targetIdx)
+        if (themeItemRefs.current[targetIdx]) {
+          themeItemRefs.current[targetIdx].focus()
+        }
+      }, 50)
+      return () => clearTimeout(timer)
+    }
+  }, [themeMenuOpen, effectiveTheme])
+
+  const handleThemeMenuKeyDown = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      setThemeMenuOpen(false)
+      if (themeBtnRef.current) themeBtnRef.current.focus()
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      const nextIdx = (focusedThemeIndex + 1) % THEME_OPTIONS.length
+      setFocusedThemeIndex(nextIdx)
+      if (themeItemRefs.current[nextIdx]) themeItemRefs.current[nextIdx].focus()
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      const prevIdx = (focusedThemeIndex - 1 + THEME_OPTIONS.length) % THEME_OPTIONS.length
+      setFocusedThemeIndex(prevIdx)
+      if (themeItemRefs.current[prevIdx]) themeItemRefs.current[prevIdx].focus()
+    }
+  }
+
+  const handleSelectTheme = (themeId) => {
+    setTheme(themeId)
+    setThemeMenuOpen(false)
+    if (themeBtnRef.current) themeBtnRef.current.focus()
+  }
+
+  const handleLockTrigger = () => {
+    setAppleMenuOpen(false)
+    setThemeMenuOpen(false)
+    if (onLock) {
+      onLock()
+    } else {
+      window.dispatchEvent(new CustomEvent('portfolio-lock-screen'))
+    }
+  }
+
   const openSettings = () => {
     if (openApp) {
       openApp('settings')
@@ -63,7 +121,7 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
       if (bringToFront) bringToFront('settings')
     }
     setAppleMenuOpen(false)
-    setControlCenterOpen(false)
+    setThemeMenuOpen(false)
   }
 
   const handleOpenWindow = (appId) => {
@@ -78,22 +136,22 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
       if (bringToFront) bringToFront(appId)
     }
     setAppleMenuOpen(false)
-    setControlCenterOpen(false)
+    setThemeMenuOpen(false)
   }
 
   return (
-    <nav ref={navRef}>
+    <nav ref={navRef} className="glitch-menubar">
       <div className="left">
         {/* Apple Menu */}
         <div 
           className={`appleicon navitem-clickable ${appleMenuOpen ? 'active' : ''}`}
           onClick={() => {
             setAppleMenuOpen(!appleMenuOpen)
-            setControlCenterOpen(false)
+            setThemeMenuOpen(false)
           }}
           role="button"
           tabIndex={0}
-          aria-label="Apple Menu"
+          aria-label="System Menu"
         >
           <img src="/Nav-icons/apple.svg" alt="Apple" />
 
@@ -103,29 +161,57 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
                 <i className="ri-settings-3-line"></i>
                 <span>System Settings...</span>
               </div>
-              <div className="dropdown-divider" />
-              <div className="dropdown-item" onClick={() => handleOpenWindow('note')}>
-                <i className="ri-mac-line"></i>
-                <span>About This Mac</span>
-              </div>
-              <div className="dropdown-divider" />
               <div 
                 className="dropdown-item" 
                 onClick={() => {
                   setAppleMenuOpen(false)
-                  if (onOpenSpotlight) {
-                    window.dispatchEvent(new CustomEvent('portfolio-lock-screen'))
-                  }
+                  openPicker()
                 }}
               >
+                <i className="ri-image-line"></i>
+                <span>Change Wallpaper...</span>
+              </div>
+              <div className="dropdown-divider" />
+              <div className="dropdown-item" onClick={() => handleOpenWindow('note')}>
+                <i className="ri-mac-line"></i>
+                <span>About Me</span>
+              </div>
+              <div className="dropdown-divider" />
+              {onOpenSpotlight && (
+                <div
+                  className="dropdown-item mobile-only-menu-item"
+                  onClick={() => {
+                    setAppleMenuOpen(false)
+                    onOpenSpotlight()
+                  }}
+                >
+                  <i className="ri-search-line"></i>
+                  <span>Search...</span>
+                </div>
+              )}
+              <div 
+                className="dropdown-item" 
+                onClick={() => {
+                  setAppleMenuOpen(false)
+                  window.dispatchEvent(new CustomEvent('portfolio-start-tour'))
+                }}
+              >
+                <i className="ri-guide-line"></i>
+                <span>Take the tour</span>
+              </div>
+              <div className="dropdown-divider" />
+              <div 
+                className="dropdown-item highlight-red" 
+                onClick={handleLockTrigger}
+              >
                 <i className="ri-lock-line"></i>
-                <span>Lock Screen</span>
+                <span>Lock Screen (⏻)</span>
               </div>
             </div>
           )}
         </div>
 
-        {/* Portfolio Brand / App Name */}
+        {/* Brand / Name */}
         <div 
           className="navitem app-name nav-link-btn"
           onClick={() => handleOpenWindow('note')}
@@ -133,13 +219,13 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
           tabIndex={0}
           title="About Rijvan Khan"
         >
-          <span>rijvaan</span>
+          <span className="brand-text">RIJVAN</span>
         </div>
 
-        {/* Workable Nav Links: Projects, About, Contact */}
+        {/* Menubar links */}
         <button
           type="button"
-          className={`navitem nav-link-btn ${windowState?.github && !windowState?.githubMinimized && focusedWindow === 'github' ? 'active' : ''}`}
+          className={`navitem nav-link-btn nav-projects-btn ${windowState?.github && !windowState?.githubMinimized && focusedWindow === 'github' ? 'active' : ''}`}
           onClick={() => handleOpenWindow('github')}
           title="Open Projects window"
           aria-label="Open Projects window"
@@ -149,17 +235,18 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
 
         <button
           type="button"
-          className={`navitem nav-link-btn ${windowState?.note && !windowState?.noteMinimized && focusedWindow === 'note' ? 'active' : ''}`}
+          className={`navitem nav-link-btn nav-about-btn ${windowState?.note && !windowState?.noteMinimized && focusedWindow === 'note' ? 'active' : ''}`}
           onClick={() => handleOpenWindow('note')}
           title="Open About Me window"
           aria-label="Open About Me window"
         >
-          <span>About Me</span>
+          <span className="nav-label-desktop">About Me</span>
+          <span className="nav-label-mobile">About</span>
         </button>
 
         <button
           type="button"
-          className={`navitem nav-link-btn ${windowState?.contact && !windowState?.contactMinimized && focusedWindow === 'contact' ? 'active' : ''}`}
+          className={`navitem nav-link-btn nav-contact-btn ${windowState?.contact && !windowState?.contactMinimized && focusedWindow === 'contact' ? 'active' : ''}`}
           onClick={() => handleOpenWindow('contact')}
           title="Open Contact window"
           aria-label="Open Contact window"
@@ -181,84 +268,181 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
           <i className="ri-search-line"></i>
         </div>
 
-        {/* Control Center & Quick Theme Switcher */}
-        <div 
-          className={`control-center-trigger navitem-clickable ${controlCenterOpen ? 'active' : ''}`}
-          onClick={() => {
-            setControlCenterOpen(!controlCenterOpen)
-            setAppleMenuOpen(false)
-          }}
-          role="button"
-          tabIndex={0}
-          aria-label="Control Center"
-          title="Appearance & Settings"
+        {/* Quick Tour Replay Trigger */}
+        <button
+          type="button"
+          className="navitem-clickable nav-tour-btn"
+          onClick={() => window.dispatchEvent(new CustomEvent('portfolio-start-tour'))}
+          title="Take the tour (?)"
+          aria-label="Take the tour"
         >
-          <i className={effectiveTheme === 'dark' ? 'ri-moon-line' : 'ri-sun-line'}></i>
+          <span className="tour-badge-q">?</span>
+        </button>
 
-          {controlCenterOpen && (
-            <div 
-              className="nav-dropdown control-center-dropdown"
+        {/* Theme Switcher: Bolt (Glitch) | Moon (Dark) | Sun (Light) */}
+        <div className="theme-switcher-container">
+          <button
+            ref={themeBtnRef}
+            type="button"
+            className={`control-center-trigger navitem-clickable theme-switcher-btn ${themeMenuOpen ? 'active' : ''}`}
+            data-tour="theme"
+            onClick={() => {
+              setThemeMenuOpen(!themeMenuOpen)
+              setAppleMenuOpen(false)
+            }}
+            title="Change theme"
+            aria-label="Change theme"
+            aria-haspopup="menu"
+            aria-expanded={themeMenuOpen}
+          >
+            <i
+              className={
+                effectiveTheme === 'glitch'
+                  ? 'ri-flashlight-line'
+                  : effectiveTheme === 'dark'
+                  ? 'ri-moon-line'
+                  : 'ri-sun-line'
+              }
+            />
+          </button>
+
+          {themeMenuOpen && (
+            <div
+              className="nav-dropdown theme-dropdown"
+              role="menu"
+              aria-label="Change theme"
+              onKeyDown={handleThemeMenuKeyDown}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="control-section-header">
-                <span>Appearance</span>
+                <span>Theme</span>
               </div>
 
-              <div className="theme-toggle-group">
-                <button
-                  type="button"
-                  className={`theme-btn ${theme === 'light' ? 'selected' : ''}`}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    setTheme('light')
-                  }}
-                  title="Light mode"
-                >
-                  <i className="ri-sun-line"></i>
-                  <span>Light</span>
-                </button>
-                <button
-                  type="button"
-                  className={`theme-btn ${theme === 'dark' ? 'selected' : ''}`}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    setTheme('dark')
-                  }}
-                  title="Dark mode"
-                >
-                  <i className="ri-moon-line"></i>
-                  <span>Dark</span>
-                </button>
-                <button
-                  type="button"
-                  className={`theme-btn ${theme === 'auto' ? 'selected' : ''}`}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    setTheme('auto')
-                  }}
-                  title="Auto (System mode)"
-                >
-                  <i className="ri-contrast-2-line"></i>
-                  <span>Auto</span>
-                </button>
+              {THEME_OPTIONS.map((opt, idx) => {
+                const isActive = effectiveTheme === opt.id
+                return (
+                  <div
+                    key={opt.id}
+                    ref={(el) => (themeItemRefs.current[idx] = el)}
+                    role="menuitem"
+                    tabIndex={0}
+                    className={`dropdown-item theme-menu-item ${isActive ? 'active-item' : ''}`}
+                    onClick={() => handleSelectTheme(opt.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        handleSelectTheme(opt.id)
+                      }
+                    }}
+                  >
+                    <i className={opt.icon} />
+                    <span className="theme-opt-label">{opt.label}</span>
+                    {isActive && <i className="ri-check-line check-mark-icon" aria-hidden="true" />}
+                  </div>
+                )
+              })}
+
+              <div className="dropdown-divider" />
+
+              <div className="control-section-header">
+                <span>Glitch intensity</span>
+              </div>
+
+              <div className="nav-glitch-intensity-row">
+                {[
+                  { id: 'off', label: 'Off' },
+                  { id: 'low', label: 'Low' },
+                  { id: 'full', label: 'Full' }
+                ].map((item) => {
+                  const isSel = glitchSetting === item.id
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`nav-glitch-btn ${isSel ? 'active' : ''}`}
+                      onClick={() => setGlitchIntensity(item.id)}
+                      disabled={reducedMotion}
+                      title={reducedMotion ? 'Disabled by prefers-reduced-motion' : `Set glitch intensity to ${item.label}`}
+                    >
+                      {item.label}
+                    </button>
+                  )
+                })}
               </div>
 
               <div className="dropdown-divider" />
 
-              <div className="dropdown-item" onClick={openSettings}>
-                <i className="ri-settings-3-line"></i>
-                <span>Open System Settings...</span>
+              <div
+                className="dropdown-item"
+                role="menuitem"
+                tabIndex={0}
+                onClick={() => {
+                  setThemeMenuOpen(false)
+                  openPicker()
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    setThemeMenuOpen(false)
+                    openPicker()
+                  }
+                }}
+              >
+                <i className="ri-image-line" />
+                <span>Change Wallpaper...</span>
+              </div>
+
+              <div
+                className="dropdown-item"
+                role="menuitem"
+                tabIndex={0}
+                onClick={() => {
+                  setThemeMenuOpen(false)
+                  openSettings()
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    setThemeMenuOpen(false)
+                    openSettings()
+                  }
+                }}
+              >
+                <i className="ri-settings-3-line" />
+                <span>System Settings...</span>
               </div>
             </div>
           )}
         </div>
 
-        <div className="wifi-icon">
+        {/* LOCK BUTTON */}
+        <button
+          type="button"
+          className="nav-lock-btn"
+          data-tour="lock"
+          onClick={handleLockTrigger}
+          title="Lock Screen & Close Windows"
+          aria-label="Lock Screen"
+        >
+          <span className="power-symbol">⏻</span>
+          <span className="lock-text">LOCK</span>
+          <i className="ri-lock-line mobile-lock-icon" aria-hidden="true" />
+        </button>
+
+        <div className="wifi-icon" title="Connected">
           <img src="/Nav-icons/wifi.svg" alt="WiFi" />
         </div>
 
-        <div className="date-time">
-          {dateTime}
+        <div 
+          className="date-time navitem-clickable"
+          role="button"
+          tabIndex={0}
+          onClick={() => handleOpenWindow('calender')}
+          title="Open Calendar & Time"
+          aria-label="Open Calendar & Time"
+        >
+          <span className="desktop-time">{dateTime}</span>
+          <span className="mobile-time">{timeString}</span>
         </div>
       </div>
     </nav>

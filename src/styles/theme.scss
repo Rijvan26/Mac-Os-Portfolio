@@ -1,309 +1,642 @@
 /* ==========================================================================
-   macOS Theme Design Tokens (Light, Dark, and Auto)
+   Central Semantic Design Tokens & Theme System
+   - Strict Light & Dark Palette (WCAG Compliant)
+   - Real-OS Component Styling: Inter UI, Space Mono micro-copy, Space Grotesk headings
    ========================================================================== */
 
-:root,
-[data-theme="dark"] {
-  // Desktop Atmosphere (Kept identical to original Dark Mode)
-  --desktop-bg-overlay: rgba(0, 0, 0, 0.22);
-  --desktop-brightness: brightness(0.96) contrast(1.02);
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
 
-  // Core Typography & Semantic Tokens
-  --text-primary: #f5f5f7;
-  --text-secondary: rgba(235, 235, 245, 0.72);
-  --text-muted: rgba(235, 235, 245, 0.52);
-  --text-tertiary: rgba(235, 235, 245, 0.36);
+  /* Spacing scale (4, 8, 12, 16, 24, 32, 48) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
 
-  // Surfaces
-  --surface: rgba(24, 24, 28, 0.86);
-  --surface-elevated: rgba(36, 36, 42, 0.85);
-  --surface-glass: rgba(22, 22, 26, 0.82);
+  /* Radius tokens */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
 
-  // Boot Screen Tokens
-  --boot-bg: #0c0d12;
-  --boot-text: #f5f5f7;
-  --boot-status: rgba(235, 235, 245, 0.62);
-  --boot-indicator-track: rgba(255, 255, 255, 0.12);
-  --boot-indicator-head: #ffffff;
-  --boot-fallback-bg: rgba(255, 255, 255, 0.1);
-  --boot-fallback-border: rgba(255, 255, 255, 0.2);
+  /* Shadows & Blur tokens */
+  --shadow-1: 0 30px 80px rgba(0, 0, 0, 0.45);
+  --shadow-2: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --blur-1: 12px;
+  --blur-2: 22px;
 
-  // Borders & Shadows
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --shadow: 0 16px 42px rgba(0, 0, 0, 0.45);
-  --shadow-elevated: 0 24px 65px rgba(0, 0, 0, 0.6);
+  /* Easing token */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 
-  // Top Menu Bar (Navbar)
-  --navbar-bg: rgba(0, 0, 0, 0.18);
-  --navbar-text: #f5f5f7;
-  --navbar-text-secondary: rgba(255, 255, 255, 0.72);
-  --navbar-text-muted: rgba(255, 255, 255, 0.45);
-  --navbar-border: rgba(255, 255, 255, 0.08);
-  --navbar-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --navbar-icon-filter: none;
-  --navbar-icon-opacity: 0.92;
-
-  // Menu Bar (Nav) - Transparent Glassmorphic
-  --nav-bg: var(--navbar-bg);
-  --nav-text: var(--navbar-text);
-  --nav-text-dim: var(--navbar-text-secondary);
-  --nav-border: var(--navbar-border);
-  --nav-icon-filter: var(--navbar-icon-filter);
-  --nav-menu-bg: rgba(30, 30, 36, 0.88);
-  --nav-menu-border: rgba(255, 255, 255, 0.14);
-  --nav-menu-hover: rgba(255, 255, 255, 0.12);
-
-  // Window Surface & Glass
-  --window-bg: rgba(22, 22, 26, 0.84);
-  --window-nav-bg: rgba(30, 30, 36, 0.9);
-  --window-border: rgba(255, 255, 255, 0.14);
-  --window-border-subtle: rgba(255, 255, 255, 0.08);
-  --window-text: #f2f2f7;
-  --window-text-secondary: rgba(235, 235, 245, 0.68);
-  --window-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), 0 6px 16px rgba(0, 0, 0, 0.28);
-  --window-shadow-focused: 0 28px 75px rgba(0, 0, 0, 0.65), 0 10px 30px rgba(0, 0, 0, 0.45);
-  --window-border-focused: rgba(255, 255, 255, 0.24);
-
-  // Window Inactive State
-  --window-inactive-opacity: 0.99;
-  --window-inactive-title: rgba(235, 235, 245, 0.52);
-  --window-inactive-dots-opacity: 0.55;
-  --window-inactive-dots-filter: grayscale(65%);
-
-  // Scrollbar Tokens
-  --scrollbar-thumb: rgba(255, 255, 255, 0.22);
-  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.38);
-  --scrollbar-track: transparent;
-
-  // Dock Glass - Frosted Crystal
-  --dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.07) 100%);
-  --dock-border: rgba(255, 255, 255, 0.22);
-  --dock-border-top: rgba(255, 255, 255, 0.45);
-  --dock-border-bottom: rgba(255, 255, 255, 0.1);
-  --dock-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.5), 0 10px 22px -4px rgba(0, 0, 0, 0.32);
-  --dock-inner-highlight: rgba(255, 255, 255, 0.45);
-  --dock-dot-color: rgba(255, 255, 255, 0.92);
-  --dock-dot-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
-
-  // Tooltips
-  --tooltip-bg: rgba(24, 24, 28, 0.84);
-  --tooltip-text: #f5f5f7;
-  --tooltip-border: rgba(255, 255, 255, 0.16);
-
-  // Terminal
-  --terminal-bg: rgba(24, 24, 27, 0.94);
-  --terminal-text: #e4e4e7;
-  --terminal-prompt: #f59e0b;
-  --terminal-border: rgba(255, 255, 255, 0.1);
-
-  // Cards & Applications
-  --card-bg: rgba(36, 36, 42, 0.75);
-  --card-border: rgba(255, 255, 255, 0.12);
-  --card-text: #ffffff;
-  --card-text-muted: rgba(255, 255, 255, 0.68);
-  --tag-bg: rgba(255, 255, 255, 0.08);
-  --tag-border: rgba(255, 255, 255, 0.18);
-  --tag-text: #e4e4e7;
-
-  // Calendar
-  --calendar-bg: rgba(30, 30, 36, 0.82);
-  --calendar-header-border: rgba(255, 255, 255, 0.1);
-  --calendar-text: #ffffff;
-  --calendar-muted: rgba(255, 255, 255, 0.5);
-  --calendar-hover: rgba(255, 255, 255, 0.1);
-  --calendar-btn-bg: rgba(255, 255, 255, 0.12);
-  --calendar-btn-text: #ffffff;
-
-  // Settings
-  --settings-card-bg: rgba(36, 36, 42, 0.65);
-  --settings-card-border: rgba(255, 255, 255, 0.14);
-  --settings-card-hover: rgba(255, 255, 255, 0.08);
-  --settings-card-selected-border: #0a84ff;
-  --settings-card-selected-bg: rgba(10, 132, 255, 0.18);
-  --settings-preview-bg: #1c1c1e;
-  --settings-preview-bar: #2c2c2e;
-  --settings-preview-sidebar: #242426;
-
-  // Accent & Brand
-  --accent: #0a84ff;
-  --accent-rgb: 10, 132, 255;
-  --focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.35);
+  --window-radius: var(--r-md);
+  --dock-radius: var(--r-xl);
+  --accent-contrast: var(--on-accent, #ffffff);
 }
 
+/* --------------------------------------------------------------------------
+   GLITCH THEME (:root, :root[data-theme="glitch"], [data-theme="glitch"]) - DEFAULT
+   Obsidian base (#04050A), neon cyber accents, high-tech glass & borders
+   -------------------------------------------------------------------------- */
+:root,
+:root[data-theme="glitch"],
+[data-theme="glitch"] {
+  --bg: #04050A;
+  --wall-bg: #04050A;
+  --surface: rgba(8, 10, 20, 0.84);
+  --surface-2: #0E1220;
+  --surface-glass: rgba(8, 10, 20, 0.72);
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #EEF0FF;
+  --text-muted: #A9B0C8;
+  --text-faint: #8088A3;
+  --accent: #27E1FF;
+  --accent-rgb: 39, 225, 255;
+  --on-accent: #04121C;
+  --danger: #FF2D55;
+  --danger-rgb: 255, 45, 85;
+  --success: #4ADE80;
+  --success-bg: rgba(74, 222, 128, 0.14);
+  --chip-bg: rgba(255, 255, 255, 0.07);
+  --chip-text: #C9D0E6;
+  --scrim: rgba(4, 5, 10, 0.6);
+  --glitch-red: #FF2D55;
+  --glitch-cyan: #27E1FF;
+  --term-bg: #0B0D14;
+  --term-text: #D7DBE8;
+
+  // Visual consistency tokens
+  --overlay-chip-bg: rgba(8, 10, 20, 0.82);
+  --overlay-chip-text: #FFFFFF;
+  --overlay-chip-border: rgba(255, 255, 255, 0.18);
+  --dock-icon: #EEF0FF;
+  --icon-tile: #0E1220;
+  --accent-bg: rgba(39, 225, 255, 0.14);
+
+  // Semantic mapping & backward compatibility aliases
+  --muted: var(--text-muted);
+  --line: var(--border);
+  --cyan: var(--accent);
+  --cyan-rgb: 39, 225, 255;
+  --red: var(--danger);
+  --red-rgb: 255, 45, 85;
+
+  --text-primary: var(--text);
+  --text-secondary: var(--text-muted);
+  --text-tertiary: var(--text-faint);
+
+  --navbar-bg: var(--surface-glass);
+  --navbar-text: var(--text);
+  --navbar-text-secondary: var(--text-muted);
+  --navbar-text-muted: var(--text-faint);
+  --navbar-border: var(--border);
+
+  --nav-bg: var(--surface-glass);
+  --nav-text: var(--text);
+  --nav-text-dim: var(--text-muted);
+  --nav-border: var(--border);
+  --nav-menu-bg: var(--surface);
+  --nav-menu-border: var(--border);
+  --nav-menu-hover: var(--surface-2);
+
+  --window-bg: var(--surface);
+  --window-nav-bg: var(--surface-2);
+  --window-border: var(--border);
+  --window-border-subtle: var(--border);
+  --window-border-focused: var(--accent);
+  --window-text: var(--text);
+  --window-text-secondary: var(--text-muted);
+  --window-shadow: var(--shadow-1);
+  --window-shadow-focused: var(--shadow-2), 0 0 1px var(--accent);
+
+  --window-inactive-opacity: 0.95;
+  --window-inactive-title: var(--text-muted);
+
+  --dock-bg: rgba(10, 14, 26, 0.28);
+  --dock-border: var(--border);
+  --dock-shadow: var(--shadow-2);
+  --dock-inner-highlight: rgba(255, 255, 255, 0.08);
+  --dock-dot-color: var(--accent);
+  --dock-dot-shadow: 0 0 6px var(--accent);
+
+  --tooltip-bg: #1B1F2B;
+  --tooltip-text: #FFFFFF;
+  --tooltip-border: var(--border);
+
+  --terminal-bg: var(--term-bg);
+  --terminal-text: var(--term-text);
+  --terminal-prompt: var(--accent);
+  --terminal-border: var(--border);
+
+  --card-bg: var(--surface-2);
+  --card-border: var(--border);
+  --card-text: var(--text);
+  --card-text-muted: var(--text-muted);
+
+  --tag-bg: var(--chip-bg);
+  --tag-border: var(--border);
+  --tag-text: var(--chip-text);
+
+  --focus-ring: 0 0 0 2px rgba(39, 225, 255, 0.35);
+
+  --scrollbar-thumb: var(--border-strong);
+  --scrollbar-thumb-hover: var(--accent);
+
+  --desktop-bg-overlay: rgba(4, 5, 10, 0.72);
+  --desktop-brightness: brightness(0.85) contrast(1.1);
+}
+
+/* --------------------------------------------------------------------------
+   DARK THEME (:root[data-theme="dark"])
+   Deep ink black base, crisp high-contrast glowing elements
+   -------------------------------------------------------------------------- */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  --bg: #04050A;
+  --wall-bg: #04050A;
+  --surface: #0E121F;
+  --surface-2: #161C30;
+  --surface-glass: rgba(14, 18, 31, 0.78);
+  --border: #1E2640;
+  --border-strong: #2E3A5F;
+  --text: #F1F4FD;
+  --text-muted: #8F9BB7;
+  --text-faint: #4E5975;
+  --accent: #38BDF8;
+  --accent-rgb: 56, 189, 248;
+  --on-accent: #04050A;
+  --danger: #F43F5E;
+  --danger-rgb: 244, 63, 94;
+  --success: #34D399;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --chip-bg: #1A2338;
+  --chip-text: #93C5FD;
+  --scrim: rgba(4, 5, 10, 0.55);
+  --glitch-red: #FF2D55;
+  --glitch-cyan: #27E1FF;
+  --term-bg: #0B0D14;
+  --term-text: #D7DBE8;
+
+  // Visual consistency tokens
+  --overlay-chip-bg: rgba(8, 10, 20, 0.82);
+  --overlay-chip-text: #FFFFFF;
+  --overlay-chip-border: rgba(255, 255, 255, 0.18);
+  --dock-icon: #F2F4FA;
+  --icon-tile: #161C2E;
+  --accent-bg: rgba(56, 189, 248, 0.14);
+
+  // Semantic mapping & backward compatibility aliases
+  --muted: var(--text-muted);
+  --line: var(--border);
+  --cyan: var(--glitch-cyan);
+  --cyan-rgb: 39, 225, 255;
+  --red: var(--glitch-red);
+  --red-rgb: 255, 45, 85;
+
+  --text-primary: var(--text);
+  --text-secondary: var(--text-muted);
+  --text-tertiary: var(--text-faint);
+
+  --navbar-bg: rgba(18, 21, 32, 0.78);
+  --navbar-text: var(--text);
+  --navbar-text-secondary: var(--text-muted);
+  --navbar-text-muted: var(--text-faint);
+  --navbar-border: var(--border);
+
+  --nav-bg: var(--navbar-bg);
+  --nav-text: var(--text);
+  --nav-text-dim: var(--text-muted);
+  --nav-border: var(--border);
+  --nav-menu-bg: var(--surface);
+  --nav-menu-border: var(--border);
+  --nav-menu-hover: var(--surface-2);
+
+  --window-bg: var(--surface);
+  --window-nav-bg: var(--surface-2);
+  --window-border: var(--border);
+  --window-border-subtle: var(--border);
+  --window-border-focused: var(--accent);
+  --window-text: var(--text);
+  --window-text-secondary: var(--text-muted);
+  --window-shadow: var(--shadow-1);
+  --window-shadow-focused: var(--shadow-2), 0 0 1px var(--accent);
+
+  --window-inactive-opacity: 0.95;
+  --window-inactive-title: var(--text-muted);
+
+  --dock-bg: rgba(12, 16, 30, 0.30);
+  --dock-border: var(--border);
+  --dock-shadow: var(--shadow-2);
+  --dock-inner-highlight: rgba(255, 255, 255, 0.08);
+  --dock-dot-color: var(--accent);
+  --dock-dot-shadow: 0 0 6px var(--accent);
+
+  --tooltip-bg: #1B1F2B;
+  --tooltip-text: #FFFFFF;
+  --tooltip-border: var(--border);
+
+  --terminal-bg: var(--term-bg);
+  --terminal-text: var(--term-text);
+  --terminal-prompt: var(--accent);
+  --terminal-border: var(--border);
+
+  --card-bg: var(--surface-2);
+  --card-border: var(--border);
+  --card-text: var(--text);
+  --card-text-muted: var(--text-muted);
+
+  --tag-bg: var(--chip-bg);
+  --tag-border: var(--border);
+  --tag-text: var(--chip-text);
+
+  --focus-ring: 0 0 0 2px rgba(56, 189, 248, 0.35);
+
+  --scrollbar-thumb: var(--border-strong);
+  --scrollbar-thumb-hover: var(--accent);
+
+  --desktop-bg-overlay: rgba(4, 5, 10, 0.72);
+  --desktop-brightness: brightness(0.85) contrast(1.1);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT THEME (:root[data-theme="light"])
+   Soft cool mist base (#EEF1F7), crisp dark typography, pristine cards
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"],
 [data-theme="light"] {
-  // Desktop Atmosphere: Pure, crisp wallpaper without milky veil
+  --bg: #EEF1F7;
+  --wall-bg: #EEF1F7;
+  --surface: #FFFFFF;
+  --surface-2: #F5F7FB;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --border: #DCE2EE;
+  --border-strong: #B6C2D6;
+  --text: #0E131F;
+  --text-muted: #4B556D;
+  --text-faint: #7A869E;
+  --accent: #0284C7;
+  --accent-rgb: 2, 132, 199;
+  --on-accent: #FFFFFF;
+  --danger: #E11D48;
+  --success: #059669;
+  --success-bg: rgba(5, 150, 105, 0.12);
+  --chip-bg: #E0E7F5;
+  --chip-text: #1E40AF;
+  --scrim: rgba(238, 241, 247, 0.65);
+  --glitch-red: #E11D48;
+  --glitch-cyan: #0284C7;
+  --term-bg: #141722;
+  --term-text: #E5E7EB;
+
+  // Visual consistency tokens
+  --overlay-chip-bg: rgba(8, 10, 20, 0.82);
+  --overlay-chip-text: #FFFFFF;
+  --overlay-chip-border: rgba(255, 255, 255, 0.18);
+  --dock-icon: #1B2233;
+  --icon-tile: #FFFFFF;
+  --accent-bg: rgba(2, 132, 199, 0.12);
+
+  // Semantic mapping & backward compatibility aliases
+  --muted: var(--text-muted);
+  --line: var(--border);
+  --cyan: var(--accent);
+  --cyan-rgb: 2, 132, 199;
+  --red: var(--danger);
+  --red-rgb: 225, 29, 72;
+
+  --text-primary: var(--text);
+  --text-secondary: var(--text-muted);
+  --text-tertiary: var(--text-faint);
+
+  --navbar-bg: var(--surface-glass);
+  --navbar-text: var(--text);
+  --navbar-text-secondary: var(--text-muted);
+  --navbar-text-muted: var(--text-faint);
+  --navbar-border: var(--border);
+
+  --nav-bg: var(--surface-glass);
+  --nav-text: var(--text);
+  --nav-text-dim: var(--text-muted);
+  --nav-border: var(--border);
+  --nav-menu-bg: var(--surface);
+  --nav-menu-border: var(--border);
+  --nav-menu-hover: var(--surface-2);
+
+  --shadow-1: 0 20px 50px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-2: 0 18px 42px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  --window-bg: var(--surface);
+  --window-nav-bg: var(--surface-2);
+  --window-border: var(--border);
+  --window-border-subtle: var(--border);
+  --window-border-focused: var(--accent);
+  --window-text: var(--text);
+  --window-text-secondary: var(--text-muted);
+  --window-shadow: var(--shadow-1);
+  --window-shadow-focused: var(--shadow-2), 0 0 1px var(--accent);
+
+  --window-inactive-opacity: 0.98;
+  --window-inactive-title: var(--text-faint);
+
+  --dock-bg: rgba(255, 255, 255, 0.42);
+  --dock-border: var(--border);
+  --dock-shadow: var(--shadow-2);
+  --dock-inner-highlight: rgba(255, 255, 255, 0.7);
+  --dock-dot-color: var(--accent);
+  --dock-dot-shadow: 0 0 4px var(--accent);
+
+  --tooltip-bg: #1B1F2B;
+  --tooltip-text: #FFFFFF;
+  --tooltip-border: var(--border);
+
+  --terminal-bg: var(--term-bg);
+  --terminal-text: var(--term-text);
+  --terminal-prompt: #38BDF8;
+  --terminal-border: var(--border);
+
+  --card-bg: var(--surface);
+  --card-border: var(--border);
+  --card-text: var(--text);
+  --card-text-muted: var(--text-muted);
+
+  --tag-bg: var(--chip-bg);
+  --tag-border: var(--border);
+  --tag-text: var(--chip-text);
+
+  --focus-ring: 0 0 0 2px rgba(2, 132, 199, 0.35);
+
+  --scrollbar-thumb: var(--border-strong);
+  --scrollbar-thumb-hover: var(--accent);
+
   --desktop-bg-overlay: transparent;
   --desktop-brightness: brightness(1.0) contrast(1.02);
-
-  // Core Typography & Semantic Tokens (Softer graphite tones instead of harsh black)
-  --text-primary: #1d1d1f;
-  --text-secondary: rgba(60, 60, 67, 0.75);
-  --text-muted: rgba(60, 60, 67, 0.5);
-  --text-tertiary: rgba(60, 60, 67, 0.35);
-
-  // Surfaces
-  --surface: rgba(255, 255, 255, 0.86);
-  --surface-elevated: rgba(255, 255, 255, 0.95);
-  --surface-glass: rgba(246, 246, 248, 0.85);
-
-  // Boot Screen Tokens
-  --boot-bg: #f4f4f6;
-  --boot-text: #1d1d1f;
-  --boot-status: rgba(60, 60, 67, 0.68);
-  --boot-indicator-track: rgba(0, 0, 0, 0.1);
-  --boot-indicator-head: #1d1d1f;
-  --boot-fallback-bg: rgba(0, 0, 0, 0.06);
-  --boot-fallback-border: rgba(0, 0, 0, 0.14);
-
-  // Borders & Shadows
-  --border-subtle: rgba(0, 0, 0, 0.06);
-  --border-strong: rgba(0, 0, 0, 0.13);
-  --shadow: 0 14px 38px rgba(0, 0, 0, 0.14), 0 3px 10px rgba(0, 0, 0, 0.06);
-  --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.22), 0 6px 18px rgba(0, 0, 0, 0.1);
-
-  // Top Menu Bar (Navbar) - Soft dark-gray tones, refined weights, NO harsh black text shadow
-  --navbar-bg: rgba(255, 255, 255, 0.42);
-  --navbar-text: rgba(28, 28, 30, 0.88);
-  --navbar-text-secondary: rgba(60, 60, 67, 0.72);
-  --navbar-text-muted: rgba(60, 60, 67, 0.45);
-  --navbar-border: rgba(0, 0, 0, 0.07);
-  --navbar-text-shadow: none; // Completely removes the muddy black shadow
-  --navbar-icon-filter: invert(0.85) brightness(0.8);
-  --navbar-icon-opacity: 0.86;
-
-  // Menu Bar (Nav) - Transparent Glassmorphic
-  --nav-bg: var(--navbar-bg);
-  --nav-text: var(--navbar-text);
-  --nav-text-dim: var(--navbar-text-secondary);
-  --nav-border: var(--navbar-border);
-  --nav-icon-filter: var(--navbar-icon-filter);
-  --nav-menu-bg: rgba(255, 255, 255, 0.92);
-  --nav-menu-border: rgba(0, 0, 0, 0.1);
-  --nav-menu-hover: rgba(0, 0, 0, 0.05);
-
-  // Window Surface & Glass
-  --window-bg: rgba(250, 250, 252, 0.88);
-  --window-nav-bg: rgba(240, 240, 243, 0.94);
-  --window-border: rgba(0, 0, 0, 0.11);
-  --window-border-subtle: rgba(0, 0, 0, 0.06);
-  --window-text: #1d1d1f;
-  --window-text-secondary: rgba(60, 60, 67, 0.72);
-  --window-shadow: 0 12px 34px rgba(0, 0, 0, 0.12), 0 3px 10px rgba(0, 0, 0, 0.06);
-  --window-shadow-focused: 0 24px 60px rgba(0, 0, 0, 0.22), 0 6px 20px rgba(0, 0, 0, 0.12);
-  --window-border-focused: rgba(0, 0, 0, 0.18);
-
-  // Window Inactive State
-  --window-inactive-opacity: 0.99;
-  --window-inactive-title: rgba(60, 60, 67, 0.5);
-  --window-inactive-dots-opacity: 0.52;
-  --window-inactive-dots-filter: grayscale(60%);
-
-  // Scrollbar Tokens
-  --scrollbar-thumb: rgba(0, 0, 0, 0.22);
-  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.38);
-  --scrollbar-track: transparent;
-
-  // Dock Glass - Frosted Crystal Light
-  --dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.32) 100%);
-  --dock-border: rgba(255, 255, 255, 0.65);
-  --dock-border-top: rgba(255, 255, 255, 0.85);
-  --dock-border-bottom: rgba(255, 255, 255, 0.35);
-  --dock-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.18), 0 8px 20px -4px rgba(0, 0, 0, 0.1);
-  --dock-inner-highlight: rgba(255, 255, 255, 0.8);
-  --dock-dot-color: rgba(30, 30, 35, 0.85);
-  --dock-dot-shadow: 0 0 3px rgba(0, 0, 0, 0.25);
-
-  // Tooltips
-  --tooltip-bg: rgba(30, 30, 35, 0.88);
-  --tooltip-text: #f5f5f7;
-  --tooltip-border: rgba(255, 255, 255, 0.2);
-
-  // Terminal
-  --terminal-bg: rgba(246, 246, 249, 0.95);
-  --terminal-text: #1f2937;
-  --terminal-prompt: #d97706;
-  --terminal-border: rgba(0, 0, 0, 0.08);
-
-  // Cards & Applications
-  --card-bg: rgba(255, 255, 255, 0.82);
-  --card-border: rgba(0, 0, 0, 0.08);
-  --card-text: #1d1d1f;
-  --card-text-muted: rgba(60, 60, 67, 0.75);
-  --tag-bg: rgba(0, 0, 0, 0.05);
-  --tag-border: rgba(0, 0, 0, 0.1);
-  --tag-text: #374151;
-
-  // Calendar
-  --calendar-bg: rgba(255, 255, 255, 0.88);
-  --calendar-header-border: rgba(0, 0, 0, 0.08);
-  --calendar-text: #1d1d1f;
-  --calendar-muted: rgba(0, 0, 0, 0.45);
-  --calendar-hover: rgba(0, 0, 0, 0.05);
-  --calendar-btn-bg: rgba(0, 0, 0, 0.05);
-  --calendar-btn-text: #1d1d1f;
-
-  // Settings
-  --settings-card-bg: rgba(255, 255, 255, 0.75);
-  --settings-card-border: rgba(0, 0, 0, 0.1);
-  --settings-card-hover: rgba(0, 0, 0, 0.04);
-  --settings-card-selected-border: #007aff;
-  --settings-card-selected-bg: rgba(0, 122, 255, 0.12);
-  --settings-preview-bg: #ffffff;
-  --settings-preview-bar: #e5e5ea;
-  --settings-preview-sidebar: #f2f2f7;
-
-  // Accent & Brand
-  --accent: #007aff;
-  --accent-rgb: 0, 122, 255;
-  --focus-ring: 0 0 0 3px rgba(0, 122, 255, 0.35);
 }
 
-/* ==========================================================================
-   Smooth, Subtle Theme Transitions
-   ========================================================================== */
-
-nav,
-.window,
-.window .nav,
-.dock,
-.dock-tooltip,
-.settings-content,
-.settings-card,
-.card,
-.window-container,
-.cli-window,
-.notewindow {
-  transition: 
-    background-color 0.22s ease,
-    background 0.22s ease,
-    border-color 0.22s ease,
-    color 0.22s ease,
-    box-shadow 0.22s ease,
-    backdrop-filter 0.22s ease;
+/* --------------------------------------------------------------------------
+   Smooth Theme Switching Transition (200ms)
+   Enabled only after initial load to prevent initial flash
+   -------------------------------------------------------------------------- */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease !important;
 }
 
-/* Accessibility: Respect prefers-reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-  nav,
-  .window,
-  .window .nav,
-  .dock,
-  .dock-tooltip,
-  .settings-content,
-  .settings-card,
-  .card,
-  .window-container,
-  .cli-window,
-  .notewindow {
-    transition: none !important;
+/* --------------------------------------------------------------------------
+   Global Typography & Element Defaults
+   -------------------------------------------------------------------------- */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+// Crisp UI Headings
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display, var(--font-sans));
+  color: var(--text);
+  font-weight: 700;
+}
+
+// Micro labels and tags default to Space Mono
+.tiny-label,
+.mono-tag,
+.clock-display {
+  font-family: var(--font-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Classic macOS Theme Mode ([data-theme-style="classic"])
+   -------------------------------------------------------------------------- */
+[data-theme-style="classic"] {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif !important;
+  --font-mono: 'SF Mono', Menlo, Monaco, Consolas, monospace !important;
+  --window-radius: var(--r-md) !important;
+  --dock-radius: var(--r-xl) !important;
+
+  .screen-corner-brackets,
+  .cursor-glow-container,
+  .desktop-hero {
+    display: none !important;
+  }
+
+  .window {
+    border-radius: var(--r-md) !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-1) !important;
+
+    .nav.window-titlebar {
+      background: var(--surface-2) !important;
+      border-bottom: 1px solid var(--border) !important;
+
+      .dots .dot {
+        border-radius: 50% !important;
+      }
+      .macusername h3 {
+        font-family: var(--font-sans) !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        letter-spacing: normal !important;
+        text-transform: none !important;
+        color: var(--text) !important;
+      }
+      .window-close-action-btn {
+        display: none !important;
+      }
+    }
+  }
+
+  .dock {
+    border-radius: var(--r-xl) !important;
+    background: var(--surface-glass) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-2) !important;
+
+    .icon {
+      border-radius: var(--r-md) !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+
+      img {
+        width: 88% !important;
+        height: 88% !important;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35)) !important;
+      }
+    }
+  }
+
+  .glitch-text {
+    text-shadow: none !important;
+    &::before,
+    &::after {
+      display: none !important;
+      animation: none !important;
+    }
   }
 }
 
-/* ==========================================================================
-   macOS Overlay Scrollbar System (Light & Dark mode aware)
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+   Screen Corner Brackets
+   -------------------------------------------------------------------------- */
+.screen-corner-brackets {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
 
+  .corner-bracket {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--border-strong);
+    border-style: solid;
+    opacity: 0.6;
+
+    &.top-left {
+      top: max(8px, env(safe-area-inset-top));
+      left: max(8px, env(safe-area-inset-left));
+      border-width: 1px 0 0 1px;
+    }
+    &.top-right {
+      top: max(8px, env(safe-area-inset-top));
+      right: max(8px, env(safe-area-inset-right));
+      border-width: 1px 1px 0 0;
+    }
+    &.bottom-left {
+      bottom: max(8px, env(safe-area-inset-bottom));
+      left: max(8px, env(safe-area-inset-left));
+      border-width: 0 0 1px 1px;
+    }
+    &.bottom-right {
+      bottom: max(8px, env(safe-area-inset-bottom));
+      right: max(8px, env(safe-area-inset-right));
+      border-width: 0 1px 1px 0;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Glitch Animations & Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes crtOff {
+  0% {
+    transform: scale(1, 1);
+    filter: brightness(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1, 0.005);
+    filter: brightness(2.5);
+    opacity: 0.9;
+  }
+  80% {
+    transform: scale(0.005, 0.005);
+    filter: brightness(4);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(0, 0);
+    filter: brightness(5);
+    opacity: 0;
+  }
+}
+
+@keyframes unlockBurst {
+  0% {
+    transform: translate(0, 0) skew(0deg);
+    filter: hue-rotate(0deg) contrast(1);
+    clip-path: inset(0 0 0 0);
+  }
+  20% {
+    transform: translate(-3px, 2px) skew(-2deg);
+    filter: hue-rotate(90deg) contrast(1.5);
+    clip-path: inset(10% 0 30% 0);
+  }
+  40% {
+    transform: translate(4px, -2px) skew(3deg);
+    filter: hue-rotate(-90deg) contrast(2);
+    clip-path: inset(40% 0 15% 0);
+  }
+  60% {
+    transform: translate(-2px, -3px) skew(-1deg);
+    filter: hue-rotate(180deg) contrast(1.8);
+    clip-path: inset(25% 0 45% 0);
+  }
+  80% {
+    transform: translate(2px, 2px) skew(2deg);
+    filter: hue-rotate(0deg) contrast(1.2);
+    clip-path: inset(5% 0 5% 0);
+  }
+  100% {
+    transform: translate(0, 0) skew(0deg);
+    filter: hue-rotate(0deg) contrast(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes homeGlitchIn {
+  0% {
+    opacity: 0;
+    transform: translate(-6px, 0) skew(-1.5deg);
+    filter: hue-rotate(90deg);
+  }
+  25% {
+    opacity: 0.6;
+    transform: translate(4px, 0) skew(1deg);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translate(-2px, 0) skew(-0.5deg);
+    filter: hue-rotate(-45deg);
+  }
+  75% {
+    opacity: 0.85;
+    transform: translate(1px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) skew(0deg);
+    filter: none;
+  }
+}
+
+.home-glitch-in {
+  animation: homeGlitchIn 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbars
+   -------------------------------------------------------------------------- */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
@@ -312,23 +645,14 @@ nav,
     width: 6px;
     height: 6px;
   }
-
   &::-webkit-scrollbar-track {
     background: transparent;
   }
-
   &::-webkit-scrollbar-thumb {
     background: var(--scrollbar-thumb);
     border-radius: 999px;
-    transition: background-color 0.15s ease;
-
     &:hover {
       background: var(--scrollbar-thumb-hover);
     }
   }
-
-  &::-webkit-scrollbar-corner {
-    background: transparent;
-  }
 }
-

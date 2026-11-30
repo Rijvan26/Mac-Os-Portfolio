@@ -445,7 +445,7 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
       usage: 'ls [path]',
       fn: (path) => {
         if (path) {
-          return `Contents of ${path}:\n  README.md   profile.config.ts   Rijvaan_Khan_Resume.pdf`
+          return `Contents of ${path}:\n  README.md   profile.config.ts   Rijvan_Khan_Resume.pdf`
         }
         return (
           <div className="terminal-ls">
@@ -453,7 +453,7 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
             <span className="ls-dir">Settings/</span>
             <span className="ls-file">About.ts</span>
             <span className="ls-file">Experience.md</span>
-            <span className="ls-file">Rijvaan_Khan_Resume.pdf</span>
+            <span className="ls-file">Rijvan_Khan_Resume.pdf</span>
             <span className="ls-file">Skills.json</span>
           </div>
         )

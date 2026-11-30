@@ -1,0 +1,135 @@
+@use '../../styles/theme.scss';
+
+.mobile-notice-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10020; // Sits over the lock screen (which is 9990)
+  background: var(--scrim);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  user-select: none;
+  animation: modalFadeIn 0.22s ease-out;
+
+  .mobile-notice-card {
+    width: 100%;
+    max-width: 360px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 24px 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 1px var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    outline: none;
+
+    .mobile-notice-icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+
+      i {
+        font-size: 26px;
+      }
+    }
+
+    .mobile-notice-title {
+      margin: 0;
+      font-family: var(--font-display, var(--font-sans));
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .mobile-notice-desc {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .mobile-notice-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      margin-top: 6px;
+
+      .mobile-notice-btn {
+        width: 100%;
+        padding: 11px 16px;
+        border-radius: 4px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.18s ease;
+
+        &.primary-btn {
+          background: var(--accent);
+          color: var(--on-accent);
+          border: 1px solid var(--accent);
+
+          &:hover,
+          &:focus-visible {
+            filter: brightness(1.1);
+            box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.45);
+          }
+        }
+
+        &.secondary-btn {
+          background: var(--surface-2);
+          color: var(--text);
+          border: 1px solid var(--border);
+
+          &:hover,
+          &:focus-visible {
+            border-color: var(--border-strong);
+            background: rgba(var(--accent-rgb), 0.08);
+            color: var(--accent);
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-notice-backdrop {
+    animation: none !important;
+  }
+}

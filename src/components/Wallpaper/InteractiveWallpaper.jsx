@@ -14,15 +14,20 @@ import './interactiveWallpaper.scss'
  * - Complete resource cleanup on unmount (zero memory leaks or zombie loops)
  * - Respects prefers-reduced-motion
  */
-const InteractiveWallpaper = () => {
+const InteractiveWallpaper = ({ paused = false }) => {
   const containerRef = useRef(null)
   const { effectiveTheme } = useTheme()
   const themeRef = useRef(effectiveTheme)
+  const pausedRef = useRef(paused)
 
-  // Keep themeRef synced for animation loop
+  // Keep refs synced for animation loop
   useEffect(() => {
     themeRef.current = effectiveTheme
   }, [effectiveTheme])
+
+  useEffect(() => {
+    pausedRef.current = paused
+  }, [paused])
 
   useEffect(() => {
     const container = containerRef.current
@@ -31,22 +36,114 @@ const InteractiveWallpaper = () => {
     let animationFrameId = null
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    // 1. Scene, Camera, Renderer
     const width = container.clientWidth || window.innerWidth
     const height = container.clientHeight || window.innerHeight
 
+    // Check WebGL availability & try creating THREE.WebGLRenderer safely
+    let renderer = null
+    try {
+      const probe = document.createElement('canvas')
+      const gl = probe.getContext('webgl2') || probe.getContext('webgl') || probe.getContext('experimental-webgl')
+      if (gl) {
+        renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: false,
+          powerPreference: 'high-performance',
+        })
+      }
+    } catch {
+      renderer = null
+    }
+
+    // Graceful 2D Canvas fallback when WebGL is disabled/unavailable (no crash or console errors)
+    if (!renderer) {
+      const fallbackCanvas = document.createElement('canvas')
+      fallbackCanvas.className = 'interactive-webgl-canvas'
+      fallbackCanvas.style.pointerEvents = 'none'
+      fallbackCanvas.style.width = '100%'
+      fallbackCanvas.style.height = '100%'
+      let dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      let fw = (fallbackCanvas.width = Math.round(width * dpr))
+      let fh = (fallbackCanvas.height = Math.round(height * dpr))
+      container.appendChild(fallbackCanvas)
+      const fctx = fallbackCanvas.getContext('2d')
+
+      const dots = Array.from({ length: 120 }, () => ({
+        x: Math.random() * fw,
+        y: Math.random() * fh,
+        r: (1.2 + Math.random() * 2.2) * dpr,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.4 + Math.random() * 0.7,
+        alpha: 0.25 + Math.random() * 0.55,
+      }))
+
+      const handleFallbackResize = () => {
+        if (!container) return
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+        fw = fallbackCanvas.width = Math.round((container.clientWidth || window.innerWidth) * dpr)
+        fh = fallbackCanvas.height = Math.round((container.clientHeight || window.innerHeight) * dpr)
+      }
+      window.addEventListener('resize', handleFallbackResize)
+
+      const drawFallback = (now = 0) => {
+        if (!fctx) return
+        const darkNow = themeRef.current !== 'light'
+        fctx.fillStyle = darkNow ? '#06070f' : '#f1f3f9'
+        fctx.fillRect(0, 0, fw, fh)
+
+        // Soft ambient glow orbs
+        const g1 = fctx.createRadialGradient(fw * 0.28, fh * 0.35, 0, fw * 0.28, fh * 0.35, fw * 0.42)
+        g1.addColorStop(0, darkNow ? 'rgba(14, 165, 233, 0.14)' : 'rgba(147, 197, 253, 0.28)')
+        g1.addColorStop(1, 'transparent')
+        fctx.fillStyle = g1
+        fctx.fillRect(0, 0, fw, fh)
+
+        const g2 = fctx.createRadialGradient(fw * 0.74, fh * 0.68, 0, fw * 0.74, fh * 0.68, fw * 0.45)
+        g2.addColorStop(0, darkNow ? 'rgba(124, 58, 237, 0.14)' : 'rgba(196, 181, 253, 0.28)')
+        g2.addColorStop(1, 'transparent')
+        fctx.fillStyle = g2
+        fctx.fillRect(0, 0, fw, fh)
+
+        const t = prefersReducedMotion ? 0 : now * 0.0006
+        fctx.fillStyle = darkNow ? '#38bdf8' : '#4f46e5'
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i]
+          const yOff = prefersReducedMotion ? 0 : Math.sin(t * d.speed + d.phase) * 16 * dpr
+          const xOff = prefersReducedMotion ? 0 : Math.cos(t * 0.5 * d.speed + d.phase) * 8 * dpr
+          fctx.globalAlpha = d.alpha
+          fctx.beginPath()
+          fctx.arc(d.x + xOff, d.y + yOff, d.r, 0, Math.PI * 2)
+          fctx.fill()
+        }
+        fctx.globalAlpha = 1
+      }
+
+      drawFallback(0)
+      if (!prefersReducedMotion) {
+        const loopFallback = (now) => {
+          if (!pausedRef.current && !document.hidden) {
+            drawFallback(now)
+          }
+          animationFrameId = requestAnimationFrame(loopFallback)
+        }
+        animationFrameId = requestAnimationFrame(loopFallback)
+      }
+
+      return () => {
+        if (animationFrameId) cancelAnimationFrame(animationFrameId)
+        window.removeEventListener('resize', handleFallbackResize)
+        if (fallbackCanvas.parentNode) fallbackCanvas.parentNode.removeChild(fallbackCanvas)
+      }
+    }
+
+    // 1. Scene, Camera, Renderer
     const scene = new THREE.Scene()
-    const isDark = themeRef.current === 'dark'
+    const isDark = themeRef.current === 'dark' || themeRef.current === 'glitch'
     scene.background = new THREE.Color(isDark ? 0x06070f : 0xf1f3f9)
 
     const camera = new THREE.PerspectiveCamera(55, width / height, 1, 2500)
     camera.position.set(0, 0, 480)
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: false,
-      powerPreference: 'high-performance',
-    })
     renderer.setSize(width, height)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
     renderer.domElement.className = 'interactive-webgl-canvas'
@@ -156,7 +253,6 @@ const InteractiveWallpaper = () => {
       const i3 = i * 3
 
       // Spread in a gentle undulating ribbon/field across the viewport
-      const u = (i / particleCount) * 2 - 1
       const x = (Math.random() - 0.5) * 1100
       const y = (Math.random() - 0.5) * 700 + Math.sin(x * 0.005) * 50
       const z = (Math.random() - 0.5) * 500
@@ -255,6 +351,8 @@ const InteractiveWallpaper = () => {
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate)
+
+      if (pausedRef.current || document.hidden) return
 
       // Check if theme changed dynamically
       if (themeRef.current !== lastTheme) {

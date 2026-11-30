@@ -58,7 +58,7 @@ const Note = ({
       }))
       bringToFront?.('resume')
     } else {
-      window.open('./Rijvaan_Khan_Resume.pdf', '_blank')
+      window.open('./Rijvan_Khan_Resume.pdf', '_blank')
     }
   }
 

@@ -2,36 +2,61 @@
   display: none;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
   .mobile-homescreen {
     display: flex;
     flex-direction: column;
-    position: absolute;
-    top: 30px; // Under top nav bar
+    position: fixed;
+    top: 44px;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 2;
+    z-index: 30;
     overflow: hidden;
     user-select: none;
+    pointer-events: none;
 
-    // Clean Home Screen Surface (Center is clean wallpaper, no apps in middle)
+    &.drawer-open {
+      pointer-events: auto;
+    }
+
+    // Classic-only center title (Glitch uses the portrait stage + hero card grid stack)
     .home-screen-surface {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       height: 100%;
       width: 100%;
       padding: 1.5rem 1.25rem 0.5rem 1.25rem;
       position: relative;
       z-index: 1;
+      pointer-events: none;
 
       .home-clean-center-area {
         margin-top: 1.5rem;
         display: flex;
         flex-direction: column;
         align-items: center;
+
+        .mobile-hero-welcome {
+          font-family: var(--font-mono, monospace);
+          font-size: 10px;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: var(--muted, rgba(238, 240, 255, 0.6));
+          margin-bottom: 6px;
+        }
+
+        .mobile-hero-title {
+          font-family: var(--font-sans, sans-serif);
+          font-size: clamp(22px, 6.5vw, 32px);
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          margin: 0 0 10px 0;
+          text-align: center;
+          color: var(--text, #eef0ff);
+        }
 
         .home-2026-badge {
           font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
@@ -112,12 +137,14 @@
       -webkit-backdrop-filter: blur(10px);
       opacity: 0;
       visibility: hidden;
+      pointer-events: none;
       transition: opacity 0.3s ease, visibility 0.3s ease;
       z-index: 10;
 
       &.open {
         opacity: 1;
         visibility: visible;
+        pointer-events: auto;
       }
     }
 
@@ -129,7 +156,7 @@
       bottom: 0;
       max-height: 88%;
       height: 78%;
-      background: rgba(18, 20, 28, 0.84);
+      background: rgba(18, 20, 28, 0.92);
       backdrop-filter: blur(36px) saturate(200%);
       -webkit-backdrop-filter: blur(36px) saturate(200%);
       border-top: 1px solid rgba(255, 255, 255, 0.28);
@@ -137,8 +164,9 @@
       box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
-      padding: 0.75rem 1.2rem calc(5.2rem + env(safe-area-inset-bottom, 0px)) 1.2rem;
+      padding: 0.75rem 1.2rem calc(5.6rem + env(safe-area-inset-bottom, 0px)) 1.2rem;
       transform: translateY(102%);
+      pointer-events: auto;
       transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 20;
 
@@ -389,9 +417,17 @@
   50% { transform: translateY(-4px); }
 }
 
+[data-theme="glitch"] {
+  @media (max-width: 700px), (hover: none) and (pointer: coarse) {
+    .mobile-homescreen .home-screen-surface {
+      display: none;
+    }
+  }
+}
+
 // Light theme adjustment
 [data-theme="light"] {
-  @media (max-width: 640px) {
+  @media (max-width: 700px), (hover: none) and (pointer: coarse) {
     .mobile-homescreen {
       .home-clean-center-area .home-2026-badge {
         color: #141419;

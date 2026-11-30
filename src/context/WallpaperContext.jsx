@@ -1,37 +1,131 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
-import { WALLPAPERS, DEFAULT_WALLPAPER_ID } from '../config/wallpapers'
+import { wallpapers, DEFAULT_WALLPAPER_ID, DEFAULT_INTENSITY } from '../wallpapers/index'
+import { useTheme } from './ThemeContext'
 
 const WallpaperContext = createContext()
 
-const STORAGE_KEY = 'portfolio-wallpaper'
+const STORAGE_KEY = 'portfolio.wallpaper'
 
 export const WallpaperProvider = ({ children }) => {
-  const [wallpaperId, setWallpaperId] = useState(() => {
+  const { themeStyle, setThemeStyle, effectiveTheme } = useTheme()
+
+  // Read persisted preferences from localStorage ('portfolio.wallpaper')
+  const [wallpaperState, setWallpaperState] = useState(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (saved && WALLPAPERS.some(w => w.id === saved)) {
-        return saved
+      const savedRaw = localStorage.getItem(STORAGE_KEY)
+      if (savedRaw) {
+        // Try parsing JSON format { id, intensity, customImage }
+        try {
+          const parsed = JSON.parse(savedRaw)
+          if (parsed && typeof parsed === 'object') {
+            return {
+              id: parsed.id || DEFAULT_WALLPAPER_ID,
+              intensity: parsed.intensity || DEFAULT_INTENSITY,
+              customImage: parsed.customImage || null,
+            }
+          }
+        } catch (_) {
+          // If saved as raw string id (legacy)
+          return {
+            id: savedRaw,
+            intensity: DEFAULT_INTENSITY,
+            customImage: null,
+          }
+        }
       }
     } catch (e) {
       console.warn('Unable to read wallpaper preference from localStorage', e)
     }
-    return DEFAULT_WALLPAPER_ID
+
+    return {
+      id: DEFAULT_WALLPAPER_ID,
+      intensity: DEFAULT_INTENSITY,
+      customImage: null,
+    }
   })
 
-  const wallpaper = WALLPAPERS.find(w => w.id === wallpaperId) || WALLPAPERS[0]
+  const [isPickerOpen, setIsPickerOpen] = useState(false)
 
-  const setWallpaper = (newId) => {
-    if (!WALLPAPERS.some(w => w.id === newId)) return
-    setWallpaperId(newId)
+  // Bidirectional synchronization: when themeStyle changes (from Nav or Settings), ensure matching wallpaper
+  useEffect(() => {
+    if (themeStyle === 'classic') {
+      if (wallpaperState.id === 'glitch-portrait' || wallpaperState.id === 'glitch-void') {
+        const nextId = effectiveTheme === 'light' ? 'light-waves' : 'nature-peaks'
+        setWallpaperState(prev => ({ ...prev, id: nextId }))
+      }
+    } else if (themeStyle === 'glitch') {
+      if (wallpaperState.id !== 'glitch-portrait' && wallpaperState.id !== 'glitch-void' && wallpaperState.id !== 'custom') {
+        setWallpaperState(prev => ({ ...prev, id: 'glitch-portrait' }))
+      }
+    }
+  }, [themeStyle, effectiveTheme])
+
+  // Persist state to localStorage on changes
+  useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, newId)
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(wallpaperState))
     } catch (e) {
-      console.warn('Unable to save wallpaper preference to localStorage', e)
+      console.warn('Unable to persist wallpaper preference to localStorage', e)
+    }
+  }, [wallpaperState])
+
+  const setWallpaperId = (newId) => {
+    setWallpaperState(prev => ({
+      ...prev,
+      id: newId
+    }))
+
+    // Synchronize overall theme with the selected wallpaper
+    const targetWp = wallpapers.find(w => w.id === newId)
+    if (targetWp?.themeStyle) {
+      setThemeStyle(targetWp.themeStyle)
+    } else if (newId === 'glitch-portrait' || newId === 'glitch-void') {
+      setThemeStyle('glitch')
+    } else {
+      setThemeStyle('classic')
     }
   }
 
+  const setIntensity = (newIntensity) => {
+    if (!['low', 'medium', 'high'].includes(newIntensity)) return
+    setWallpaperState(prev => ({
+      ...prev,
+      intensity: newIntensity
+    }))
+  }
+
+  const setCustomImage = (dataUrl) => {
+    setWallpaperState(prev => ({
+      ...prev,
+      customImage: dataUrl
+    }))
+  }
+
+  const openPicker = () => setIsPickerOpen(true)
+  const closePicker = () => setIsPickerOpen(false)
+
+  // Current wallpaper object for backwards compatibility
+  const activeWallpaper = wallpapers.find(w => w.id === wallpaperState.id) || wallpapers[0]
+
   return (
-    <WallpaperContext.Provider value={{ wallpaper, setWallpaper, wallpapers: WALLPAPERS }}>
+    <WallpaperContext.Provider
+      value={{
+        wallpaperId: wallpaperState.id,
+        intensity: wallpaperState.intensity,
+        customImage: wallpaperState.customImage,
+        setWallpaperId,
+        setIntensity,
+        setCustomImage,
+        // Compatibility with existing code
+        wallpaper: activeWallpaper,
+        setWallpaper: setWallpaperId,
+        wallpapers,
+        // Wallpaper picker modal
+        isPickerOpen,
+        openPicker,
+        closePicker
+      }}
+    >
       {children}
     </WallpaperContext.Provider>
   )

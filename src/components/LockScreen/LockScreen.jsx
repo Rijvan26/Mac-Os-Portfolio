@@ -1,25 +1,35 @@
 import React, { useState, useEffect, useRef } from 'react'
+import GlitchText from '../Glitch/GlitchText'
+import MobilePortraitStage from '../../wallpapers/MobilePortraitStage'
+import { useIsMobile } from '../../hooks/useIsMobile'
 import './lockScreen.scss'
 
-const LockScreen = ({ isLocked, onUnlock, wallpaper }) => {
-  const [pin, setPin] = useState('')
-  const [isError, setIsError] = useState(false)
-  const [isUnlocking, setIsUnlocking] = useState(false)
-  const [currentTime, setCurrentTime] = useState('')
-  const [currentDate, setCurrentDate] = useState('')
+const LockScreen = ({ isLocked, onUnlock }) => {
+  const isMobile = useIsMobile()
+  const [passcode, setPasscode] = useState('')
+  const [status, setStatus] = useState('idle') // 'idle' | 'error' | 'unlocking' | 'crt'
+  const [timeStr, setTimeStr] = useState('')
+  const [dateStr, setDateStr] = useState('')
+  const [keyboardInset, setKeyboardInset] = useState(0)
   const inputRef = useRef(null)
+  const formRef = useRef(null)
+  const screenRef = useRef(null)
 
-  // Real-time Clock with explicit Year 2026
+  // 24h Mono Clock & Short Date
   useEffect(() => {
     const updateTime = () => {
       const now = new Date()
-      setCurrentTime(
-        now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })
-      )
-      const weekday = now.toLocaleDateString([], { weekday: 'long' })
-      const month = now.toLocaleDateString([], { month: 'long' })
-      const day = now.getDate()
-      setCurrentDate(`${weekday}, ${month} ${day}, 2026`)
+      const hours = String(now.getHours()).padStart(2, '0')
+      const minutes = String(now.getMinutes()).padStart(2, '0')
+      const seconds = String(now.getSeconds()).padStart(2, '0')
+      setTimeStr(`${hours}:${minutes}:${seconds}`)
+
+      const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
+      const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
+      const dayName = days[now.getDay()]
+      const monthName = months[now.getMonth()]
+      const day = String(now.getDate()).padStart(2, '0')
+      setDateStr(`${dayName} · ${day} ${monthName} 2026`)
     }
 
     updateTime()
@@ -27,35 +37,68 @@ const LockScreen = ({ isLocked, onUnlock, wallpaper }) => {
     return () => clearInterval(timer)
   }, [])
 
-  // Auto-focus input when locked
+  // Auto-focus on desktop only (avoid popping mobile keyboard immediately on lock)
   useEffect(() => {
     if (isLocked) {
-      setPin('')
-      setIsError(false)
-      setIsUnlocking(false)
-      const timer = setTimeout(() => {
-        if (inputRef.current) inputRef.current.focus()
-      }, 300)
-      return () => clearTimeout(timer)
+      const resetTimer = setTimeout(() => {
+        setPasscode('')
+        setStatus('idle')
+        if (!isMobile && inputRef.current) {
+          inputRef.current.focus()
+        }
+      }, 350)
+      return () => clearTimeout(resetTimer)
     }
-  }, [isLocked])
+  }, [isLocked, isMobile])
 
-  const handleUnlockAttempt = () => {
-    const trimmed = pin.trim()
-    // Accept PIN '2026', empty (quick unlock), or 'admin'/'rijvan'
-    if (trimmed === '2026' || trimmed.length === 0 || trimmed.toLowerCase() === 'admin' || trimmed.toLowerCase() === 'rijvan') {
-      setIsUnlocking(true)
+  // Mobile visualViewport keyboard avoidance
+  useEffect(() => {
+    if (!isMobile || !isLocked || typeof window === 'undefined' || !window.visualViewport) return
+
+    const vv = window.visualViewport
+    const handleViewport = () => {
+      const kbHeight = Math.max(0, window.innerHeight - vv.height - vv.offsetTop)
+      setKeyboardInset(kbHeight > 80 ? kbHeight : 0)
+      if (kbHeight > 80 && formRef.current) {
+        formRef.current.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      }
+    }
+
+    vv.addEventListener('resize', handleViewport)
+    vv.addEventListener('scroll', handleViewport)
+    return () => {
+      vv.removeEventListener('resize', handleViewport)
+      vv.removeEventListener('scroll', handleViewport)
+    }
+  }, [isMobile, isLocked])
+
+  const triggerUnlockSuccess = () => {
+    setStatus('unlocking')
+    setTimeout(() => {
+      setStatus('crt')
       setTimeout(() => {
         onUnlock()
-      }, 350)
+      }, 420)
+    }, 700)
+  }
+
+  const handleUnlockAttempt = (e) => {
+    if (e) e.preventDefault()
+    const val = passcode.trim()
+    if (val === '2026' || val.toLowerCase() === 'admin' || val.toLowerCase() === 'guest' || val.length === 0) {
+      triggerUnlockSuccess()
     } else {
-      // Gentle Apple shake animation on incorrect custom PIN
-      setIsError(true)
+      setStatus('error')
       setTimeout(() => {
-        setIsError(false)
-        setPin('')
-      }, 450)
+        setPasscode('')
+        setStatus('idle')
+        if (inputRef.current) inputRef.current.focus()
+      }, 1400)
     }
+  }
+
+  const handleGuestUnlock = () => {
+    triggerUnlockSuccess()
   }
 
   const handleKeyDown = (e) => {
@@ -64,125 +107,166 @@ const LockScreen = ({ isLocked, onUnlock, wallpaper }) => {
     }
   }
 
-  const handleKeypadPress = (val) => {
-    if (val === 'backspace') {
-      setPin(prev => prev.slice(0, -1))
-    } else {
-      const newPin = pin + val
-      setPin(newPin)
-      if (newPin === '2026') {
-        setIsUnlocking(true)
-        setTimeout(onUnlock, 320)
-      }
+  const handlePasscodeFocus = () => {
+    if (isMobile && formRef.current) {
+      setTimeout(() => {
+        formRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      }, 220)
     }
   }
 
-  if (!isLocked && !isUnlocking) return null
+  if (!isLocked && status === 'idle') return null
+
+  const heroName = isMobile ? 'RIJVAAN' : 'RIJVAN'
 
   return (
-    <div 
-      className={`mac-lockscreen ${isUnlocking ? 'unlocking' : ''}`}
-      style={{
-        backgroundImage: wallpaper?.src && wallpaper.id !== 'interactive' ? `url(${wallpaper.src})` : 'none'
-      }}
+    <div
+      ref={screenRef}
+      className={`glitch-lockscreen ${isMobile ? 'is-mobile-lock' : ''} ${status === 'unlocking' ? 'unlock-burst' : ''} ${status === 'crt' ? 'crt-collapse' : ''}`}
+      style={isMobile && keyboardInset > 0 ? { paddingBottom: `${keyboardInset + 16}px` } : undefined}
       role="dialog"
       aria-modal="true"
-      aria-label="macOS Lock Screen"
+      aria-label="Security Access Terminal"
     >
-      {/* Translucent Frosted Glass Blur (Clean and Blurry, Not Heavy Dark) */}
-      <div className="lockscreen-blur-layer" />
+      {/* Scanline layer & vignette */}
+      <div className="lockscreen-scanlines" />
+      <div className="lockscreen-vignette" />
 
-      <div className="lockscreen-inner">
-        {/* Prominent Locked Icon */}
-        <div className="locked-badge-pill" aria-hidden="true">
-          <i className={isUnlocking ? 'ri-lock-unlock-fill' : 'ri-lock-2-fill'} />
-          <span>Locked</span>
+      {/* Top Left: Large 24h mono clock and short date */}
+      <div className="lockscreen-top-left">
+        <div className="lockscreen-mono-clock">{timeStr || '00:00:00'}</div>
+        <div className="lockscreen-mono-date">{dateStr}</div>
+      </div>
+
+      {/* Mobile: same portrait stage on top inside stack */}
+      {isMobile && <MobilePortraitStage paused={!isLocked || status !== 'idle'} />}
+
+      {/* Bottom Left Status bar (desktop) */}
+      <div className="lockscreen-bottom-left">
+        <div className="status-indicator-wrap">
+          <span className="pulse-bar" />
+          <span className={`status-label ${status === 'error' ? 'error-text' : ''}`}>
+            {status === 'error' ? 'ACCESS DENIED — RETRY' : 'AWAITING INPUT...'}
+          </span>
         </div>
+        <span className="terminal-sub">TERMINAL ID: AGY-2026 // KERNEL ONLINE</span>
+      </div>
 
-        {/* Clean Clock & 2026 Date (Minimal, Directly on Wallpaper with No Bulky Card) */}
-        <div className="lockscreen-time-wrap">
-          <h1 className="lock-clock-display">{currentTime}</h1>
-          <p className="lock-date-display">{currentDate}</p>
-        </div>
-
-        {/* Transparent Blurry Unlock Module */}
-        <div className={`lockscreen-auth-box ${isError ? 'shake' : ''}`}>
-          <div className="user-avatar-glass" aria-hidden="true">
-            <span className="avatar-monogram">RK</span>
+      {/* Main Container / Right Column (Desktop) or Stack Column (Mobile) */}
+      <div className="lockscreen-content">
+        <div className="lockscreen-right-column">
+          <div className="tiny-mono-header" aria-hidden="true">
+            <span>×</span>
+            <span>PORTFOLIO</span>
+            <span>V.2026</span>
+            <span>....</span>
           </div>
 
-          <h2 className="user-display-name">Rijvan Khan</h2>
-          <span className="user-subtitle">Full Stack Developer</span>
+          <h1 className="glitch-name-hero">
+            <GlitchText text={heroName}>{heroName}</GlitchText>
+          </h1>
 
-          {/* Password Input Field */}
-          <div className="passcode-field-wrap">
-            <input
-              ref={inputRef}
-              type="password"
-              className="passcode-input"
-              placeholder="Passcode: 2026"
-              value={pin}
-              onChange={(e) => setPin(e.target.value)}
-              onKeyDown={handleKeyDown}
-              autoComplete="off"
-              aria-label="Enter passcode to unlock"
-            />
-            <button
-              type="button"
-              className="passcode-submit-arrow"
-              onClick={handleUnlockAttempt}
-              aria-label="Submit passcode"
-            >
-              <i className="ri-arrow-right-line" />
-            </button>
+          <p className="glitch-subtitle">FULL STACK · MERN</p>
+
+          <div className="glitch-tag-hero">
+            <span>BUILD · BREAK · </span>
+            <span className="tag-ship">SHIP</span>
           </div>
 
-          {/* Mobile Keypad (0-9) */}
-          <div className="touch-keypad-grid" aria-label="PIN Keypad">
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
+          {/* Passcode Form */}
+          <form ref={formRef} className="lockscreen-form" onSubmit={handleUnlockAttempt}>
+            <div className={`passcode-input-row ${status === 'error' ? 'input-error-shake' : ''}`}>
+              <input
+                ref={inputRef}
+                type="password"
+                inputMode="numeric"
+                maxLength={4}
+                autoComplete="off"
+                placeholder="ENTER PASSCODE"
+                className="lockscreen-passcode-input"
+                value={passcode}
+                onChange={(e) => setPasscode(e.target.value)}
+                onKeyDown={handleKeyDown}
+                onFocus={handlePasscodeFocus}
+                disabled={status === 'unlocking' || status === 'crt'}
+                aria-label="Enter 4-digit passcode"
+              />
+              {!isMobile && (
+                <button
+                  type="submit"
+                  className="lockscreen-unlock-btn"
+                  disabled={status === 'unlocking' || status === 'crt'}
+                >
+                  UNLOCK ▸
+                </button>
+              )}
+            </div>
+
+            {isMobile && (
               <button
-                key={num}
-                type="button"
-                className="keypad-digit-btn"
-                onClick={() => handleKeypadPress(num.toString())}
+                type="submit"
+                className="mobile-unlock-full-btn"
+                disabled={status === 'unlocking' || status === 'crt'}
               >
-                {num}
+                UNLOCK
               </button>
-            ))}
-            <button
-              type="button"
-              className="keypad-digit-btn keypad-action-btn"
-              onClick={handleUnlockAttempt}
-            >
-              OK
-            </button>
-            <button
-              type="button"
-              className="keypad-digit-btn"
-              onClick={() => handleKeypadPress('0')}
-            >
-              0
-            </button>
-            <button
-              type="button"
-              className="keypad-digit-btn keypad-backspace-btn"
-              onClick={() => handleKeypadPress('backspace')}
-              aria-label="Delete"
-            >
-              <i className="ri-delete-back-2-line" />
-            </button>
-          </div>
+            )}
 
-          <button 
-            type="button" 
-            className="click-to-unlock-btn"
-            onClick={() => {
-              setIsUnlocking(true)
-              setTimeout(onUnlock, 320)
-            }}
-          >
-            <i className="ri-login-circle-line" /> Press Enter or Click to Unlock
-          </button>
+            <div className="passcode-assist-row">
+              <span className="passcode-hint">Hint: it&apos;s the year</span>
+              <button
+                type="button"
+                className="guest-unlock-btn"
+                onClick={handleGuestUnlock}
+              >
+                {isMobile ? 'Enter as guest' : '[ ENTER AS GUEST ]'}
+              </button>
+            </div>
+
+            {status === 'error' && (
+              <div className="lockscreen-error-alert" role="alert">
+                <span>⚠ ACCESS DENIED — INVALID PASSCODE</span>
+              </div>
+            )}
+          </form>
+
+          {/* Mono Links */}
+          <div className="lockscreen-mono-links">
+            <a
+              href="https://github.com/Rijvan26"
+              target="_blank"
+              rel="noreferrer"
+              className="mono-link"
+            >
+              GITHUB
+            </a>
+            <span className="link-divider">/</span>
+            <a
+              href="https://linkedin.com/in/rijvaan-khan-8884291b7"
+              target="_blank"
+              rel="noreferrer"
+              className="mono-link"
+            >
+              LINKEDIN
+            </a>
+            <span className="link-divider">/</span>
+            <a
+              href="mailto:khanrijvan2610@gmail.com"
+              className="mono-link"
+            >
+              EMAIL
+            </a>
+            <span className="link-divider">/</span>
+            <a
+              href="/Rijvaan_Khan_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              download="Rijvan_Khan_Resume.pdf"
+              className="mono-link highlight-link"
+            >
+              RESUME
+            </a>
+          </div>
         </div>
       </div>
     </div>

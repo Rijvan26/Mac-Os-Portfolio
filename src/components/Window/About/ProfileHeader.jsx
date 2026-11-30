@@ -5,10 +5,11 @@ const ProfileHeader = ({ onOpenResume }) => {
   return (
     <header className="about-profile-header" aria-label="Developer Profile Header">
       <div className="header-top-row">
-        {/* Monogram Avatar & Live Indicator */}
+        {/* Profile Avatar with Dissolve & Glitch on Hover */}
         <div className="profile-avatar-wrapper" aria-hidden="true">
-          <div className="profile-avatar-monogram">
-            {PROFILE.monogram}
+          <div className="profile-avatar-glitch-container">
+            <img src="/profile.jpg" alt={PROFILE.name} className="profile-avatar-img" />
+            <div className="profile-avatar-dissolve-overlay" />
           </div>
           <span className="profile-status-indicator" title={PROFILE.status}>
             <span className="status-ping" />
@@ -98,8 +99,9 @@ const ProfileHeader = ({ onOpenResume }) => {
             className="profile-btn email-btn"
             title="Send Email via Gmail"
           >
-            <i className="ri-mail-line" aria-hidden="true" />
+            <i className="ri-mail-send-line" aria-hidden="true" />
             <span>Email</span>
+            <i className="ri-external-link-line btn-ext" aria-hidden="true" />
           </a>
         )}
       </div>

@@ -29,7 +29,7 @@ const BrowserResumePage = ({ onNavigate, onOpenApp }) => {
             <span className="doc-ext">PDF</span>
           </div>
           <div className="doc-meta-col">
-            <h2 className="doc-filename">Rijvaan_Khan_Resume.pdf</h2>
+            <h2 className="doc-filename">Rijvan_Khan_Resume.pdf</h2>
             <p className="doc-sub">Rijvan Khan — MERN Stack Developer</p>
             <div className="doc-badges">
               <span className="badge-pill">Verified PDF</span>
@@ -53,8 +53,8 @@ const BrowserResumePage = ({ onNavigate, onOpenApp }) => {
           )}
 
           <a
-            href={PROFILE.resumePath || './Rijvaan_Khan_Resume.pdf'}
-            download="Rijvaan_Khan_Resume.pdf"
+            href={PROFILE.resumePath || './Rijvan_Khan_Resume.pdf'}
+            download="Rijvan_Khan_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="resume-btn secondary"

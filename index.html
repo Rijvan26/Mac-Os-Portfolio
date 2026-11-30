@@ -1,13 +1,37 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-appearance="dark">
+<html lang="en" data-theme="glitch">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Prevent theme flash before first render: ALWAYS default to 'glitch' on first visit -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('portfolio.theme') || localStorage.getItem('portfolio-theme');
+          var theme = 'glitch';
+          if (saved === 'glitch' || saved === 'dark' || saved === 'light') {
+            theme = saved;
+          }
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
+          var metaTheme = document.createElement('meta');
+          metaTheme.name = 'theme-color';
+          metaTheme.content = theme === 'light' ? '#EEF1F7' : '#04050A';
+          document.head.appendChild(metaTheme);
+        } catch (e) {}
+      })();
+    </script>
     <link
-  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
-  rel="stylesheet"
-/>
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
     <title>Rijvan's Portfolio</title>
   </head>
   <body>

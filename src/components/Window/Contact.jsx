@@ -71,7 +71,7 @@ const Contact = ({
         <aside className="contact-sidebar">
           <div className="contact-avatar-block">
             <div className="contact-avatar">
-              <span>{PROFILE.monogram || 'RK'}</span>
+              <img src="/profile.jpg" alt={PROFILE.name} />
               <span className="online-indicator" title="Available" aria-hidden="true" />
             </div>
             <div className="contact-identity">

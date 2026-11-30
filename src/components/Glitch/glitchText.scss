@@ -1,0 +1,177 @@
+/* ==========================================================================
+   GlitchText Styling
+   - Base text is solid --text and crisp (no blur, no text-shadow glow).
+   - Pseudo-element overlays provide a subtle 1px RGB split at 45% opacity at rest.
+   - Grows to 3-5px only during periodic bursts (every 4-7s, 150ms) and on hover.
+   - Dark, light, reduced-motion, and 'off' states render 100% clean text.
+   ========================================================================== */
+
+.clean-glitch-text {
+  position: relative;
+  display: inline-block;
+  font-family: inherit;
+  font-weight: inherit;
+  color: var(--text);
+  user-select: text;
+  text-shadow: none !important;
+  filter: none !important;
+
+  &::before,
+  &::after {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  font-family: inherit;
+  font-weight: inherit;
+  color: var(--text);
+  user-select: text;
+  text-shadow: none !important;
+  filter: none !important;
+
+  &::before,
+  &::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    text-shadow: none !important;
+    filter: none !important;
+    opacity: 0.45;
+    z-index: 1;
+    transition: transform 140ms var(--ease-out-expo, ease), opacity 140ms ease;
+  }
+
+  &::before {
+    color: var(--glitch-red);
+    transform: translate3d(-1px, 0, 0);
+  }
+
+  &::after {
+    color: var(--glitch-cyan);
+    transform: translate3d(1px, 0, 0);
+  }
+
+  // Low intensity: subtle 1px split at rest, 150ms burst every ~6.2s
+  &.glitch-low {
+    &::before {
+      animation: glitch-split-red 6.2s steps(1) infinite;
+    }
+    &::after {
+      animation: glitch-split-cyan 6.2s steps(1) infinite;
+    }
+  }
+
+  // Full intensity: subtle 1px split at rest, 150ms burst every ~4.6s
+  &.glitch-full {
+    &::before {
+      animation: glitch-split-red 4.6s steps(1) infinite;
+    }
+    &::after {
+      animation: glitch-split-cyan 4.6s steps(1) infinite;
+    }
+  }
+
+  // Hover grows split cleanly to 4px without hiding base text
+  &:hover {
+    &::before {
+      transform: translate3d(-4px, 0, 0);
+      opacity: 0.65;
+    }
+    &::after {
+      transform: translate3d(4px, 0, 0);
+      opacity: 0.65;
+    }
+  }
+}
+
+// Clean solid text in Dark and Light themes (RGB split & tear bursts only run in Glitch theme)
+[data-theme="dark"] .glitch-text,
+[data-theme="light"] .glitch-text,
+[data-glitch-intensity="off"] .glitch-text,
+[data-theme-style="classic"] .glitch-text {
+  text-shadow: none !important;
+
+  &::before,
+  &::after {
+    display: none !important;
+    content: none !important;
+    animation: none !important;
+  }
+}
+
+// 150ms bursts inside a 4.6s-6.2s cycle (~2.5-3.2% of cycle), 3-5px split
+@keyframes glitch-split-red {
+  0%, 96.5% {
+    transform: translate3d(-1px, 0, 0);
+    clip-path: inset(0 0 0 0);
+    opacity: 0.45;
+  }
+  97% {
+    transform: translate3d(-4px, 0, 0);
+    clip-path: inset(18% 0 46% 0);
+    opacity: 0.72;
+  }
+  98.2% {
+    transform: translate3d(3px, 0, 0);
+    clip-path: inset(56% 0 12% 0);
+    opacity: 0.68;
+  }
+  99.2% {
+    transform: translate3d(-5px, 0, 0);
+    clip-path: inset(32% 0 38% 0);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-1px, 0, 0);
+    clip-path: inset(0 0 0 0);
+    opacity: 0.45;
+  }
+}
+
+@keyframes glitch-split-cyan {
+  0%, 96.5% {
+    transform: translate3d(1px, 0, 0);
+    clip-path: inset(0 0 0 0);
+    opacity: 0.45;
+  }
+  97% {
+    transform: translate3d(4px, 0, 0);
+    clip-path: inset(44% 0 22% 0);
+    opacity: 0.72;
+  }
+  98.2% {
+    transform: translate3d(-3px, 0, 0);
+    clip-path: inset(10% 0 64% 0);
+    opacity: 0.68;
+  }
+  99.2% {
+    transform: translate3d(5px, 0, 0);
+    clip-path: inset(68% 0 8% 0);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(1px, 0, 0);
+    clip-path: inset(0 0 0 0);
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-text {
+    text-shadow: none !important;
+
+    &::before,
+    &::after {
+      display: none !important;
+      animation: none !important;
+    }
+  }
+}

@@ -5,7 +5,7 @@ const Resume = ({windowName, setWindowState, toggleMaximize, isMaximized, ...res
   return (
    <Mackwindow windowName={windowName} setWindowState={setWindowState} toggleMaximize={toggleMaximize} isMaximized={isMaximized} {...rest}>
      <div className='resume-pdf'>
-       <iframe src="./Rijvaan_Khan_Resume.pdf" style={{ border: 'none', width: '100%', height: '100%' }} title="Rijvan Khan Resume PDF"></iframe>
+       <iframe src="./Rijvan_Khan_Resume.pdf" style={{ border: 'none', width: '100%', height: '100%' }} title="Rijvan Khan Resume PDF"></iframe>
      </div>
    </Mackwindow>
   )

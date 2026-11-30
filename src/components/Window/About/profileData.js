@@ -16,7 +16,7 @@ export const PROFILE = {
   email: 'khanrijvan2610@gmail.com',
   githubUrl: 'https://github.com/Rijvan26',
   linkedinUrl: 'https://www.linkedin.com/in/rijvaan-khan-8884291b7',
-  resumePath: './Rijvaan_Khan_Resume.pdf',
+  resumePath: './Rijvan_Khan_Resume.pdf',
 
   // Professional summary directly from authentic resume
   summary:

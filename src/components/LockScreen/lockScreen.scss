@@ -1,335 +1,569 @@
-.mac-lockscreen {
+@use '../../styles/theme.scss';
+
+.glitch-lockscreen {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: 99999;
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: radial-gradient(circle at 60% 40%, rgba(4, 5, 10, 0.45) 0%, rgba(4, 5, 10, 0.85) 100%);
+  color: var(--text);
+  overflow: hidden;
   user-select: none;
-  transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 64px);
+  transform-origin: center center;
 
-  &.unlocking {
-    opacity: 0;
-    transform: scale(1.06);
+  &.unlock-burst {
+    animation: unlockBurst 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  &.crt-collapse {
+    animation: crtOff 0.42s cubic-bezier(0.77, 0, 0.175, 1) forwards;
     pointer-events: none;
   }
 
-  // Warm Creamish Frosted Glass Blur (Organic & Luxurious, Never AI Blue)
-  .lockscreen-blur-layer {
+  // Scanline overlay
+  .lockscreen-scanlines {
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-      circle at center,
-      rgba(38, 32, 26, 0.28) 0%,
-      rgba(18, 15, 12, 0.55) 100%
-    );
-    backdrop-filter: blur(38px) saturate(180%);
-    -webkit-backdrop-filter: blur(38px) saturate(180%);
-  }
-
-  .lockscreen-inner {
-    position: relative;
+    pointer-events: none;
     z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 420px;
-    padding: 1.5rem;
-    color: #fffdf9;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: repeating-linear-gradient(to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.18) 3px,
+        rgba(0, 0, 0, 0.18) 4px);
+    opacity: 0.45;
   }
 
-  // Prominent Locked Icon Pill - Warm Cream / Champagne Gold
-  .locked-badge-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(255, 248, 238, 0.15);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 243, 224, 0.32);
-    border-radius: 9999px;
-    padding: 5px 16px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: #fffdfa;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.4);
-    margin-bottom: 0.9rem;
-
-    i {
-      font-size: 0.98rem;
-      color: #ebd7a3; // Warm cream gold padlock
-      filter: drop-shadow(0 0 6px rgba(235, 215, 163, 0.5));
-    }
+  // Dark vignette for dark mode; soft inset in light mode
+  .lockscreen-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(circle at center,
+        transparent 45%,
+        rgba(4, 5, 10, 0.65) 95%);
   }
 
-  // Clean Typography for Time & 2026 Date (Warm Ivory White)
-  .lockscreen-time-wrap {
-    text-align: center;
-    margin-bottom: 1.6rem;
+  // Top Left Clock & Date
+  .lockscreen-top-left,
+  .lockscreen-top-right {
+    position: absolute;
+    top: max(24px, env(safe-area-inset-top));
+    left: max(32px, env(safe-area-inset-left));
+    right: auto;
+    z-index: 10;
+    text-align: left;
+    font-family: var(--font-mono);
 
-    .lock-clock-display {
-      font-size: 3.8rem;
+    .lockscreen-mono-clock {
+      font-size: clamp(26px, 3.8vw, 42px);
       font-weight: 700;
-      letter-spacing: -0.04em;
-      margin: 0;
-      line-height: 1.05;
-      color: #fffdfa;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+      letter-spacing: 0.08em;
+      color: var(--text);
+      line-height: 1;
     }
 
-    .lock-date-display {
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: rgba(255, 247, 234, 0.92);
-      margin-top: 0.35rem;
-      letter-spacing: 0.01em;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    .lockscreen-mono-date {
+      margin-top: 6px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
   }
 
-  // Transparent Blurry Auth Box - Warm Luxury Cream Frosted Glass
-  .lockscreen-auth-box {
+  // Bottom Left Status Indicator
+  .lockscreen-bottom-left {
+    position: absolute;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    left: max(32px, env(safe-area-inset-left));
+    z-index: 10;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+
+    .status-indicator-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      .pulse-bar {
+        width: 14px;
+        height: 6px;
+        border: 1px solid var(--accent);
+        background: rgba(var(--accent-rgb), 0.3);
+        animation: pulseBar 1.2s infinite ease-in-out;
+      }
+
+      .status-label {
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+
+        &.error-text {
+          color: var(--danger);
+        }
+      }
+    }
+
+    .terminal-sub {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--text-faint);
+      text-transform: uppercase;
+    }
+  }
+
+  // Main Content: Anchored on the RIGHT
+  .lockscreen-content {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: clamp(var(--sp-5), 6vw, 80px);
+    left: auto;
+    z-index: 10;
+    max-width: min(520px, 46vw);
     width: 100%;
-    background: rgba(255, 250, 242, 0.12);
-    backdrop-filter: blur(32px) saturate(180%);
-    -webkit-backdrop-filter: blur(32px) saturate(180%);
-    border: 1px solid rgba(255, 246, 230, 0.26);
-    border-top: 1px solid rgba(255, 250, 240, 0.55);
-    border-radius: 1.6rem;
-    padding: 1.6rem 1.4rem 1.2rem 1.4rem;
-    box-shadow: 
-      0 20px 48px rgba(0, 0, 0, 0.38),
-      inset 0 1px 1.5px 0 rgba(255, 250, 240, 0.45);
 
-    &.shake {
-      animation: appleShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    padding: var(--sp-6);
+    background: var(--surface-glass);
+    backdrop-filter: blur(var(--blur-2)) saturate(1.3);
+    -webkit-backdrop-filter: blur(var(--blur-2)) saturate(1.3);
+    border: 1px solid transparent;
+    border-radius: var(--r-lg);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-1);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.28),
+        rgba(255, 255, 255, 0.04),
+        rgba(var(--accent-rgb), 0.16)
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
+  }
 
-    // Avatar Monogram - Rich Cream & Warm Amber Gold Gradient
-    .user-avatar-glass {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #e4c590 0%, #cfa362 50%, #9e7332 100%);
+  .lockscreen-right-column,
+  .lockscreen-left-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+
+    .tiny-mono-header {
       display: flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.6);
-      border: 2px solid rgba(255, 250, 238, 0.55);
-      margin-bottom: 0.7rem;
-
-      .avatar-monogram {
-        font-size: 1.55rem;
-        font-weight: 700;
-        color: #ffffff;
-        letter-spacing: 0.02em;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-      }
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
-    .user-display-name {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #fffdfa;
+    .glitch-name-hero {
       margin: 0;
-      letter-spacing: -0.01em;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      padding: 0;
+      font-family: var(--font-display, var(--font-sans));
+      font-size: clamp(48px, 8.5vw, 96px);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-transform: uppercase;
     }
 
-    .user-subtitle {
-      font-size: 0.78rem;
-      color: rgba(255, 246, 232, 0.75);
-      margin-top: 0.15rem;
-      margin-bottom: 1.1rem;
+    .glitch-subtitle {
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 1.4vw, 13px);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
-    // Password Input Field - Cream Frosted Pill
-    .passcode-field-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 250px;
-      display: flex;
+    .glitch-tag-hero {
+      margin-top: var(--sp-4);
+      display: inline-flex;
       align-items: center;
+      padding: var(--sp-1) var(--sp-3);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      background: var(--chip-bg);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--chip-text);
 
-      .passcode-input {
-        width: 100%;
-        height: 38px;
-        background: rgba(255, 250, 242, 0.16);
-        border: 1px solid rgba(255, 246, 230, 0.32);
-        border-radius: 9999px;
-        padding: 0 2.4rem 0 1rem;
-        font-size: 0.92rem;
-        color: #fffdfa;
-        outline: none;
-        letter-spacing: 0.06em;
-        text-align: center;
-        transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-
-        &::placeholder {
-          color: rgba(255, 246, 232, 0.55);
-          letter-spacing: normal;
-          font-size: 0.8rem;
-        }
-
-        &:focus {
-          border-color: rgba(235, 215, 163, 0.8);
-          background: rgba(255, 250, 242, 0.24);
-          box-shadow: 0 0 16px rgba(235, 215, 163, 0.35);
-        }
+      .tag-ship {
+        color: var(--danger);
+        font-weight: 700;
       }
+    }
 
-      .passcode-submit-arrow {
-        position: absolute;
-        right: 4px;
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        border: none;
-        background: rgba(235, 215, 163, 0.4);
-        color: #fffdfa;
+    // Passcode Form
+    .lockscreen-form {
+      margin-top: 32px;
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+
+      .passcode-input-row {
+        position: relative;
         display: flex;
         align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        font-size: 1.05rem;
-        transition: background 0.18s ease, transform 0.12s ease;
+        background: var(--surface-2);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--r-sm);
+        padding: var(--sp-1) var(--sp-3);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:focus-within {
+          border-color: var(--accent);
+          box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.25);
+        }
+
+        &.input-error-shake {
+          border-color: var(--danger) !important;
+          box-shadow: 0 0 0 2px rgba(var(--danger-rgb), 0.35) !important;
+          animation: inputShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        .lockscreen-passcode-input {
+          flex: 1;
+          background: transparent !important;
+          border: none !important;
+          color: var(--text) !important;
+          font-family: var(--font-mono);
+          font-size: 13px;
+          letter-spacing: 0.28em;
+          padding: 8px 4px;
+          outline: none !important;
+          box-shadow: none !important;
+
+          &::placeholder {
+            color: var(--text-faint);
+            font-size: 11px;
+            letter-spacing: 0.22em;
+          }
+        }
+
+        .lockscreen-unlock-btn {
+          background: transparent;
+          border: none;
+          color: var(--accent);
+          font-family: var(--font-mono);
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.18em;
+          cursor: pointer;
+          padding: 8px 12px;
+          transition: all 0.2s ease;
+          display: flex;
+          align-items: center;
+
+          &:hover:not(:disabled) {
+            transform: translateX(2px);
+          }
+
+          &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+          }
+        }
+      }
+
+      .passcode-assist-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.15em;
+
+        .passcode-hint {
+          color: var(--text-faint);
+          text-transform: uppercase;
+        }
+
+        .guest-unlock-btn {
+          background: transparent;
+          border: none;
+          color: var(--text-muted);
+          font-family: var(--font-mono);
+          font-size: 10px;
+          letter-spacing: 0.16em;
+          cursor: pointer;
+          padding: 2px 4px;
+          transition: color 0.2s ease;
+
+          &:hover {
+            color: var(--accent);
+            text-decoration: underline;
+          }
+        }
+      }
+
+      .lockscreen-error-alert {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--danger);
+        padding: 4px 0;
+      }
+    }
+
+    // Links Row
+    .lockscreen-mono-links {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+
+      .mono-link {
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.2s ease;
+        position: relative;
 
         &:hover {
-          background: rgba(235, 215, 163, 0.65);
-          transform: scale(1.05);
+          color: var(--accent);
         }
 
-        &:active {
-          transform: scale(0.92);
+        &.highlight-link {
+          color: var(--accent);
+          border-bottom: 1px dashed var(--accent);
+          padding-bottom: 1px;
         }
       }
-    }
 
-    // Touch Keypad - Cream Frosted Buttons
-    .touch-keypad-grid {
+      .link-divider {
+        color: var(--border-strong);
+      }
+    }
+  }
+
+  // Mobile stack layout (<= 700px or touch): 100dvh, clock top, portrait stage, lock column
+  @media (max-width: 700px), (hover: none) and (pointer: coarse) {
+    height: 100vh;
+    height: 100dvh;
+    justify-content: flex-start;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 0 calc(20px + env(safe-area-inset-bottom, 0px)) 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    background: var(--bg);
+
+    .lockscreen-scanlines,
+    .lockscreen-vignette {
       display: none;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
-      width: 100%;
-      max-width: 240px;
-      margin-top: 1rem;
-
-      .keypad-digit-btn {
-        height: 46px;
-        border-radius: 9999px;
-        background: rgba(255, 250, 242, 0.14);
-        border: 1px solid rgba(255, 248, 235, 0.22);
-        color: #fffdfa;
-        font-size: 1.25rem;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        outline: none;
-        -webkit-tap-highlight-color: transparent;
-        transition: background 0.12s ease, transform 0.1s ease;
-
-        &:active {
-          background: rgba(255, 250, 242, 0.32);
-          transform: scale(0.92);
-        }
-
-        &.keypad-action-btn {
-          font-size: 0.82rem;
-          font-weight: 600;
-          letter-spacing: 0.03em;
-          background: linear-gradient(135deg, #cfa362 0%, #b88a44 100%);
-          border-color: rgba(255, 245, 220, 0.5);
-          color: #fffdfa;
-          box-shadow: 0 4px 12px rgba(184, 138, 68, 0.4);
-        }
-
-        &.keypad-backspace-btn {
-          font-size: 1.15rem;
-          color: rgba(255, 248, 238, 0.85);
-        }
-      }
     }
 
-    .click-to-unlock-btn {
-      background: transparent;
-      border: none;
-      color: rgba(255, 246, 232, 0.82);
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
+    .lockscreen-top-left,
+    .lockscreen-top-right {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
       display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 8px;
-      margin-top: 0.95rem;
-      transition: color 0.15s ease, background 0.15s ease;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 var(--sp-4) var(--sp-2) var(--sp-4);
+      flex-shrink: 0;
 
-      &:hover {
-        color: #ffffff;
-        background: rgba(255, 248, 235, 0.16);
-      }
-    }
-  }
-}
-
-// Mobile view refinement
-@media (max-width: 640px) {
-  .mac-lockscreen {
-    .lockscreen-inner {
-      padding: 1rem;
-      max-width: 340px;
-    }
-
-    .lockscreen-time-wrap {
-      margin-bottom: 1.1rem;
-
-      .lock-clock-display {
-        font-size: 3rem;
+      .lockscreen-mono-clock {
+        font-size: 18px;
       }
 
-      .lock-date-display {
-        font-size: 0.95rem;
+      .lockscreen-mono-date {
+        margin-top: 0;
+        font-size: 10px;
       }
     }
 
-    .lockscreen-auth-box {
-      padding: 1.3rem 1.1rem 1rem 1.1rem;
+    .lockscreen-bottom-left {
+      display: none;
+    }
 
-      .user-avatar-glass {
-        width: 60px;
-        height: 60px;
-        margin-bottom: 0.45rem;
+    .lockscreen-content {
+      position: relative;
+      top: auto;
+      right: auto;
+      left: auto;
+      transform: none;
+      width: auto;
+      max-width: 100%;
+      margin: var(--sp-2) var(--sp-4) 0 var(--sp-4);
+      padding: var(--sp-4);
+      border-radius: 18px;
+      min-width: 0;
+    }
 
-        .avatar-monogram {
-          font-size: 1.35rem;
+    .lockscreen-right-column,
+    .lockscreen-left-column {
+      min-width: 0;
+
+      .tiny-mono-header {
+        display: none;
+      }
+
+      .glitch-name-hero {
+        font-size: clamp(40px, 13vw, 60px);
+        line-height: 1;
+      }
+
+      .glitch-subtitle {
+        margin-top: var(--sp-2);
+        font-size: 11px;
+      }
+
+      .glitch-tag-hero {
+        margin-top: var(--sp-3);
+      }
+
+      .lockscreen-form {
+        margin-top: var(--sp-4);
+        max-width: 100%;
+        gap: var(--sp-3);
+
+        .passcode-input-row {
+          height: 44px;
+          padding: 0 var(--sp-3);
+
+          .lockscreen-passcode-input {
+            height: 42px;
+            padding: 0;
+            font-size: 14px;
+          }
+        }
+
+        .mobile-unlock-full-btn {
+          width: 100%;
+          height: 48px;
+          border-radius: 10px;
+          border: 1px solid var(--accent);
+          background: var(--accent);
+          color: var(--on-accent);
+          font-family: var(--font-mono);
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          cursor: pointer;
+
+          &:disabled {
+            opacity: 0.5;
+          }
+        }
+
+        .passcode-assist-row {
+          flex-direction: column;
+          align-items: stretch;
+          gap: var(--sp-2);
+
+          .passcode-hint {
+            text-align: center;
+          }
+
+          .guest-unlock-btn {
+            width: 100%;
+            height: 44px;
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+          }
         }
       }
 
-      .user-display-name {
-        font-size: 1.15rem;
-      }
-
-      .touch-keypad-grid {
-        display: grid;
+      .lockscreen-mono-links {
+        margin-top: var(--sp-4);
+        gap: var(--sp-2);
+        font-size: 10px;
       }
     }
   }
 }
 
-@keyframes appleShake {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-10px); }
-  40%, 80% { transform: translateX(10px); }
+// Light theme specific overrides for lockscreen
+[data-theme="light"] .glitch-lockscreen {
+  background: radial-gradient(circle at 60% 40%, rgba(240, 244, 252, 0.75) 0%, rgba(220, 228, 242, 0.94) 100%);
+
+  .lockscreen-scanlines {
+    opacity: 0.12;
+  }
+
+  .lockscreen-vignette {
+    background: radial-gradient(circle at center,
+        transparent 55%,
+        rgba(200, 210, 228, 0.4) 95%);
+  }
+}
+
+@keyframes pulseBar {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleX(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes inputShake {
+
+  10%,
+  90% {
+    transform: translate3d(-2px, 0, 0);
+  }
+
+  20%,
+  80% {
+    transform: translate3d(3px, 0, 0);
+  }
+
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+
+  40%,
+  60% {
+    transform: translate3d(4px, 0, 0);
+  }
 }

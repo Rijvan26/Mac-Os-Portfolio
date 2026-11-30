@@ -2,67 +2,86 @@ import React, { createContext, useContext, useState, useEffect } from 'react'
 
 const ThemeContext = createContext()
 
-const STORAGE_KEY = 'portfolio-theme'
+const STORAGE_KEY = 'portfolio.theme'
+const LEGACY_STORAGE_KEY = 'portfolio-theme'
+const THEME_STYLE_KEY = 'portfolio-theme-style' // 'classic' | 'glitch'
 
 export const ThemeProvider = ({ children }) => {
-  // 1. Initialize theme from localStorage (default: 'dark')
+  // 1. Initialize theme: 'glitch' (default), 'dark', 'light'
+  // On first visit ALWAYS use "glitch" (do NOT follow prefers-color-scheme).
   const [theme, setThemeState] = useState(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (saved === 'light' || saved === 'dark' || saved === 'auto') {
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY)
+      if (saved === 'glitch' || saved === 'dark' || saved === 'light') {
         return saved
       }
     } catch (e) {
       console.warn('Unable to read theme from localStorage', e)
     }
-    return 'dark'
+    return 'glitch'
   })
 
-  // 2. Track system OS color scheme
-  const [systemTheme, setSystemTheme] = useState(() => {
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-    }
-    return 'dark'
+  const [themeStyle, setThemeStyleState] = useState(() => {
+    return theme === 'glitch' ? 'glitch' : 'classic'
   })
 
-  // 3. Listen for OS theme changes in real-time
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-    const handleChange = (e) => {
-      setSystemTheme(e.matches ? 'dark' : 'light')
-    }
-
-    mediaQuery.addEventListener('change', handleChange)
-    return () => mediaQuery.removeEventListener('change', handleChange)
-  }, [])
-
-  // 4. Compute effective theme: if 'auto', use OS preference; otherwise use user choice
-  const effectiveTheme = theme === 'auto' ? systemTheme : theme
-
-  // 5. Update user preference and persist to localStorage
   const setTheme = (newTheme) => {
-    if (newTheme !== 'light' && newTheme !== 'dark' && newTheme !== 'auto') return
+    if (newTheme !== 'glitch' && newTheme !== 'dark' && newTheme !== 'light') return
     setThemeState(newTheme)
+    setThemeStyleState(newTheme === 'glitch' ? 'glitch' : 'classic')
     try {
       localStorage.setItem(STORAGE_KEY, newTheme)
+      localStorage.setItem(LEGACY_STORAGE_KEY, newTheme)
     } catch (e) {
       console.warn('Unable to save theme to localStorage', e)
     }
   }
 
-  // 6. Sync data-theme attribute on document root for CSS variables
+  const setThemeStyle = (newStyle) => {
+    if (newStyle === 'glitch') {
+      setTheme('glitch')
+    } else if (newStyle === 'classic') {
+      setTheme('dark')
+    }
+  }
+
+  const effectiveTheme = theme // 'glitch' | 'dark' | 'light'
+
+  // 2. Sync root attributes for CSS variables and meta theme-color
   useEffect(() => {
     const root = document.documentElement
     root.setAttribute('data-theme', effectiveTheme)
-    root.setAttribute('data-appearance', theme)
-    root.style.colorScheme = effectiveTheme
-  }, [effectiveTheme, theme])
+    root.setAttribute('data-appearance', effectiveTheme === 'light' ? 'light' : 'dark')
+    root.setAttribute('data-theme-style', effectiveTheme === 'glitch' ? 'glitch' : 'classic')
+
+    const isLightMode = effectiveTheme === 'light'
+    root.style.colorScheme = isLightMode ? 'light' : 'dark'
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]')
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isLightMode ? '#EEF1F7' : '#04050A')
+    }
+
+    // Enable smooth 200ms transitions only after initial render
+    const timer = setTimeout(() => {
+      root.classList.add('theme-transition')
+    }, 100)
+
+    return () => clearTimeout(timer)
+  }, [effectiveTheme])
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, effectiveTheme, systemTheme }}>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        setTheme,
+        effectiveTheme,
+        isLight: effectiveTheme === 'light',
+        isGlitch: effectiveTheme === 'glitch',
+        themeStyle,
+        setThemeStyle,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   )
