@@ -1,8 +1,8 @@
 /**
  * profileData.js
  * Centralized data layer for Developer Profile, About Me, and Resume credentials.
- * Strictly synchronized with authentic resume (Rijvan Khan, MERN Stack Developer):
- * - public/Rijvaan_Khan_Resume.pdf
+ * Strictly synchronized with current resume (Rijvan Khan, MERN Stack Developer):
+ * - public/Rijvan_Khan_Resume.pdf / public/Rijvaan_Khan_Resume.pdf
  * - public/Note.txt
  */
 
@@ -18,30 +18,30 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/rijvaan-khan-8884291b7',
   resumePath: './Rijvan_Khan_Resume.pdf',
 
-  // Professional summary directly from authentic resume
+  // Professional summary directly from current resume
   summary:
-    'Full-Stack MERN Developer who builds and deploys production-style web applications with React, TypeScript, Node.js, Express, and MongoDB. Experienced in REST API design, secure authentication (JWT, Google OAuth), payment integration, automated testing, and resilient system design. Shipped three full-stack products: an incident management platform, a creator-support platform, and an AI search assistant.',
+    'Full-Stack MERN Developer who builds and deploys production-style web applications with React, TypeScript, Node.js, Express, and MongoDB. Experienced in REST API design, secure authentication (JWT, Google OAuth), payment integration, automated testing. Shipped three full-stack products: an incident management platform, a creator-support platform, and an AI search assistant.',
 
   // Structured narrative communicating developer profile, stack, passion, and direction
   about: {
     developerType:
       'Full-Stack MERN Developer who builds and deploys production-style web applications with React, TypeScript, Node.js, Express, and MongoDB.',
     technologies:
-      'Skilled in REST API design, secure authentication (JWT, Google OAuth), payment integration, automated testing, and resilient system design.',
+      'Experienced in REST API design, secure authentication (JWT, Google OAuth), payment integration, automated testing, and resilient system design.',
     enjoyBuilding:
-      'Shipped three full-stack products: an incident management platform (Resolver), a creator-support platform (SupportMe), and a real-time AI search assistant (Intelexx AI).',
+      'Shipped three full-stack products: an incident management platform (Resolver), a creator-support platform (SupportMe), and an AI search assistant (Intelexx AI).',
     learningAndInterests:
-      'Focused on high-performance systems, in-memory rules engines, fail-open architectures, and automated testing with Vitest.',
+      'Built a backend visualization web application placing 4th in a hackathon (June 2026) and completed KODR Bootcamp: Full Stack Development and DSA at Sheryians Coding School.',
   },
 
   // Current focus points aligned with resume projects and continuous growth
   currentFocus: {
     building: 'Resolver AI-powered incident management platform & SupportMe creator support platform',
-    learning: 'High-throughput stream processing, distributed caching & LLM security guardrails',
-    exploring: 'Fail-open system resilience, rules engines & microservice architectures',
+    learning: 'High-throughput stream processing, Redis/BullMQ queues & LLM security guardrails',
+    exploring: 'Fail-open system resilience, rules engines & interactive backend visualization tools',
   },
 
-  // Technical skills organized into authentic resume sections
+  // Technical skills organized into exact resume sections
   skills: {
     languages: {
       category: 'Languages',
@@ -110,7 +110,7 @@ export const PROFILE = {
     },
   },
 
-  // Authentic projects directly from resume
+  // Featured projects directly from current resume
   projects: [
     {
       name: 'Resolver',
@@ -118,7 +118,7 @@ export const PROFILE = {
       year: '2026',
       liveUrl: 'https://resolver-orcin.vercel.app/dashboard',
       technologies: [
-        'React',
+        'React.js',
         'TypeScript',
         'Node.js',
         'Express.js',
@@ -143,7 +143,7 @@ export const PROFILE = {
       year: '2026',
       liveUrl: 'https://support-me000.vercel.app/dashboard',
       technologies: [
-        'React',
+        'React.js',
         'TypeScript',
         'Tailwind CSS',
         'Redux Toolkit',
@@ -163,7 +163,7 @@ export const PROFILE = {
       tagline: 'Real-Time AI Search Assistant',
       year: '2026',
       technologies: [
-        'React',
+        'React.js',
         'Node.js',
         'Express.js',
         'MongoDB',
@@ -181,21 +181,36 @@ export const PROFILE = {
     },
   ],
 
-  // Authentic experience from resume
+  // Hackathon achievement & team collaboration experience from current resume
   experience: [
     {
-      period: 'April 2026',
-      role: 'Frontend Developer & Tester',
+      period: 'June 2026',
+      role: 'Fullstack Developer & Tester – 4th Place at Hackathon Project',
       company: 'Hackathon Project',
-      type: 'Team Collaboration Project | React.js, JavaScript, GitHub',
+      type: 'Team Collaboration Project | React.js, Node.js, MongoDB, ReactFlow, Gemini API, Monaco Editor',
       achievements: [
-        'Collaborated with a team to build a responsive web application during a hackathon using reusable React.js components.',
-        'Tested features, identified UI bugs, and improved usability and responsiveness.',
+        'Collaborated with a team to build a Backend visualization web application during a hackathon using React window library.',
+        'Tested features, identified bugs and edge cases, and improved functionality and presented it as a live demo.',
       ],
     },
   ],
 
-  // Academic Education
+  // Achievements section for About Timeline & Browser Resume view
+  achievements: [
+    {
+      title: 'Fullstack Developer & Tester – 4th Place at Hackathon Project',
+      rank: '4th Place · June 2026',
+      project: 'Team Collaboration Project | React.js, Node.js, MongoDB, ReactFlow, Gemini API, Monaco Editor',
+      prize: 'Backend visualization web app built with React window library & presented in live demo',
+      period: 'June 2026',
+      highlights: [
+        'Collaborated with a team to build a Backend visualization web application during a hackathon using React window library.',
+        'Tested features, identified bugs and edge cases, and improved functionality and presented it as a live demo.',
+      ],
+    },
+  ],
+
+  // Academic Education directly from current resume
   education: [
     {
       institution: 'P.G. College, Guna',
@@ -203,11 +218,14 @@ export const PROFILE = {
       score: 'Graduated: 2026',
       period: 'Graduated: 2026',
     },
+  ],
+
+  // Certifications directly from current resume
+  certifications: [
     {
-      institution: 'Malwa Institute of Technology, Indore',
-      degree: 'B.Tech, Computer Science and Engineering',
-      score: '2022 – 2023',
-      period: '2022 – 2023',
+      title: 'KODR Bootcamp: Full Stack Development and Data Structures & Algorithms',
+      issuer: 'Sheryians Coding School',
+      status: 'Certified',
     },
   ],
 }

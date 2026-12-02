@@ -330,25 +330,29 @@ const Cli = ({ windowName, setWindowState, toggleMaximize, isMaximized, bringToF
     },
 
     experience: {
-      description: 'View work experience and education.',
+      description: 'View achievements, education, and certifications.',
       usage: 'experience',
       fn: () => (
         <div className="terminal-experience">
-          <div className="terminal-section-title">Professional Experience</div>
+          <div className="terminal-section-title">Achievements</div>
           <div className="exp-card">
             <div className="exp-top">
-              <span className="exp-role">Frontend Developer & Tester</span>
-              <span className="exp-org">Hackathon Project</span>
-              <span className="exp-time">April 2026</span>
+              <span className="exp-role">Fullstack Developer & Tester – 4th Place at Hackathon Project</span>
+              <span className="exp-org">Team Collaboration Project · React.js, Node.js, MongoDB, ReactFlow, Gemini API, Monaco Editor</span>
+              <span className="exp-time">June 2026</span>
             </div>
-            <div className="exp-bullet">• Collaborated with a team to build a responsive web application during a hackathon using reusable React.js components</div>
-            <div className="exp-bullet">• Tested features, identified UI bugs, and improved usability and responsiveness</div>
+            <div className="exp-bullet">• Collaborated with a team to build a Backend visualization web application during a hackathon using React window library</div>
+            <div className="exp-bullet">• Tested features, identified bugs and edge cases, and improved functionality and presented it as a live demo</div>
           </div>
 
           <div className="terminal-section-title" style={{ marginTop: '12px' }}>Education</div>
           <div className="exp-card">
             <div className="exp-bullet">• <strong>P.G. College, Guna</strong> — B.A. (Arts) (Graduated: 2026)</div>
-            <div className="exp-bullet">• <strong>Malwa Institute of Technology, Indore</strong> — B.Tech, Computer Science and Engineering (2022 – 2023)</div>
+          </div>
+
+          <div className="terminal-section-title" style={{ marginTop: '12px' }}>Certifications</div>
+          <div className="exp-card">
+            <div className="exp-bullet">• <strong>KODR Bootcamp: Full Stack Development and Data Structures & Algorithms</strong> — Sheryians Coding School</div>
           </div>
         </div>
       ),

@@ -76,9 +76,9 @@ const BrowserResumePage = ({ onNavigate, onOpenApp }) => {
         </section>
       )}
 
-      {/* Experience */}
-      <section className="resume-sub-section" aria-label="Professional Experience">
-        <h3 className="section-title"><i className="ri-briefcase-line" /> Professional Experience</h3>
+      {/* Achievements */}
+      <section className="resume-sub-section" aria-label="Achievements">
+        <h3 className="section-title"><i className="ri-trophy-line" /> Achievements</h3>
         <div className="resume-experience-list">
           {PROFILE.experience.map((exp, idx) => (
             <div key={idx} className="resume-exp-item">

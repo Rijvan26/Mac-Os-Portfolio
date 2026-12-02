@@ -13,7 +13,7 @@
 // 1. PROFESSIONAL SUMMARY
 // --------------------------------------------------
 
-const PROFESSIONAL_SUMMARY = `Full-Stack MERN Developer who builds and deploys production-style web applications with React, TypeScript, Node.js, Express, and MongoDB. Experienced in REST API design, secure authentication (JWT, Google OAuth), payment integration, automated testing, and resilient system design. Shipped three full-stack products: an incident management platform, a creator-support platform, and an AI search assistant.`;
+const PROFESSIONAL_SUMMARY = `Full-Stack MERN Developer who builds and deploys production-style web applications with React, TypeScript, Node.js, Express, and MongoDB. Experienced in REST API design, secure authentication (JWT, Google OAuth), payment integration, automated testing. Shipped three full-stack products: an incident management platform, a creator-support platform, and an AI search assistant.`;
 
 // --------------------------------------------------
 // 2. TECHNICAL SKILLS & STACK
@@ -146,25 +146,25 @@ const featuredProjects: ProjectItem[] = [
 ];
 
 // --------------------------------------------------
-// 4. PROFESSIONAL EXPERIENCE
+// 4. ACHIEVEMENTS
 // --------------------------------------------------
 
-class ProfessionalHistory {
+class Achievements {
   /**
    * HACKATHON PROJECT
-   * @period April 2026
-   * @role Frontend Developer & Tester
-   * @team Team Collaboration Project | React.js, JavaScript, GitHub
+   * @period June 2026
+   * @role Fullstack Developer & Tester – 4th Place at Hackathon Project
+   * @team Team Collaboration Project | React.js, Node.js, MongoDB, ReactFlow, Gemini API, Monaco Editor
    */
   public async HackathonProject() {
-    const role = "Frontend Developer & Tester";
+    const role = "Fullstack Developer & Tester – 4th Place at Hackathon Project";
     const event = "Hackathon Project";
-    const period = "April 2026";
-    const type = "Team Collaboration Project | React.js, JavaScript, GitHub";
+    const period = "June 2026";
+    const type = "Team Collaboration Project | React.js, Node.js, MongoDB, ReactFlow, Gemini API, Monaco Editor";
 
     const achievements = [
-      "Collaborated with a team to build a responsive web application during a hackathon using reusable React.js components.",
-      "Tested features, identified UI bugs, and improved usability and responsiveness."
+      "Collaborated with a team to build a Backend visualization web application during a hackathon using React window library.",
+      "Tested features, identified bugs and edge cases, and improved functionality and presented it as a live demo."
     ];
 
     return { role, event, period, type, achievements };
@@ -172,7 +172,7 @@ class ProfessionalHistory {
 }
 
 // --------------------------------------------------
-// 5. EDUCATION
+// 5. EDUCATION & CERTIFICATIONS
 // --------------------------------------------------
 
 const education = [
@@ -180,12 +180,11 @@ const education = [
     institution: "P.G. College, Guna",
     degree: "B.A. (Arts)",
     period: "Graduated: 2026"
-  },
-  {
-    institution: "Malwa Institute of Technology, Indore",
-    degree: "B.Tech, Computer Science and Engineering",
-    period: "2022 – 2023"
   }
 ];
 
-export default new ProfessionalHistory();
+const certifications = [
+  "KODR Bootcamp: Full Stack Development and Data Structures & Algorithms – Sheryians Coding School"
+];
+
+export default new Achievements();
