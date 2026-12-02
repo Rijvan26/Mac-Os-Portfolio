@@ -34,16 +34,6 @@ export const wallpapers = [
     description: 'Dynamic silk wallpaper shifting smoothly between light and dark variants with theme'
   },
   {
-    id: 'nature-peaks',
-    name: 'Sonoma Peaks',
-    category: 'Nature',
-    themeStyle: 'classic',
-    Component: ImageWallpaper,
-    thumbnail: '/wallpapers/nature-peaks.jpg',
-    src: '/wallpapers/nature-peaks.jpg',
-    description: 'Misty mountain valleys and golden sunset peaks'
-  },
-  {
     id: 'light-waves',
     name: 'Silk Waves',
     category: 'Minimal Light',

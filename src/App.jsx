@@ -1,29 +1,16 @@
-import { useState, useEffect } from 'react'
+import { Suspense, lazy, useState, useEffect } from 'react'
 import "./app.scss"
 import { ThemeProvider } from './context/ThemeContext'
 import { GlitchProvider } from './context/GlitchContext'
 import { WallpaperProvider, useWallpaper } from './context/WallpaperContext'
 import Dock from './components/Dock'
 import Nav from './components/Nav'
-import Github from './components/Window/Github'
-import Note from './components/Note'
-import Resume from './components/Window/Resume'
-import Spotify from './components/Window/Spotify'
-import Snake from './components/Window/Snake'
-import Cli from './components/Window/Cli'
-import Calender from './components/Window/Calender'
-import Settings from './components/Window/Settings'
-import Browser from './components/Window/Browser'
-import Contact from './components/Window/Contact'
-import Spotlight from './components/Spotlight/Spotlight'
 import PortfolioBootScreen from './components/Boot/PortfolioBootScreen'
-import MobileHomeScreen from './components/Mobile/MobileHomeScreen'
 import LockScreen from './components/LockScreen/LockScreen'
-import FirstVisitTour from './components/Tour/FirstVisitTour'
-import MobileDesktopModal from './components/MobileNotice/MobileDesktopModal'
 
 // Glitch Reality UI Components
 import GlitchText from './components/Glitch/GlitchText'
+import GlitchDivider from './components/Glitch/GlitchDivider'
 import CursorGlow from './components/Glitch/CursorGlow'
 import { HERO_PROFILE } from './data/profile'
 import { useIsMobile } from './hooks/useIsMobile'
@@ -31,7 +18,23 @@ import { useIsMobile } from './hooks/useIsMobile'
 // Dedicated Swappable Wallpaper System
 import Wallpaper from './wallpapers/Wallpaper'
 import MobilePortraitStage from './wallpapers/MobilePortraitStage'
-import WallpaperPicker from './wallpapers/WallpaperPicker'
+
+// Lazy-loaded application windows & secondary overlays (keeps boot chunk lean)
+const MobileHomeScreen = lazy(() => import('./components/Mobile/MobileHomeScreen'))
+const Github = lazy(() => import('./components/Window/Github'))
+const Note = lazy(() => import('./components/Note'))
+const Resume = lazy(() => import('./components/Window/Resume'))
+const Spotify = lazy(() => import('./components/Window/Spotify'))
+const Snake = lazy(() => import('./components/Window/Snake'))
+const Cli = lazy(() => import('./components/Window/Cli'))
+const Calender = lazy(() => import('./components/Window/Calender'))
+const Settings = lazy(() => import('./components/Window/Settings'))
+const Browser = lazy(() => import('./components/Window/Browser'))
+const Contact = lazy(() => import('./components/Window/Contact'))
+const Spotlight = lazy(() => import('./components/Spotlight/Spotlight'))
+const FirstVisitTour = lazy(() => import('./components/Tour/FirstVisitTour'))
+const MobileDesktopModal = lazy(() => import('./components/MobileNotice/MobileDesktopModal'))
+const WallpaperPicker = lazy(() => import('./wallpapers/WallpaperPicker'))
 
 const WINDOW_KEYS = ['github', 'note', 'resume', 'spotify', 'snake', 'cli', 'calender', 'settings', 'browser', 'contact']
 
@@ -333,9 +336,10 @@ function AppContent() {
               <span className="status-pill-text">{HERO_PROFILE.availabilityText}</span>
             </div>
 
-            {/* 2. Welcome label */}
+            {/* 2. Prompt label */}
             <span className="hero-welcome choreo-item choreo-label">
-              {HERO_PROFILE.welcomeLabel}
+              <GlitchText text={HERO_PROFILE.welcomeLabel}>{HERO_PROFILE.welcomeLabel}</GlitchText>
+              <span className="hero-prompt-cursor" aria-hidden="true" />
             </span>
 
             {/* 3. Glitch Title */}
@@ -345,7 +349,7 @@ function AppContent() {
 
             {/* 4. Role Tag */}
             <div className="hero-tag choreo-item choreo-tag">
-              <span>{HERO_PROFILE.roleTag}</span>
+              <GlitchText text={HERO_PROFILE.roleTag}>{HERO_PROFILE.roleTag}</GlitchText>
             </div>
 
             {/* 5. Intro Line */}
@@ -361,9 +365,8 @@ function AppContent() {
                   className="hero-btn hero-btn-primary"
                   onClick={() => openApp('github')}
                 >
-                  <i className="ri-folder-line" aria-hidden="true" />
                   <span>View projects</span>
-                  <i className="ri-arrow-right-line btn-arrow-icon" aria-hidden="true" />
+                  <span className="btn-arrow-icon" aria-hidden="true">→</span>
                 </button>
 
                 <a
@@ -373,7 +376,6 @@ function AppContent() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <i className="ri-download-line" aria-hidden="true" />
                   <span>Resume</span>
                 </a>
 
@@ -382,7 +384,6 @@ function AppContent() {
                   className="hero-btn hero-btn-outlined"
                   onClick={() => openApp('contact')}
                 >
-                  <i className="ri-mail-send-line" aria-hidden="true" />
                   <span>Contact</span>
                 </button>
               </div>
@@ -404,9 +405,9 @@ function AppContent() {
               </div>
             </div>
 
-            {/* 7. Divider + 3-column Stats Row */}
+            {/* 7. Animated Glitch Divider + 3-column Stats Row */}
             <div className="hero-stats-block choreo-item choreo-stats">
-              <div className="hero-divider" aria-hidden="true" />
+              <GlitchDivider />
               <div className="hero-stats-row">
                 {HERO_PROFILE.stats.map((stat) => (
                   <div key={stat.label} className="hero-stat-item">
@@ -455,155 +456,163 @@ function AppContent() {
         />
 
         {/* Mobile App Drawer Sheet */}
-        <MobileHomeScreen
-          openApp={openApp}
-          windowState={windowState}
-          isDrawerOpen={mobileDrawerOpen}
-          setIsDrawerOpen={setMobileDrawerOpen}
-        />
+        {isMobile && (
+          <Suspense fallback={null}>
+            <MobileHomeScreen
+              openApp={openApp}
+              windowState={windowState}
+              isDrawerOpen={mobileDrawerOpen}
+              setIsDrawerOpen={setMobileDrawerOpen}
+            />
+          </Suspense>
+        )}
 
         {/* Windows */}
-        {windowState.github && (
-          <Github 
-            windowName="github" 
-            setWindowState={setWindowState} 
-            toggleMaximize={toggleMaximize} 
-            isMaximized={windowState.githubMaximized}
-            isMinimized={windowState.githubMinimized}
-            isFocused={focusedWindow === 'github'}
-            zIndex={getZIndex('github')}
-            bringToFront={bringToFront}
-          />
-        )}
-        
-        {windowState.note && (
-          <Note 
-            windowName="note" 
-            setWindowState={setWindowState} 
-            toggleMaximize={toggleMaximize} 
-            isMaximized={windowState.noteMaximized}
-            isMinimized={windowState.noteMinimized}
-            isFocused={focusedWindow === 'note'}
-            zIndex={getZIndex('note')}
-            bringToFront={bringToFront}
-          />
-        )}
-        
-        {windowState.resume && (
-          <Resume 
-            windowName="resume" 
-            setWindowState={setWindowState} 
-            toggleMaximize={toggleMaximize} 
-            isMaximized={windowState.resumeMaximized}
-            isMinimized={windowState.resumeMinimized}
-            isFocused={focusedWindow === 'resume'}
-            zIndex={getZIndex('resume')}
-            bringToFront={bringToFront}
-          />
-        )}
-        
-        {windowState.spotify && (
-          <Spotify 
-            windowName="spotify" 
-            setWindowState={setWindowState} 
-            toggleMaximize={toggleMaximize} 
-            isMaximized={windowState.spotifyMaximized}
-            isMinimized={windowState.spotifyMinimized}
-            isFocused={focusedWindow === 'spotify'}
-            zIndex={getZIndex('spotify')}
-            bringToFront={bringToFront}
-          />
-        )}
-        
-        {windowState.snake && (
-          <Snake 
-            windowName="snake" 
-            setWindowState={setWindowState} 
-            toggleMaximize={toggleMaximize} 
-            isMaximized={windowState.snakeMaximized}
-            isMinimized={windowState.snakeMinimized}
-            isFocused={focusedWindow === 'snake'}
-            zIndex={getZIndex('snake')}
-            bringToFront={bringToFront}
-          />
-        )}
-        
-        {windowState.cli && (
-          <Cli 
-            windowName="cli" 
-            setWindowState={setWindowState} 
-            toggleMaximize={toggleMaximize} 
-            isMaximized={windowState.cliMaximized}
-            isMinimized={windowState.cliMinimized}
-            isFocused={focusedWindow === 'cli'}
-            zIndex={getZIndex('cli')}
-            bringToFront={bringToFront}
-          />
-        )}
+        <Suspense fallback={null}>
+          {windowState.github && (
+            <Github 
+              windowName="github" 
+              setWindowState={setWindowState} 
+              toggleMaximize={toggleMaximize} 
+              isMaximized={windowState.githubMaximized}
+              isMinimized={windowState.githubMinimized}
+              isFocused={focusedWindow === 'github'}
+              zIndex={getZIndex('github')}
+              bringToFront={bringToFront}
+            />
+          )}
+          
+          {windowState.note && (
+            <Note 
+              windowName="note" 
+              setWindowState={setWindowState} 
+              toggleMaximize={toggleMaximize} 
+              isMaximized={windowState.noteMaximized}
+              isMinimized={windowState.noteMinimized}
+              isFocused={focusedWindow === 'note'}
+              zIndex={getZIndex('note')}
+              bringToFront={bringToFront}
+            />
+          )}
+          
+          {windowState.resume && (
+            <Resume 
+              windowName="resume" 
+              setWindowState={setWindowState} 
+              toggleMaximize={toggleMaximize} 
+              isMaximized={windowState.resumeMaximized}
+              isMinimized={windowState.resumeMinimized}
+              isFocused={focusedWindow === 'resume'}
+              zIndex={getZIndex('resume')}
+              bringToFront={bringToFront}
+            />
+          )}
+          
+          {windowState.spotify && (
+            <Spotify 
+              windowName="spotify" 
+              setWindowState={setWindowState} 
+              toggleMaximize={toggleMaximize} 
+              isMaximized={windowState.spotifyMaximized}
+              isMinimized={windowState.spotifyMinimized}
+              isFocused={focusedWindow === 'spotify'}
+              zIndex={getZIndex('spotify')}
+              bringToFront={bringToFront}
+            />
+          )}
+          
+          {windowState.snake && (
+            <Snake 
+              windowName="snake" 
+              setWindowState={setWindowState} 
+              toggleMaximize={toggleMaximize} 
+              isMaximized={windowState.snakeMaximized}
+              isMinimized={windowState.snakeMinimized}
+              isFocused={focusedWindow === 'snake'}
+              zIndex={getZIndex('snake')}
+              bringToFront={bringToFront}
+            />
+          )}
+          
+          {windowState.cli && (
+            <Cli 
+              windowName="cli" 
+              setWindowState={setWindowState} 
+              toggleMaximize={toggleMaximize} 
+              isMaximized={windowState.cliMaximized}
+              isMinimized={windowState.cliMinimized}
+              isFocused={focusedWindow === 'cli'}
+              zIndex={getZIndex('cli')}
+              bringToFront={bringToFront}
+            />
+          )}
 
-        {windowState.calender && (
-          <Calender 
-            windowName="calender" 
-            setWindowState={setWindowState} 
-            toggleMaximize={toggleMaximize} 
-            isMaximized={windowState.calenderMaximized}
-            isMinimized={windowState.calenderMinimized}
-            isFocused={focusedWindow === 'calender'}
-            zIndex={getZIndex('calender')}
-            bringToFront={bringToFront}
-          />
-        )}
+          {windowState.calender && (
+            <Calender 
+              windowName="calender" 
+              setWindowState={setWindowState} 
+              toggleMaximize={toggleMaximize} 
+              isMaximized={windowState.calenderMaximized}
+              isMinimized={windowState.calenderMinimized}
+              isFocused={focusedWindow === 'calender'}
+              zIndex={getZIndex('calender')}
+              bringToFront={bringToFront}
+            />
+          )}
 
-        {windowState.settings && (
-          <Settings 
-            windowName="settings" 
-            setWindowState={setWindowState} 
-            toggleMaximize={toggleMaximize} 
-            isMaximized={windowState.settingsMaximized}
-            isMinimized={windowState.settingsMinimized}
-            isFocused={focusedWindow === 'settings'}
-            zIndex={getZIndex('settings')}
-            bringToFront={bringToFront}
-          />
-        )}
+          {windowState.settings && (
+            <Settings 
+              windowName="settings" 
+              setWindowState={setWindowState} 
+              toggleMaximize={toggleMaximize} 
+              isMaximized={windowState.settingsMaximized}
+              isMinimized={windowState.settingsMinimized}
+              isFocused={focusedWindow === 'settings'}
+              zIndex={getZIndex('settings')}
+              bringToFront={bringToFront}
+            />
+          )}
 
-        {windowState.browser && (
-          <Browser 
-            windowName="browser" 
-            setWindowState={setWindowState} 
-            toggleMaximize={toggleMaximize} 
-            isMaximized={windowState.browserMaximized}
-            isMinimized={windowState.browserMinimized}
-            isFocused={focusedWindow === 'browser'}
-            zIndex={getZIndex('browser')}
-            bringToFront={bringToFront}
-          />
-        )}
+          {windowState.browser && (
+            <Browser 
+              windowName="browser" 
+              setWindowState={setWindowState} 
+              toggleMaximize={toggleMaximize} 
+              isMaximized={windowState.browserMaximized}
+              isMinimized={windowState.browserMinimized}
+              isFocused={focusedWindow === 'browser'}
+              zIndex={getZIndex('browser')}
+              bringToFront={bringToFront}
+            />
+          )}
 
-        {windowState.contact && (
-          <Contact 
-            windowName="contact" 
-            setWindowState={setWindowState} 
-            toggleMaximize={toggleMaximize} 
-            isMaximized={windowState.contactMaximized}
-            isMinimized={windowState.contactMinimized}
-            isFocused={focusedWindow === 'contact'}
-            zIndex={getZIndex('contact')}
-            bringToFront={bringToFront}
-          />
-        )}
+          {windowState.contact && (
+            <Contact 
+              windowName="contact" 
+              setWindowState={setWindowState} 
+              toggleMaximize={toggleMaximize} 
+              isMaximized={windowState.contactMaximized}
+              isMinimized={windowState.contactMinimized}
+              isFocused={focusedWindow === 'contact'}
+              zIndex={getZIndex('contact')}
+              bringToFront={bringToFront}
+            />
+          )}
 
-        {/* Spotlight Search */}
-        <Spotlight 
-          isOpen={spotlightOpen} 
-          onClose={() => setSpotlightOpen(false)} 
-          openApp={openApp}
-        />
+          {/* Spotlight Search */}
+          <Spotlight 
+            isOpen={spotlightOpen} 
+            onClose={() => setSpotlightOpen(false)} 
+            openApp={openApp}
+          />
+        </Suspense>
       </main>
       )}
 
       {/* Wallpaper Picker Modal Studio */}
-      <WallpaperPicker />
+      <Suspense fallback={null}>
+        <WallpaperPicker />
+      </Suspense>
 
       {/* Security Access Lock Screen */}
       <LockScreen 
@@ -612,10 +621,18 @@ function AppContent() {
       />
 
       {/* First-Visit Interactive Coach Marks Tour */}
-      <FirstVisitTour isHomeActive={!isBooting && !isLocked} />
+      {!isBooting && !isLocked && (
+        <Suspense fallback={null}>
+          <FirstVisitTour isHomeActive />
+        </Suspense>
+      )}
 
       {/* Mobile Modal: Open on Desktop (only after unlock) */}
-      {!isBooting && !isLocked && <MobileDesktopModal />}
+      {!isBooting && !isLocked && (
+        <Suspense fallback={null}>
+          <MobileDesktopModal />
+        </Suspense>
+      )}
 
       {/* Glitch Boot Terminal */}
       {isBooting && (

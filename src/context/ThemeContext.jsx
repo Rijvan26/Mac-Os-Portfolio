@@ -40,7 +40,7 @@ export const ThemeProvider = ({ children }) => {
   const setThemeStyle = (newStyle) => {
     if (newStyle === 'glitch') {
       setTheme('glitch')
-    } else if (newStyle === 'classic') {
+    } else if (newStyle === 'classic' && theme === 'glitch') {
       setTheme('dark')
     }
   }
@@ -59,7 +59,10 @@ export const ThemeProvider = ({ children }) => {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', isLightMode ? '#EEF1F7' : '#04050A')
+      metaTheme.setAttribute(
+        'content',
+        isLightMode ? '#EEF1F7' : effectiveTheme === 'glitch' ? '#030705' : '#04050A'
+      )
     }
 
     // Enable smooth 200ms transitions only after initial render

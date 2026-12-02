@@ -1,0 +1,284 @@
+/* ==========================================================================
+   GlitchDivider — Animated Signal & Chromatic Glitch Divider
+   Matches the left portrait particle/glitch pulse timing & emerald/crimson palette.
+   GPU-composited (transform + opacity only). Static 1px line outside Glitch mode.
+   ========================================================================== */
+
+.hero-divider {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  overflow: visible;
+}
+
+.hero-divider-static {
+  background: var(--border);
+}
+
+.hero-divider-glitch {
+  height: 2px;
+  clip-path: inset(-4px 0 -4px 0);
+
+  .glitch-divider-base {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(var(--accent-rgb), 0.42) 0%,
+      rgba(var(--accent-rgb), 0.24) 45%,
+      rgba(var(--accent-rgb), 0.14) 85%,
+      transparent 100%
+    );
+  }
+
+  // Left-to-right scanning energy packet fading toward the right end
+  .glitch-divider-beam {
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 34%;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(var(--accent-rgb), 0.45) 35%,
+      #e6fff2 70%,
+      var(--accent) 88%,
+      transparent 100%
+    );
+    box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.45);
+    will-change: transform, opacity;
+    animation: heroDividerScan 3.4s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+  }
+
+  // Stepped chromatic RGB tear shards (crimson & neon emerald)
+  .glitch-divider-tear {
+    position: absolute;
+    top: 0;
+    height: 1.5px;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .glitch-divider-red {
+    left: 8%;
+    width: 28%;
+    background: linear-gradient(90deg, transparent, var(--glitch-red) 35%, var(--glitch-red) 70%, transparent);
+    opacity: 0;
+    animation: heroDividerGlitchRed 4.6s steps(1) infinite;
+  }
+
+  .glitch-divider-cyan {
+    left: 26%;
+    width: 32%;
+    background: linear-gradient(90deg, transparent, var(--glitch-cyan) 30%, #e6fff2 60%, transparent);
+    opacity: 0;
+    animation: heroDividerGlitchCyan 4.6s steps(1) infinite;
+  }
+
+  // Tiny drifting pixel fragments along the wire
+  .glitch-divider-spark {
+    position: absolute;
+    top: -1px;
+    height: 2px;
+    background: var(--accent);
+    will-change: transform, opacity;
+
+    &.spark-1 {
+      left: 0;
+      width: 6px;
+      animation: heroSparkDriftA 2.9s linear infinite;
+    }
+
+    &.spark-2 {
+      left: 0;
+      width: 4px;
+      background: #e6fff2;
+      animation: heroSparkDriftB 3.9s linear 0.9s infinite;
+    }
+
+    &.spark-3 {
+      left: 0;
+      width: 5px;
+      background: var(--glitch-red);
+      animation: heroSparkFlicker 4.6s steps(1) infinite;
+    }
+  }
+
+  &.glitch-level-low {
+    .glitch-divider-beam {
+      animation-duration: 4.8s;
+      opacity: 0.72;
+    }
+
+    .glitch-divider-red,
+    .glitch-divider-cyan,
+    .glitch-divider-spark.spark-3 {
+      animation-duration: 6.2s;
+    }
+
+    .glitch-divider-spark.spark-2 {
+      display: none;
+    }
+  }
+}
+
+[data-theme="dark"] .hero-divider-glitch,
+[data-theme="light"] .hero-divider-glitch,
+[data-glitch-intensity="off"] .hero-divider-glitch,
+[data-theme-style="classic"] .hero-divider-glitch {
+  height: 1px;
+
+  .glitch-divider-base {
+    background: var(--border);
+  }
+
+  .glitch-divider-beam,
+  .glitch-divider-tear,
+  .glitch-divider-spark {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-divider-glitch {
+    .glitch-divider-beam,
+    .glitch-divider-tear,
+    .glitch-divider-spark {
+      display: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes heroDividerScan {
+  0% {
+    transform: translate3d(-40%, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  72% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(310%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes heroDividerGlitchRed {
+  0%, 88%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  89% {
+    transform: translate3d(28%, -1.5px, 0) scaleX(1.3);
+    opacity: 0.85;
+  }
+  91% {
+    transform: translate3d(135%, 1px, 0) scaleX(0.7);
+    opacity: 0.75;
+  }
+  93% {
+    transform: translate3d(62%, -1px, 0) scaleX(1.1);
+    opacity: 0.9;
+  }
+  95% {
+    transform: translate3d(195%, 1.5px, 0) scaleX(0.5);
+    opacity: 0.65;
+  }
+  97% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes heroDividerGlitchCyan {
+  0%, 88%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  89.5% {
+    transform: translate3d(-18%, 1.5px, 0) scaleX(1.2);
+    opacity: 0.9;
+  }
+  91.5% {
+    transform: translate3d(95%, -1.5px, 0) scaleX(0.8);
+    opacity: 0.85;
+  }
+  94% {
+    transform: translate3d(18%, 1px, 0) scaleX(1.35);
+    opacity: 0.95;
+  }
+  96% {
+    transform: translate3d(150%, -1px, 0) scaleX(0.6);
+    opacity: 0.7;
+  }
+  97.5% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes heroSparkDriftA {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(480px, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes heroSparkDriftB {
+  0% {
+    transform: translate3d(20px, -1px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(490px, 1px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes heroSparkFlicker {
+  0%, 89%, 100% {
+    transform: translate3d(120px, 0, 0);
+    opacity: 0;
+  }
+  90% {
+    transform: translate3d(190px, -2px, 0);
+    opacity: 0.95;
+  }
+  92% {
+    transform: translate3d(340px, 2px, 0);
+    opacity: 0.85;
+  }
+  94% {
+    transform: translate3d(90px, -1px, 0);
+    opacity: 0.75;
+  }
+  96% {
+    opacity: 0;
+  }
+}

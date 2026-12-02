@@ -50,7 +50,7 @@
 
         .mobile-hero-title {
           font-family: var(--font-sans, sans-serif);
-          font-size: clamp(22px, 6.5vw, 32px);
+          font-size: clamp(28px, 8.2vw, 38px);
           font-weight: 700;
           letter-spacing: -0.02em;
           margin: 0 0 10px 0;
@@ -471,7 +471,33 @@
           .drawer-app-category {
             color: rgba(0, 0, 0, 0.5);
           }
+          .drawer-icon-box {
+            &.github img,
+            &.note img,
+            &.pdf img,
+            &.cli img,
+            &.calender img,
+            &.mail img,
+            &.snake img {
+              filter: invert(0.88);
+            }
+          }
         }
+      }
+    }
+  }
+}
+
+// Transparent app-drawer icon backgrounds in non-glitch wallpapers
+[data-theme-style="classic"] {
+  @media (max-width: 700px), (hover: none) and (pointer: coarse) {
+    .mobile-homescreen .app-drawer-sheet .drawer-apps-grid .drawer-app-tile .drawer-icon-box {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+
+      .icon-specular-glare {
+        display: none !important;
       }
     }
   }

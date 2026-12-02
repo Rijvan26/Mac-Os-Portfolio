@@ -89,56 +89,58 @@ const Settings = ({ windowName, setWindowState, toggleMaximize, isMaximized, ...
               <p>Customize the look of buttons, menus, windows, and dock.</p>
             </div>
 
-            <div 
-              className="appearance-grid" 
-              role="radiogroup" 
-              aria-label="Theme selection"
-            >
-              {APPEARANCE_OPTIONS.map((option) => {
-                const isSelected = theme === option.id
+            {effectiveTheme !== 'glitch' && (
+              <div 
+                className="appearance-grid" 
+                role="radiogroup" 
+                aria-label="Theme selection"
+              >
+                {APPEARANCE_OPTIONS.map((option) => {
+                  const isSelected = theme === option.id
 
-                return (
-                  <div
-                    key={option.id}
-                    className={`appearance-card ${option.id} ${isSelected ? 'selected' : ''}`}
-                    role="radio"
-                    aria-checked={isSelected}
-                    tabIndex={0}
-                    onClick={() => setTheme(option.id)}
-                    onKeyDown={(e) => handleThemeKeyDown(e, option.id)}
-                  >
-                    <div className="preview-container">
-                      <div className="preview-window">
-                        <div className="preview-titlebar">
-                          <span className="dot red" />
-                          <span className="dot yellow" />
-                          <span className="dot green" />
-                        </div>
-                        <div className="preview-body">
-                          <div className="preview-sidebar" />
-                          <div className="preview-main">
-                            <div className="preview-line" />
-                            <div className="preview-line short" />
+                  return (
+                    <div
+                      key={option.id}
+                      className={`appearance-card ${option.id} ${isSelected ? 'selected' : ''}`}
+                      role="radio"
+                      aria-checked={isSelected}
+                      tabIndex={0}
+                      onClick={() => setTheme(option.id)}
+                      onKeyDown={(e) => handleThemeKeyDown(e, option.id)}
+                    >
+                      <div className="preview-container">
+                        <div className="preview-window">
+                          <div className="preview-titlebar">
+                            <span className="dot red" />
+                            <span className="dot yellow" />
+                            <span className="dot green" />
+                          </div>
+                          <div className="preview-body">
+                            <div className="preview-sidebar" />
+                            <div className="preview-main">
+                              <div className="preview-line" />
+                              <div className="preview-line short" />
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="card-footer">
-                      <span className="radio-circle">
-                        {isSelected ? '●' : '○'}
-                      </span>
-                      <span className="card-title">{option.title}</span>
+                      <div className="card-footer">
+                        <span className="radio-circle">
+                          {isSelected ? '●' : '○'}
+                        </span>
+                        <span className="card-title">{option.title}</span>
+                      </div>
                     </div>
-                  </div>
-                )
-              })}
-            </div>
+                  )
+                })}
+              </div>
+            )}
 
             <div className="appearance-status">
               <i className="ri-information-line"></i>
               <span>
-                Active mode: <strong>{effectiveTheme === 'dark' ? 'Dark' : 'Light'}</strong>
+                Active mode: <strong>{effectiveTheme === 'glitch' ? 'Glitch' : effectiveTheme === 'dark' ? 'Dark' : 'Light'}</strong>
                 {theme === 'auto' && ` (matching system: ${systemTheme})`}
                 {' · '}
                 Style: <strong>{themeStyle === 'glitch' ? 'Glitch Reality' : 'Classic macOS'}</strong>

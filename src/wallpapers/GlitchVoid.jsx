@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import './glitchPortrait.scss'
 
-const AMBIENT_COLORS = ['#27e1ff', '#ff2d55', '#ffffff', '#9aa6ff', '#c9d3ff']
+const AMBIENT_COLORS = ['#00ff88', '#34d399', '#ff2d55', '#e6fff2', '#86efac']
 
 const GlitchVoid = ({ paused = false, reducedMotion = false, intensity = 'medium' }) => {
   const canvasRef = useRef(null)
@@ -69,10 +69,10 @@ const GlitchVoid = ({ paused = false, reducedMotion = false, intensity = 'medium
         ctx.fillRect(b.x, b.y, b.w, b.h)
       }
 
-      // Random cyan glitch scan slice
+      // Random hacker-green glitch scan slice
       if (!reducedMotion && Math.random() < 0.04) {
         ctx.globalAlpha = 0.25
-        ctx.fillStyle = '#27e1ff'
+        ctx.fillStyle = '#00ff88'
         ctx.fillRect(
           Math.random() * width * 0.4,
           Math.random() * height,

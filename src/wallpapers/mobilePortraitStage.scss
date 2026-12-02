@@ -1,7 +1,7 @@
 .mobile-portrait-stage {
   position: relative;
   width: 100%;
-  height: clamp(200px, 34dvh, 320px);
+  height: clamp(160px, 27dvh, 240px);
   min-width: 0;
   flex-shrink: 0;
   overflow: hidden;
@@ -18,9 +18,11 @@
     display: block;
     z-index: 1;
     pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
   }
 
-  // Soft bottom melt into --bg above hero card
+  // Transparent bottom container (portrait fade handled via canvas mask over theme gradient)
   .mobile-stage-bottom-blend {
     position: absolute;
     left: 0;
@@ -29,7 +31,7 @@
     height: 22%;
     z-index: 2;
     pointer-events: none;
-    background: linear-gradient(to bottom, transparent 0%, var(--bg) 96%);
+    background: transparent;
   }
 
   .mobile-tap-hint {
@@ -59,9 +61,9 @@
     pointer-events: none;
     padding: 3px 6px;
     border-radius: 4px;
-    background: rgba(4, 5, 10, 0.85);
-    border: 1px solid rgba(39, 225, 255, 0.35);
-    color: #27e1ff;
+    background: rgba(3, 7, 5, 0.86);
+    border: 1px solid rgba(0, 255, 136, 0.38);
+    color: #00ff88;
     font-family: var(--font-mono, monospace);
     font-size: 9px;
   }

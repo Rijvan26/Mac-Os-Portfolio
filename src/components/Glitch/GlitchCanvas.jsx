@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import './glitchCanvas.scss'
 
-const COLORS = ['#27e1ff', '#ff2d55', '#ffffff', '#a5d8ff', '#5ce1e6']
+const COLORS = ['#00ff88', '#34d399', '#ff2d55', '#e6fff2', '#6ee7b7']
 
 const GlitchCanvas = ({ opacity = 0.55 }) => {
   const canvasRef = useRef(null)
@@ -81,7 +81,7 @@ const GlitchCanvas = ({ opacity = 0.55 }) => {
     }
 
     const renderLoop = (time) => {
-      if (!lastTime || time - lastTime >= frameInterval) {
+      if (!document.hidden && (!lastTime || time - lastTime >= frameInterval)) {
         lastTime = time
         drawFrame()
       }

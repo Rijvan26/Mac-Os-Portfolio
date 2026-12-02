@@ -13,13 +13,13 @@ import './glitchPortrait.scss'
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const CFG = {
-  cell: { low: 7.5, med: 5.5, high: 4.5 },
+  cell: { low: 8.0, med: 6.2, high: 5.0 },
   assembleMs: 1150,
   burstEvery: [1000, 2600],
-  sparkRatio: 0.14,
-  maxSparks: 85,
+  sparkRatio: 0.28,
+  maxSparks: 210,
   lumMin: 26,
-  faceZoneStart: 0.63,
+  faceZoneStart: 0.0,
 }
 
 const UI_EXCLUDE_SELECTOR =
@@ -92,6 +92,7 @@ const GlitchPortrait = ({ src, paused = false, reducedMotion = false, intensity 
     let IH = 0
     let Dmax = 0
     let clipRect = { x: 0, y: 0, w: vw, h: vh }
+    let fadeStopX = vw
 
     // Tier & perf tracking
     let activeTier = isMobileVp
@@ -209,19 +210,29 @@ const GlitchPortrait = ({ src, paused = false, reducedMotion = false, intensity 
         IW = IH * 0.6149
         L = 0.05 * vw
         T = vh - IH
-        Dmax = 0.22 * vw
+        const heroEl =
+          document.querySelector('.desktop-hero') ||
+          document.querySelector('.lockscreen-content')
+        const heroLeft = heroEl
+          ? heroEl.getBoundingClientRect().left
+          : vw - Math.min(520, vw * 0.46) - vw * 0.06
+        fadeStopX = Math.max(L + IW + 48, heroLeft - 24)
+        Dmax = Math.min(0.22 * vw, Math.max(60, fadeStopX - (L + IW) + 20))
       } else {
         IH = Math.min(0.5 * vh, 1.15 * vw)
         IW = IH * 0.6149
         L = (vw - IW) * 0.5
         T = 0.07 * vh
+        fadeStopX = vw
         Dmax = Math.max(24, vw - (L + IW))
       }
 
-      // Clip tightly around portrait + right drift span (leaving room for +-48px glitch tears)
+      // Clip tightly around portrait + drift span, stopping before hero text block
       const clipLeft = Math.max(0, L - 52)
       const clipTop = Math.max(0, T - 4)
-      const clipRight = Math.min(vw, L + IW + Dmax * 1.28 + 52)
+      const clipRight = isMobileVp
+        ? Math.min(vw, L + IW + Dmax * 1.28 + 52)
+        : Math.min(fadeStopX, L + IW + Dmax * 1.28 + 52)
       const clipBottom = Math.min(vh, T + IH + 4)
       clipRect = {
         x: clipLeft,
@@ -338,6 +349,7 @@ const GlitchPortrait = ({ src, paused = false, reducedMotion = false, intensity 
         IH,
         Dmax,
         clipRect,
+        fadeStopX,
         assets,
         particles,
         burstState,

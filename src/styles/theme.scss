@@ -40,49 +40,54 @@
 
 /* --------------------------------------------------------------------------
    GLITCH THEME (:root, :root[data-theme="glitch"], [data-theme="glitch"]) - DEFAULT
-   Obsidian base (#04050A), neon cyber accents, high-tech glass & borders
+   Obsidian-emerald base (#030705), neon matrix-green hacker accents
    -------------------------------------------------------------------------- */
 :root,
 :root[data-theme="glitch"],
 [data-theme="glitch"] {
-  --bg: #04050A;
-  --wall-bg: #04050A;
-  --surface: rgba(8, 10, 20, 0.84);
-  --surface-2: #0E1220;
-  --surface-glass: rgba(8, 10, 20, 0.72);
-  --border: rgba(255, 255, 255, 0.14);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --text: #EEF0FF;
-  --text-muted: #A9B0C8;
-  --text-faint: #8088A3;
-  --accent: #27E1FF;
-  --accent-rgb: 39, 225, 255;
-  --on-accent: #04121C;
+  --bg: #030705;
+  --wall-bg: #030705;
+  --wall-gradient:
+    radial-gradient(ellipse 64% 58% at 24% 48%, rgba(0, 255, 136, 0.14) 0%, rgba(0, 255, 136, 0.04) 46%, transparent 74%),
+    radial-gradient(ellipse 56% 56% at 80% 42%, rgba(0, 198, 120, 0.12) 0%, rgba(8, 36, 22, 0.28) 46%, transparent 76%),
+    radial-gradient(ellipse 40% 36% at 88% 86%, rgba(255, 45, 85, 0.06) 0%, transparent 72%),
+    linear-gradient(135deg, #020504 0%, #06180F 50%, #020805 100%);
+  --surface: rgba(5, 13, 9, 0.86);
+  --surface-2: #091710;
+  --surface-glass: rgba(5, 13, 9, 0.74);
+  --border: rgba(0, 255, 136, 0.16);
+  --border-strong: rgba(0, 255, 136, 0.30);
+  --text: #E6FFF2;
+  --text-muted: #8EB8A2;
+  --text-faint: #5B826E;
+  --accent: #00FF88;
+  --accent-rgb: 0, 255, 136;
+  --on-accent: #02140A;
   --danger: #FF2D55;
   --danger-rgb: 255, 45, 85;
-  --success: #4ADE80;
-  --success-bg: rgba(74, 222, 128, 0.14);
-  --chip-bg: rgba(255, 255, 255, 0.07);
-  --chip-text: #C9D0E6;
-  --scrim: rgba(4, 5, 10, 0.6);
+  --success: #00FF88;
+  --success-bg: rgba(0, 255, 136, 0.14);
+  --chip-bg: rgba(0, 255, 136, 0.08);
+  --chip-text: #9FFFD0;
+  --scrim: rgba(3, 7, 5, 0.62);
   --glitch-red: #FF2D55;
-  --glitch-cyan: #27E1FF;
-  --term-bg: #0B0D14;
-  --term-text: #D7DBE8;
+  --glitch-cyan: #00FF88;
+  --term-bg: #040B07;
+  --term-text: #B8F5D4;
 
   // Visual consistency tokens
-  --overlay-chip-bg: rgba(8, 10, 20, 0.82);
-  --overlay-chip-text: #FFFFFF;
-  --overlay-chip-border: rgba(255, 255, 255, 0.18);
-  --dock-icon: #EEF0FF;
-  --icon-tile: #0E1220;
-  --accent-bg: rgba(39, 225, 255, 0.14);
+  --overlay-chip-bg: rgba(5, 13, 9, 0.84);
+  --overlay-chip-text: #E6FFF2;
+  --overlay-chip-border: rgba(0, 255, 136, 0.22);
+  --dock-icon: #E6FFF2;
+  --icon-tile: #091710;
+  --accent-bg: rgba(0, 255, 136, 0.14);
 
   // Semantic mapping & backward compatibility aliases
   --muted: var(--text-muted);
   --line: var(--border);
   --cyan: var(--accent);
-  --cyan-rgb: 39, 225, 255;
+  --cyan-rgb: 0, 255, 136;
   --red: var(--danger);
   --red-rgb: 255, 45, 85;
 
@@ -117,15 +122,15 @@
   --window-inactive-opacity: 0.95;
   --window-inactive-title: var(--text-muted);
 
-  --dock-bg: rgba(10, 14, 26, 0.28);
+  --dock-bg: rgba(6, 15, 10, 0.34);
   --dock-border: var(--border);
   --dock-shadow: var(--shadow-2);
-  --dock-inner-highlight: rgba(255, 255, 255, 0.08);
+  --dock-inner-highlight: rgba(0, 255, 136, 0.08);
   --dock-dot-color: var(--accent);
   --dock-dot-shadow: 0 0 6px var(--accent);
 
-  --tooltip-bg: #1B1F2B;
-  --tooltip-text: #FFFFFF;
+  --tooltip-bg: #08150E;
+  --tooltip-text: #E6FFF2;
   --tooltip-border: var(--border);
 
   --terminal-bg: var(--term-bg);
@@ -142,12 +147,12 @@
   --tag-border: var(--border);
   --tag-text: var(--chip-text);
 
-  --focus-ring: 0 0 0 2px rgba(39, 225, 255, 0.35);
+  --focus-ring: 0 0 0 2px rgba(0, 255, 136, 0.35);
 
   --scrollbar-thumb: var(--border-strong);
   --scrollbar-thumb-hover: var(--accent);
 
-  --desktop-bg-overlay: rgba(4, 5, 10, 0.72);
+  --desktop-bg-overlay: rgba(3, 7, 5, 0.72);
   --desktop-brightness: brightness(0.85) contrast(1.1);
 }
 
@@ -159,6 +164,10 @@
 [data-theme="dark"] {
   --bg: #04050A;
   --wall-bg: #04050A;
+  --wall-gradient:
+    radial-gradient(ellipse 64% 58% at 24% 46%, rgba(56, 189, 248, 0.15) 0%, rgba(56, 189, 248, 0.04) 48%, transparent 76%),
+    radial-gradient(ellipse 58% 58% at 78% 36%, rgba(99, 102, 241, 0.15) 0%, rgba(16, 24, 46, 0.36) 50%, transparent 78%),
+    linear-gradient(135deg, #04060D 0%, #0C152B 52%, #050914 100%);
   --surface: #0E121F;
   --surface-2: #161C30;
   --surface-glass: rgba(14, 18, 31, 0.78);
@@ -176,7 +185,7 @@
   --success-bg: rgba(52, 211, 153, 0.12);
   --chip-bg: #1A2338;
   --chip-text: #93C5FD;
-  --scrim: rgba(4, 5, 10, 0.55);
+  --scrim: rgba(4, 5, 10, 0.60);
   --glitch-red: #FF2D55;
   --glitch-cyan: #27E1FF;
   --term-bg: #0B0D14;
@@ -271,6 +280,10 @@
 [data-theme="light"] {
   --bg: #EEF1F7;
   --wall-bg: #EEF1F7;
+  --wall-gradient:
+    radial-gradient(ellipse 66% 60% at 22% 45%, rgba(56, 189, 248, 0.20) 0%, rgba(56, 189, 248, 0.05) 50%, transparent 76%),
+    radial-gradient(ellipse 60% 58% at 80% 34%, rgba(99, 102, 241, 0.15) 0%, rgba(224, 231, 255, 0.40) 52%, transparent 78%),
+    linear-gradient(135deg, #F5F8FD 0%, #E1E9F6 52%, #DBE4F3 100%);
   --surface: #FFFFFF;
   --surface-2: #F5F7FB;
   --surface-glass: rgba(255, 255, 255, 0.78);
@@ -432,7 +445,6 @@ h1, h2, h3, h4, h5, h6 {
   --dock-radius: var(--r-xl) !important;
 
   .screen-corner-brackets,
-  .cursor-glow-container,
   .desktop-hero {
     display: none !important;
   }
@@ -466,11 +478,12 @@ h1, h2, h3, h4, h5, h6 {
 
   .dock {
     border-radius: var(--r-xl) !important;
-    background: var(--surface-glass) !important;
+    background: var(--dock-bg) !important;
     border: 1px solid var(--border) !important;
     box-shadow: var(--shadow-2) !important;
 
-    .icon {
+    .icon,
+    .dock-item:hover .icon {
       border-radius: var(--r-md) !important;
       background: transparent !important;
       border: none !important;

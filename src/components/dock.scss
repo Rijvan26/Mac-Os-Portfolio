@@ -261,10 +261,26 @@
   }
 }
 
-// Light theme Dock glassmorphism & tile refinement (inherits tokens, keeps light colors)
+// Light & Dark classic wallpaper Dock refinement: icon tile backgrounds stay transparent
+[data-theme-style="classic"] {
+  .dock {
+    background: var(--dock-bg);
+    box-shadow: var(--shadow-2);
+
+    .icon,
+    .dock-item:hover .icon {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      color: var(--dock-icon);
+    }
+  }
+}
+
 [data-theme="light"] {
   .dock {
-    background: var(--surface-glass);
+    background: var(--dock-bg);
     box-shadow: var(--shadow-2);
 
     &::before {
@@ -276,24 +292,12 @@
       );
     }
 
-    .icon {
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.9) 0%,
-        rgba(241, 245, 252, 0.72) 100%
-      );
-      color: var(--dock-icon);
-      box-shadow:
-        inset 0 0 0 1px rgba(14, 19, 31, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 4px 12px rgba(15, 23, 42, 0.08);
-    }
-
+    .icon,
     .dock-item:hover .icon {
-      box-shadow:
-        inset 0 0 0 1px rgba(var(--accent-rgb), 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 8px 18px rgba(15, 23, 42, 0.14);
+      background: transparent !important;
+      color: var(--dock-icon);
+      box-shadow: none !important;
+      border: none !important;
     }
   }
 }

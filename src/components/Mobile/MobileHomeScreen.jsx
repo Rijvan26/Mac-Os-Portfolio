@@ -133,9 +133,9 @@ const MobileHomeScreen = ({ openApp, windowState, isDrawerOpen: controlledOpen, 
         <div className="home-clean-center-area">
           <span className="mobile-hero-welcome">WELCOME TO</span>
           <h2 className="mobile-hero-title">
-            <GlitchText text="RIJVAN'S PORTFOLIO">RIJVAN'S PORTFOLIO</GlitchText>
+            <GlitchText text="Rijvan Khan">Rijvan Khan</GlitchText>
           </h2>
-          <span className="home-2026-badge">FULL STACK DEVELOPER · 2026</span>
+          <span className="home-2026-badge">FULL STACK DEVELOPER</span>
         </div>
       </div>
 

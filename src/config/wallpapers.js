@@ -1,14 +1,5 @@
 export const WALLPAPERS = [
   {
-    id: 'nature-peaks',
-    name: 'Sonoma Peaks',
-    category: 'Nature',
-    type: 'image',
-    src: '/wallpapers/nature-peaks.jpg',
-    fallbackSrc: 'https://imgs.search.brave.com/q0GK0irW3OUgGMC1z4MSWhAdj0WsdkC6AFga2Uw7f1M/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pMi53/cC5jb20vYjJjLWNv/bnRlbnRodWIuY29t/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDIz/LzA4L1NjcmVlbnNo/b3QtMjAyMy0wOC0z/MC1hdC0yLjE4LjE3/JUUyJTgwJUFGUE0u/cG5nP3NzbD0x',
-    description: 'Misty mountain valleys and golden sunset peaks',
-  },
-  {
     id: 'light-waves',
     name: 'Silk Waves',
     category: 'Minimal Light',
@@ -50,4 +41,4 @@ export const WALLPAPERS = [
   },
 ]
 
-export const DEFAULT_WALLPAPER_ID = 'nature-peaks'
+export const DEFAULT_WALLPAPER_ID = 'glitch-portrait'

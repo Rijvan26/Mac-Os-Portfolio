@@ -85,7 +85,7 @@ const MobilePortraitStage = ({ paused = false }) => {
     let Dmax = 0
     let clipRect = { x: 0, y: 0, w: cw, h: ch }
 
-    const cellSize = isLowSetting ? CFG.cell.low : 6 // Crisp right-30% pixel glitch + snippets at <3ms/frame
+    const cellSize = isLowSetting ? 7.0 : 5.5 // Full-image mobile hacker glitch + snippets at <4ms/frame
     let A = isOff ? 1 : isRevealedRef.current ? 1 : 0
     let lightScale = isRevealedRef.current ? 1.02 : 1
     let animTimeSec = 0
@@ -146,12 +146,12 @@ const MobilePortraitStage = ({ paused = false }) => {
       canvas.height = Math.max(1, Math.round(ch * dpr))
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      // Fit portrait inside stage rectangle with bust framing and right drift space
-      IH = Math.min(ch * 1.4, cw * 1.02)
+      // Keep mobile portrait centered horizontally within the stage
+      IH = Math.min(ch * 1.48, cw * 0.95)
       IW = IH * 0.6149
-      L = Math.max(4, Math.round((cw - IW) * 0.3))
-      T = -Math.round(ch * 0.09)
-      Dmax = Math.max(24, cw - (L + IW) - 4)
+      L = Math.max(4, Math.round((cw - IW) * 0.5))
+      T = -Math.round(ch * 0.08)
+      Dmax = Math.max(48, cw - (L + IW) - 4)
 
       clipRect = { x: 0, y: 0, w: cw, h: ch }
 

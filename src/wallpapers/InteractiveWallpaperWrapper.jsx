@@ -1,5 +1,6 @@
-import React from 'react'
-import InteractiveWallpaper from '../components/Wallpaper/InteractiveWallpaper'
+import React, { Suspense, lazy } from 'react'
+
+const InteractiveWallpaper = lazy(() => import('../components/Wallpaper/InteractiveWallpaper'))
 
 class WebGLErrorBoundary extends React.Component {
   constructor(props) {
@@ -48,7 +49,9 @@ const InteractiveWallpaperWrapper = ({ paused = false }) => {
       aria-hidden="true"
     >
       <WebGLErrorBoundary>
-        <InteractiveWallpaper paused={paused} />
+        <Suspense fallback={null}>
+          <InteractiveWallpaper paused={paused} />
+        </Suspense>
       </WebGLErrorBoundary>
     </div>
   )

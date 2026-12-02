@@ -2,10 +2,10 @@ import { PROFILE } from '../components/Window/About/profileData'
 
 export const HERO_PROFILE = {
   availabilityText: 'Available for work',
-  welcomeLabel: 'WELCOME TO',
-  title: "RIJVAN'S PORTFOLIO",
-  roleTag: 'FULL STACK DEVELOPER · 2026',
-  intro: 'I build full-stack products: incident tooling, payments and AI apps.',
+  welcomeLabel: '> WHOAMI',
+  title: 'Rijvan Khan',
+  roleTag: 'FULL STACK DEVELOPER',
+  intro: 'I build projects to make complex things easier and solve real problems.',
   resumeUrl: '/Rijvaan_Khan_Resume.pdf',
   resumeFilename: 'Rijvaan_Khan_Resume.pdf',
   stats: [

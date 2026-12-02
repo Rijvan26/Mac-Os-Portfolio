@@ -18,16 +18,18 @@ export const WallpaperProvider = ({ children }) => {
         try {
           const parsed = JSON.parse(savedRaw)
           if (parsed && typeof parsed === 'object') {
+            const parsedId = parsed.id === 'nature-peaks' ? DEFAULT_WALLPAPER_ID : parsed.id
             return {
-              id: parsed.id || DEFAULT_WALLPAPER_ID,
+              id: parsedId || DEFAULT_WALLPAPER_ID,
               intensity: parsed.intensity || DEFAULT_INTENSITY,
               customImage: parsed.customImage || null,
             }
           }
-        } catch (_) {
+        } catch {
           // If saved as raw string id (legacy)
+          const legacyId = savedRaw === 'nature-peaks' ? DEFAULT_WALLPAPER_ID : savedRaw
           return {
-            id: savedRaw,
+            id: legacyId,
             intensity: DEFAULT_INTENSITY,
             customImage: null,
           }
@@ -45,12 +47,15 @@ export const WallpaperProvider = ({ children }) => {
   })
 
   const [isPickerOpen, setIsPickerOpen] = useState(false)
+  const [prevThemeSync, setPrevThemeSync] = useState(`${themeStyle}:${effectiveTheme}`)
 
-  // Bidirectional synchronization: when themeStyle changes (from Nav or Settings), ensure matching wallpaper
-  useEffect(() => {
+  // Synchronize matching wallpaper during render when themeStyle/effectiveTheme changes
+  const syncKey = `${themeStyle}:${effectiveTheme}`
+  if (prevThemeSync !== syncKey) {
+    setPrevThemeSync(syncKey)
     if (themeStyle === 'classic') {
       if (wallpaperState.id === 'glitch-portrait' || wallpaperState.id === 'glitch-void') {
-        const nextId = effectiveTheme === 'light' ? 'light-waves' : 'nature-peaks'
+        const nextId = effectiveTheme === 'light' ? 'light-waves' : 'dark-obsidian'
         setWallpaperState(prev => ({ ...prev, id: nextId }))
       }
     } else if (themeStyle === 'glitch') {
@@ -58,7 +63,7 @@ export const WallpaperProvider = ({ children }) => {
         setWallpaperState(prev => ({ ...prev, id: 'glitch-portrait' }))
       }
     }
-  }, [themeStyle, effectiveTheme])
+  }
 
   // Persist state to localStorage on changes
   useEffect(() => {

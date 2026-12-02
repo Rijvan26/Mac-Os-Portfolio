@@ -2,8 +2,9 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 99999;
+  z-index: 200000;
   overflow: hidden;
+  contain: layout style paint;
   opacity: 0;
   transition: opacity 220ms var(--ease-out-expo, ease);
 
@@ -11,56 +12,156 @@
     opacity: 1;
   }
 
-  &.is-hidden {
-    opacity: 0;
+  .cursor-trail-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
 
   .cursor-radial-glow {
     position: fixed;
     top: 0;
     left: 0;
-    width: 200px;
-    height: 200px;
-    margin-left: -100px;
-    margin-top: -100px;
+    width: 210px;
+    height: 210px;
+    margin-left: -105px;
+    margin-top: -105px;
     border-radius: 50%;
     background: radial-gradient(
       circle at center,
-      rgba(var(--accent-rgb), 0.10) 0%,
-      rgba(var(--accent-rgb), 0.03) 42%,
-      transparent 72%
+      rgba(var(--accent-rgb), 0.12) 0%,
+      rgba(var(--accent-rgb), 0.03) 45%,
+      transparent 74%
     );
     pointer-events: none;
     transform: translate3d(-9999px, -9999px, 0);
     will-change: transform;
     mix-blend-mode: screen;
+    transition: opacity 200ms ease;
   }
 
+  // Outer rotating / morphing spring reticle (fixed 32x32, scaled strictly via GPU transform)
   .cursor-lerp-ring {
     position: fixed;
     top: 0;
     left: 0;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    border: 1px solid rgba(var(--accent-rgb), 0.42);
+    border: 1px dashed rgba(var(--accent-rgb), 0.48);
     background: transparent;
     pointer-events: none;
     transform: translate3d(-9999px, -9999px, 0);
     transition:
-      width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-      height 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 0.2s ease;
-    will-change: transform, width, height;
+      border-color 0.2s ease,
+      border-radius 0.2s ease,
+      box-shadow 0.2s ease;
+    will-change: transform;
 
-    &.hovered {
-      border-color: rgba(var(--accent-rgb), 0.8);
+    .cursor-ring-arc {
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      border: 1.5px solid transparent;
+      border-top-color: var(--accent);
+      opacity: 0.7;
     }
   }
-}
 
-[data-theme="light"] .cursor-glow-container {
-  .cursor-radial-glow {
-    mix-blend-mode: multiply;
-    opacity: 0.45;
+  // Trailing theme-styled animated mouse pointer icon
+  .cursor-mouse-icon {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    margin-left: -4px;
+    margin-top: -4px;
+    pointer-events: none;
+    transform: translate3d(-9999px, -9999px, 0);
+    will-change: transform, filter, opacity;
+    filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.5));
+    transition: filter 160ms ease;
+  }
+
+  // Moving motion feedback
+  &.is-moving {
+    .cursor-mouse-icon {
+      filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.78));
+    }
+
+    .cursor-lerp-ring {
+      border-color: rgba(var(--accent-rgb), 0.75);
+    }
+  }
+
+  // Interactive hover state (buttons, links, dock)
+  &.is-hovered {
+    .cursor-lerp-ring {
+      border-style: solid;
+      border-color: var(--accent);
+      box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.28);
+    }
+  }
+
+  // Click feedback pulse
+  &.is-clicking {
+    .cursor-lerp-ring {
+      border-style: solid;
+      box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.55);
+    }
+  }
+
+  // Theme customizations
+  &.cursor-theme-glitch {
+    .cursor-lerp-ring {
+      border-radius: 6px;
+      border: 1px dashed rgba(0, 255, 136, 0.5);
+
+      .cursor-ring-arc {
+        border-top-color: #00ff88;
+        border-right-color: rgba(255, 45, 85, 0.65);
+      }
+    }
+
+    &.is-moving .cursor-mouse-icon {
+      filter:
+        drop-shadow(-1.5px 0 0 rgba(255, 45, 85, 0.75))
+        drop-shadow(1.5px 0 6px rgba(0, 255, 136, 0.8));
+    }
+  }
+
+  &.cursor-theme-dark {
+    .cursor-lerp-ring {
+      border: 1px solid rgba(56, 189, 248, 0.35);
+
+      .cursor-ring-arc {
+        border-top-color: #38bdf8;
+        border-left-color: #818cf8;
+      }
+    }
+  }
+
+  &.cursor-theme-light {
+    .cursor-radial-glow {
+      mix-blend-mode: multiply;
+      opacity: 0.38;
+    }
+
+    .cursor-lerp-ring {
+      border: 1px solid rgba(2, 132, 199, 0.42);
+
+      .cursor-ring-arc {
+        border-top-color: #0284c7;
+        border-left-color: #4f46e5;
+      }
+    }
+
+    .cursor-mouse-icon {
+      filter: drop-shadow(0 2px 6px rgba(2, 132, 199, 0.35));
+    }
   }
 }
 

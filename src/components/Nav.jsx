@@ -1,8 +1,14 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, useMemo } from 'react'
 import { useTheme } from '../context/ThemeContext'
 import { useWallpaper } from '../context/WallpaperContext'
 import { useGlitch } from '../context/GlitchContext'
 import "./Nav.scss"
+
+const THEME_OPTIONS = [
+  { id: 'glitch', label: 'Glitch', icon: 'ri-flashlight-line' },
+  { id: 'dark', label: 'Dark', icon: 'ri-moon-line' },
+  { id: 'light', label: 'Light', icon: 'ri-sun-line' },
+]
 
 const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow, onOpenSpotlight, onLock }) => {
   const [dateTime, setDateTime] = useState('')
@@ -18,11 +24,11 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
   const themeBtnRef = useRef(null)
   const themeItemRefs = useRef([])
 
-  const THEME_OPTIONS = [
-    { id: 'glitch', label: 'Glitch', icon: 'ri-flashlight-line' },
-    { id: 'dark', label: 'Dark', icon: 'ri-moon-line' },
-    { id: 'light', label: 'Light', icon: 'ri-sun-line' },
-  ]
+  // When user is in Glitch theme, hide Dark/Light theme options from the dropdown
+  const visibleThemeOptions = useMemo(
+    () => (effectiveTheme === 'glitch' ? THEME_OPTIONS.filter((t) => t.id === 'glitch') : THEME_OPTIONS),
+    [effectiveTheme]
+  )
 
   // 24h Mono Clock Formatter
   useEffect(() => {
@@ -67,7 +73,7 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
   // Auto-focus active menuitem when theme menu opens
   useEffect(() => {
     if (themeMenuOpen) {
-      const activeIdx = THEME_OPTIONS.findIndex(t => t.id === effectiveTheme)
+      const activeIdx = visibleThemeOptions.findIndex(t => t.id === effectiveTheme)
       const targetIdx = activeIdx >= 0 ? activeIdx : 0
       const timer = setTimeout(() => {
         setFocusedThemeIndex(targetIdx)
@@ -77,7 +83,7 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
       }, 50)
       return () => clearTimeout(timer)
     }
-  }, [themeMenuOpen, effectiveTheme])
+  }, [themeMenuOpen, effectiveTheme, visibleThemeOptions])
 
   const handleThemeMenuKeyDown = (e) => {
     if (e.key === 'Escape') {
@@ -86,12 +92,12 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
       if (themeBtnRef.current) themeBtnRef.current.focus()
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
-      const nextIdx = (focusedThemeIndex + 1) % THEME_OPTIONS.length
+      const nextIdx = (focusedThemeIndex + 1) % visibleThemeOptions.length
       setFocusedThemeIndex(nextIdx)
       if (themeItemRefs.current[nextIdx]) themeItemRefs.current[nextIdx].focus()
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
-      const prevIdx = (focusedThemeIndex - 1 + THEME_OPTIONS.length) % THEME_OPTIONS.length
+      const prevIdx = (focusedThemeIndex - 1 + visibleThemeOptions.length) % visibleThemeOptions.length
       setFocusedThemeIndex(prevIdx)
       if (themeItemRefs.current[prevIdx]) themeItemRefs.current[prevIdx].focus()
     }
@@ -222,17 +228,7 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
           <span className="brand-text">RIJVAN</span>
         </div>
 
-        {/* Menubar links */}
-        <button
-          type="button"
-          className={`navitem nav-link-btn nav-projects-btn ${windowState?.github && !windowState?.githubMinimized && focusedWindow === 'github' ? 'active' : ''}`}
-          onClick={() => handleOpenWindow('github')}
-          title="Open Projects window"
-          aria-label="Open Projects window"
-        >
-          <span>Projects</span>
-        </button>
-
+        {/* Menubar link */}
         <button
           type="button"
           className={`navitem nav-link-btn nav-about-btn ${windowState?.note && !windowState?.noteMinimized && focusedWindow === 'note' ? 'active' : ''}`}
@@ -242,16 +238,6 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
         >
           <span className="nav-label-desktop">About Me</span>
           <span className="nav-label-mobile">About</span>
-        </button>
-
-        <button
-          type="button"
-          className={`navitem nav-link-btn nav-contact-btn ${windowState?.contact && !windowState?.contactMinimized && focusedWindow === 'contact' ? 'active' : ''}`}
-          onClick={() => handleOpenWindow('contact')}
-          title="Open Contact window"
-          aria-label="Open Contact window"
-        >
-          <span>Contact</span>
         </button>
       </div>
 
@@ -318,7 +304,7 @@ const Nav = ({ setWindowState, bringToFront, openApp, windowState, focusedWindow
                 <span>Theme</span>
               </div>
 
-              {THEME_OPTIONS.map((opt, idx) => {
+              {visibleThemeOptions.map((opt, idx) => {
                 const isActive = effectiveTheme === opt.id
                 return (
                   <div
